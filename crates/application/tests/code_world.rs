@@ -170,6 +170,20 @@ fn search_locates_raw_paths_on_the_right_page_even_with_a_duplicate_blob() {
     assert_eq!(found.total, CITY_PAGE_SIZE + 2);
     assert_eq!(found.entries.len(), 2);
     assert_eq!(found.entries[1].entry.path, raw);
+    let escaped_query = CodeSearchQuery {
+        commit: rev.clone(),
+        text: r"z\xff.rs".into(),
+        extension: String::new(),
+        min: None,
+        max: None,
+        offset: 0,
+    };
+    let Payload::CodeSearch(escaped) = run(&mut hub, Request::CodeSearch(escaped_query)).unwrap()
+    else {
+        panic!()
+    };
+    assert_eq!(escaped.total, 1);
+    assert_eq!(escaped.entries[0].entry.path, raw);
     // A superseded lookup cannot replace the exact hit for the currently presented version.
     hub.submit(Request::CodeLocate(
         rev.clone(),

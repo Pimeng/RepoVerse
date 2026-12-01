@@ -107,7 +107,7 @@ impl CodeCache {
                 || q.max
                     .is_some_and(|max| entry.size.is_none_or(|size| size > max))
                 || (!text.is_empty()
-                    && !String::from_utf8_lossy(entry.path.as_slice())
+                    && !crate::display_text(entry.path.as_slice(), false)
                         .to_lowercase()
                         .contains(&text))
             {
