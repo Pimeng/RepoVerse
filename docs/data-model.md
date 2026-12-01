@@ -1,6 +1,6 @@
 # 数据模型与 JSON
 
-桌面产品版本、CLI JSON 的 `schema_version`、应用索引格式与工作区保存格式分别演进。当前桌面产品为 `v0.4.0-alpha`。对象 ID 和原始 Git 路径字节用于跨查询定位，行号用于当前会话的拓扑、布局、搜索与播放。持久工作区通过完整对象 ID 将记录投影到新会话。索引格式见[仓库索引](repository-index.md)，保存格式见[本地空间工作区](#本地空间工作区)。
+桌面产品版本、CLI JSON 的 `schema_version`、应用索引格式与工作区保存格式分别演进。当前桌面产品为 `v0.5.0-alpha`。对象 ID 和原始 Git 路径字节用于跨查询定位，行号用于当前会话的拓扑、布局、搜索与播放。持久工作区通过完整对象 ID 将记录投影到新会话。索引格式见[仓库索引](repository-index.md)，保存格式见[本地空间工作区](#本地空间工作区)。
 
 所有 JSON 命令输出一行 UTF-8 JSON，封装格式为 `{"schema_version":1,"data":...}`。无结果的集合输出空数组。可选字段使用 JSON `null`，命令失败通过 stderr 和退出码表示。
 
@@ -61,6 +61,8 @@ CLI 沿用 `schema_version: 1`。桌面 GDExtension 使用原生 Godot 数据容
 
 `inspection_changes(from, to, directory, offset)` 返回 `kind = "inspection"`。比较端点使用完整对象 ID，根提交的 `from` 为空。合并提交的 `from` 必须是该提交的一个真实父 ID。目录参数是原始字节，空值表示顶层。负偏移以相同字节参数查询一个已保存的文件。
 
+精确文件查询在完整变化集中无命中时返回空的 `entries` 和 `child_count = 0`，表示该路径没有变化记录。若已超过保留的变化条数或路径字节预算，无法确认有无命中时返回限制错误。
+
 负载回传 `from`、`to`、`directory` 和 `offset`，以及当前层级的 `child_count` 和最多 64 项的 `entries`。目录项有 `directory = true`、`files`、`name` 和 `path`。文件项提供原始 Diff 序号 `index`、显示名、完整路径字节及对应的 Diff 记录。总量字段 `count` 是比较中的文件总数，`retained` 是受层级上限约束的文件数。另有 `added`、`deleted` 和 `binary`。参阅[提交拆解](commit-inspection.md)。
 
 空间节点行上的 `markers` 位 1、2、4 分别表示当前 HEAD、分支、标签指向，允许多位同时置位。聚合组使用布局块的边界与成员行号，选取结果回到原始行或该布局块。探索历史保存选中 ID、相机和工作区设置，仅在所属会话内恢复。相机姿态、时间窗口、搜索页和专注模式均属于展示状态。[交互语义](interaction-design.md)
@@ -95,3 +97,23 @@ CLI 沿用 `schema_version: 1`。桌面 GDExtension 使用原生 Godot 数据容
 `compare_workspace(from, to)` 返回 `kind = "comparison"`。两端分别提供完整 `id`、`title`、`author`、提交者原始 Unix 秒 `when` 和父对象数量 `parents`。`seconds` 是目标减去基准的秒数。`relation` 区分同一对象、有方向的直接父关系或间接祖先关系、具有共同祖先的分叉，以及可用历史中找不到共同祖先。`shallow` 表示仓库快照基于浅历史。直接父关系来自原始 Commit 的父对象。
 
 比较负载包含两端树的 Git 差异总计 `count`、`added`、`modified`、`deleted`、`renamed`、`type_changed`、`binary`、`lines_added`、`lines_deleted`，以及原始 Git 顺序中的有界文件预览 `changes`。预览最多 1,000 项或 512 KiB 的原始路径字节。每项分别保留 `old_bytes`、`new_bytes` 及其显示值，同路径判断按原始字节进行，重命名由 Git 的 `R` 状态及 `similarity` 标识。工作台的手动观察关联只记录本次比较中选取的原始路径对。选择文件后通过原有 Diff 工作区读取相应补丁。
+
+### Code World
+
+`set_view(6)` 对应独立的历史代码工作区。以下接口沿用现有异步任务、错误及取消协议，版本参数由当前会话解析为完整 ID。目录与路径参数均使用 `PackedByteArray`，根目录传空数组。显示字符串保留可见 Unicode，转义控制字符和无效字节。精确定位、预览、比较、研究记录以原始字节为准。Code World 通过 GDExtension 传递原生字典，CLI 既有 `tree`、`show` 和 `diff` 仍使用本文的版本 1 JSON 封装。
+
+| 桥接请求 | 结果与范围 |
+| --- | --- |
+| `code_world(revision, directory, offset)` | `kind = code_world`。当前版本某目录的一个几何页，`comparison = false`。同一目录切到不同提交时，`from` 可包含上一次已展示的版本，用于播放过渡。 |
+| `code_layers(from, to, directory, offset)` | 同一 `code_world` 任务槽。两端固定，`comparison = true`，页面包含旧、新条目的联合布局。 |
+| `code_search(revision, text, extension, min_bytes, max_bytes, offset)` | `kind = code_search`。按完整显示路径包含的文本、扩展名、含端点的字节范围筛选。负大小表示该端不限，每页至多 64 个结果。 |
+| `code_locate(revision, path)` | 同一 `code_search` 槽。按完整路径字节精确查找，返回零或一个定位结果。 |
+| `code_path(tip, explicit_oldest_first, limit, stride)` | `kind = code_path`。空数组表示回溯首父，否则验证相邻提交的真实父关系，最后一个 ID 必须等于 tip。界面限值与步长各为 1 至 100,000。 |
+
+**代码帧。** `commit` 和 `to` 是目标完整提交 ID，`root` 是其根树 ID，`parent` 是其原始首父 ID（无父时为空字符串）。`from`、`old_root` 是旧端提交与根树，没有比较或过渡时为空。当前 `directory` 与 `directory_label` 分开传递。页按原始路径字节排序，`offset` 是实际首项的零起始索引，`page_size = 1024`，`total` 为分页前的联合路径数。`file_count` 和 `directory_count` 仅计目标版本该目录的直接子条目，`changed_files` 对当前子树中的变化叶子计数。
+
+每个 `entries[]` 有真实路径 `path`、显示名 `label` 与完整显示路径 `path_label`，以及 `kind`、`mode`、`file_type`、`size` 和 `id`。Godot 中的 `kind` 为 `tree`、`blob`、`symlink` 或 `submodule`，`size = -1` 表示未知，空 Blob 为 0。`position` 是地面中心，`extent` 为宽、高、深，`old_height` 表示旧侧的高度。`status` 允许 `unchanged`、`added`、`deleted`、`modified`、`renamed`、`type_changed`。`changes` 给出该项下受影响的叶子数。旧、新侧分别保留 `old_path` / `new_path` 和 `old_id` / `new_id`。`old_here`、`new_here` 表示该侧是否直接属于当前目录，可用于跨目录重命名。旧侧还传递 `old_kind`、`old_size`、`old_label` 和 `old_path_label`。目标侧在此目录不存在时 `id` 为空，直接显示字段取本页可见的一侧。
+
+**查找与播放。** 搜索返回 `commit`、`root`、`offset`、`total`、`more` 与命中列表，每项的 `directory` 和 `offset` 可直接定位到城市页。`full_tree` 为真时，`file_count` 和 `directory_count` 计算整棵树。精确查找未建立整树索引时只检查父目录，此时两项计数仅涵盖该级直接子条目。播放结果 `ids` 按从旧到新排列，`walked` 是采样前路径内的提交数，`stride` 为步长，`truncated` 表示因长度限制截短了首父路径。路径保留两端，采样间隔两端之间的差异仍由真实 Git 树计算。预览回复对可显示的文本包含 `lines`，按 LF 分隔的逻辑行数计。二进制和超限时该字段缺席。
+
+**本地研究。** `user://code-research/<sha256(repository)>.json` 沿用版本 1 本地保存封装与 48 MiB 上限。`repository` 身份与空间工作区相同。解码后的 `workspace.records[]` 项含 `type = historical_entry`、Git 条目种类 `kind`、完整 `commit` 与 `object`、字节数组 `path` 及显示名 `display`。记录提交时按版本与原始路径去重。打开时重新核对该提交的对应路径，不能访问时保留已有记录。[工作区操作](code-world.md) · [布局定义](code-world-layout.md)
