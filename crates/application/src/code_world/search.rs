@@ -45,6 +45,8 @@ pub struct CodeSearch {
     pub directories: usize,
     /// Up to 64 matching rows.
     pub entries: Vec<CodeSearchHit>,
+    /// True for counts covering the entire snapshot, false for an exact lookup in one directory.
+    pub full_tree: bool,
 }
 
 pub(super) struct SearchIndex {
@@ -127,6 +129,7 @@ impl CodeCache {
             entries,
             files: search.entries.len() - search.directories,
             directories: search.directories,
+            full_tree: true,
         })
     }
 }
@@ -142,6 +145,33 @@ impl CodeCache {
         crate::inspection::validate_path(path)?;
         let snapshot = self.head(repo, commit)?;
         let directory = Bytes::from(parent(path.as_slice()));
+        if let Some(index) = self
+            .search
+            .as_ref()
+            .filter(|index| index.root == snapshot.root_tree)
+        {
+            let hit = index
+                .entries
+                .binary_search_by(|(entry, _)| entry.path.as_slice().cmp(path.as_slice()))
+                .ok()
+                .map(|i| {
+                    let (entry, page) = &index.entries[i];
+                    CodeSearchHit {
+                        entry: entry.clone(),
+                        directory,
+                        page: *page,
+                    }
+                });
+            return Ok(CodeSearch {
+                snapshot,
+                total: usize::from(hit.is_some()),
+                offset: 0,
+                entries: hit.into_iter().collect(),
+                files: index.entries.len() - index.directories,
+                directories: index.directories,
+                full_tree: true,
+            });
+        }
         let active = self.directory(repo, &snapshot, &directory, cancel)?;
         let mut entries = Vec::new();
         let mut directories = 0;
@@ -167,6 +197,7 @@ impl CodeCache {
             entries,
             files,
             directories,
+            full_tree: false,
         })
     }
 }

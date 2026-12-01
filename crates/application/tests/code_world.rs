@@ -170,6 +170,19 @@ fn search_locates_raw_paths_on_the_right_page_even_with_a_duplicate_blob() {
     assert_eq!(found.total, CITY_PAGE_SIZE + 2);
     assert_eq!(found.entries.len(), 2);
     assert_eq!(found.entries[1].entry.path, raw);
+    // A superseded lookup cannot replace the exact hit for the currently presented version.
+    hub.submit(Request::CodeLocate(
+        rev.clone(),
+        Bytes::from(b"missing".as_slice()),
+    ));
+    let Payload::CodeSearch(hit) =
+        run(&mut hub, Request::CodeLocate(rev.clone(), raw.clone())).unwrap()
+    else {
+        panic!()
+    };
+    assert!(hit.full_tree);
+    assert_eq!(hit.entries[0].page, CITY_PAGE_SIZE);
+    assert_eq!(hit.entries[0].entry.path, raw);
     let task = hub.submit(Request::CodeLocate(rev, raw));
     hub.cancel(task);
     assert!(matches!(wait(&mut hub, task), Err(Error::Canceled)));

@@ -56,6 +56,7 @@ pub(crate) fn frame(frame: &CodeFrame) -> VarDictionary {
         "directory",
         PackedByteArray::from(frame.directory.as_slice()),
     );
+    data.set("directory_label", label(frame.directory.as_slice()));
     data.set("offset", frame.offset as i64);
     data.set("total", frame.total as i64);
     data.set("page_size", CITY_PAGE_SIZE as i64);
@@ -130,6 +131,7 @@ pub(crate) fn search(result: &CodeSearch) -> VarDictionary {
     data.set("offset", result.offset as i64);
     data.set("total", result.total as i64);
     data.set("file_count", result.files as i64);
+    data.set("full_tree", result.full_tree);
     data.set("directory_count", result.directories as i64);
     data.set(
         "more",
