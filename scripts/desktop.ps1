@@ -258,6 +258,8 @@ try {
                     '--no-restore', '--comparison-fixture', $TestRepo) 'workspace comparison passed'
                 Invoke-SceneSmoke 'workspace-editing' @('--script', 'res://tests/workspace_editing.gd', '--',
                     '--no-restore', '--workspace-fixture', $TestRepo) 'RepoVerse workspace editing passed'
+                Invoke-SceneSmoke 'code-world' @('--script', 'res://tests/code_world_smoke.gd', '--',
+                    '--no-restore', '--code-fixture', $TestRepo) 'RepoVerse Code World pipeline passed'
             } finally {
                 $resolved = (Resolve-Path -LiteralPath $TestRepo).Path
                 $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)
