@@ -1,0 +1,696 @@
+{
+  "repoverse": {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "box_ms": 0.063,
+    "box_total_ms": 2.275,
+    "commit": "b5a1c9feada6118210405e9839590cdbaabb9945",
+    "directories": 40,
+    "directory_ms": 246.174,
+    "district": {
+      "aggregate_objects": 0,
+      "batches": 15,
+      "drawn": 21,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 21,
+      "projected": 21,
+      "total_entries": 21,
+      "transform_uploads": 40,
+      "visible_directories": 1,
+      "visible_files": 20,
+      "visible_roofs": 21
+    },
+    "district_entries": 21,
+    "engine": "4.6.3-stable (official)",
+    "files": 248,
+    "first_frame_ms": 111.639,
+    "orbit_frames_ms": {
+      "max": 8.642,
+      "n": 90,
+      "over_33ms": 0,
+      "p50": 6.656,
+      "p95": 8.131,
+      "p99": 8.642
+    },
+    "path": [
+      "b5a1c9feada6118210405e9839590cdbaabb9945"
+    ],
+    "path_ms": 53.353,
+    "preview_ms": 115.039,
+    "renderer": "gl_compatibility",
+    "returned": true,
+    "root": {
+      "aggregate_objects": 0,
+      "batches": 11,
+      "drawn": 13,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 13,
+      "projected": 13,
+      "total_entries": 13,
+      "transform_uploads": 13,
+      "visible_directories": 6,
+      "visible_files": 7,
+      "visible_roofs": 13
+    },
+    "search_ms": 109.97,
+    "selected": 21,
+    "vsync": 1,
+    "window": [
+      1440,
+      900
+    ],
+    "case": "RepoVerse",
+    "head": "131828e7dd22c73b5443d9da858d3a91605f5a1b",
+    "memory": {
+      "empty": {
+        "working_mib": 262.23,
+        "peak_mib": 262.23,
+        "private_mib": 260.22,
+        "gpu_dedicated_mib": 50.05,
+        "gpu_shared_mib": 11.17
+      },
+      "district": {
+        "working_mib": 317.58,
+        "peak_mib": 322.76,
+        "private_mib": 347.22,
+        "gpu_dedicated_mib": 69.07,
+        "gpu_shared_mib": 31.16
+      },
+      "closed_2s": {
+        "working_mib": 317.93,
+        "peak_mib": 322.76,
+        "private_mib": 355.04,
+        "gpu_dedicated_mib": 68.94,
+        "gpu_shared_mib": 31.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  },
+  "100": {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "box_ms": 0.076,
+    "box_total_ms": 2.508,
+    "commit": "5f4717878fb0c004cb42f8c56884344abcc7150e",
+    "directories": 7,
+    "directory_ms": 76.976,
+    "district": {
+      "aggregate_objects": 0,
+      "batches": 16,
+      "drawn": 32,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 32,
+      "projected": 32,
+      "total_entries": 32,
+      "transform_uploads": 40,
+      "visible_directories": 0,
+      "visible_files": 32,
+      "visible_roofs": 32
+    },
+    "district_entries": 32,
+    "district_switch_ms": 77.431,
+    "engine": "4.6.3-stable (official)",
+    "files": 100,
+    "first_frame_ms": 107.7,
+    "layer_ms": 135.026,
+    "orbit_frames_ms": {
+      "max": 8.232,
+      "n": 90,
+      "over_33ms": 0,
+      "p50": 6.853,
+      "p95": 7.73,
+      "p99": 8.232
+    },
+    "path": [
+      "f5435a43c0d5be68ffc90c6ae79b9a393d78d535",
+      "20e121e1a1000eef0ede4890853d8851324a010a",
+      "95751fe24c9d13014fcd50de53d17edcbd31c3c2",
+      "5f4717878fb0c004cb42f8c56884344abcc7150e"
+    ],
+    "path_ms": 107.586,
+    "playback_frames_ms": {
+      "max": 5.771,
+      "n": 225,
+      "over_33ms": 0,
+      "p50": 5.004,
+      "p95": 5.111,
+      "p99": 5.283
+    },
+    "preview_ms": 104.973,
+    "renderer": "gl_compatibility",
+    "returned": true,
+    "root": {
+      "aggregate_objects": 0,
+      "batches": 7,
+      "drawn": 7,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 7,
+      "projected": 7,
+      "total_entries": 7,
+      "transform_uploads": 7,
+      "visible_directories": 6,
+      "visible_files": 1,
+      "visible_roofs": 7
+    },
+    "search_ms": 109.907,
+    "selected": 32,
+    "vsync": 1,
+    "window": [
+      1440,
+      900
+    ],
+    "case": "100",
+    "head": "5f4717878fb0c004cb42f8c56884344abcc7150e",
+    "memory": {
+      "empty": {
+        "working_mib": 262.48,
+        "peak_mib": 262.48,
+        "private_mib": 260.73,
+        "gpu_dedicated_mib": 50.05,
+        "gpu_shared_mib": 11.17
+      },
+      "district": {
+        "working_mib": 312.52,
+        "peak_mib": 317.69,
+        "private_mib": 348.97,
+        "gpu_dedicated_mib": 69.0,
+        "gpu_shared_mib": 33.16
+      },
+      "closed_2s": {
+        "working_mib": 312.3,
+        "peak_mib": 317.69,
+        "private_mib": 342.82,
+        "gpu_dedicated_mib": 68.88,
+        "gpu_shared_mib": 33.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  },
+  "1000": {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "box_ms": 0.27,
+    "box_total_ms": 7.005,
+    "commit": "aad3da9ae901ba72c60f8551928470a06837fc07",
+    "directories": 10,
+    "directory_ms": 74.893,
+    "district": {
+      "aggregate_objects": 0,
+      "batches": 16,
+      "drawn": 332,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 332,
+      "projected": 332,
+      "total_entries": 332,
+      "transform_uploads": 340,
+      "visible_directories": 0,
+      "visible_files": 332,
+      "visible_roofs": 332
+    },
+    "district_entries": 332,
+    "district_switch_ms": 87.236,
+    "engine": "4.6.3-stable (official)",
+    "files": 1000,
+    "first_frame_ms": 105.078,
+    "layer_ms": 309.997,
+    "orbit_frames_ms": {
+      "max": 8.568,
+      "n": 90,
+      "over_33ms": 0,
+      "p50": 6.831,
+      "p95": 8.195,
+      "p99": 8.568
+    },
+    "path": [
+      "a9c089b18f4517f6e587cfd528c37ec77d95950e",
+      "63cd6de9c1551849b1838fb23104afc7b0bafcbe",
+      "0dd54596347be32e5f11f2a922c5eb83fbbe526d",
+      "aad3da9ae901ba72c60f8551928470a06837fc07"
+    ],
+    "path_ms": 111.935,
+    "playback_frames_ms": {
+      "max": 5.45,
+      "n": 225,
+      "over_33ms": 0,
+      "p50": 4.998,
+      "p95": 5.122,
+      "p99": 5.247
+    },
+    "preview_ms": 104.95,
+    "renderer": "gl_compatibility",
+    "returned": true,
+    "root": {
+      "aggregate_objects": 0,
+      "batches": 7,
+      "drawn": 7,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 7,
+      "projected": 7,
+      "total_entries": 7,
+      "transform_uploads": 7,
+      "visible_directories": 6,
+      "visible_files": 1,
+      "visible_roofs": 7
+    },
+    "search_ms": 115.015,
+    "selected": 332,
+    "vsync": 1,
+    "window": [
+      1440,
+      900
+    ],
+    "case": "1000",
+    "head": "aad3da9ae901ba72c60f8551928470a06837fc07",
+    "memory": {
+      "empty": {
+        "working_mib": 261.35,
+        "peak_mib": 261.35,
+        "private_mib": 258.48,
+        "gpu_dedicated_mib": 50.05,
+        "gpu_shared_mib": 11.17
+      },
+      "district": {
+        "working_mib": 307.66,
+        "peak_mib": 307.66,
+        "private_mib": 346.14,
+        "gpu_dedicated_mib": 69.0,
+        "gpu_shared_mib": 33.16
+      },
+      "closed_2s": {
+        "working_mib": 309.68,
+        "peak_mib": 310.05,
+        "private_mib": 342.98,
+        "gpu_dedicated_mib": 68.88,
+        "gpu_shared_mib": 33.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  },
+  "10000": {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "box_ms": 0.762,
+    "box_total_ms": 18.459,
+    "commit": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+    "directories": 46,
+    "directory_ms": 124.832,
+    "district": {
+      "aggregate_objects": 0,
+      "batches": 16,
+      "drawn": 1024,
+      "labels": 7,
+      "off_page": 2308,
+      "page_entries": 1024,
+      "projected": 1024,
+      "total_entries": 3332,
+      "transform_uploads": 1032,
+      "visible_directories": 0,
+      "visible_files": 1024,
+      "visible_roofs": 1024
+    },
+    "district_entries": 3332,
+    "district_switch_ms": 113.359,
+    "engine": "4.6.3-stable (official)",
+    "files": 10000,
+    "first_frame_ms": 210.004,
+    "layer_ms": 134.958,
+    "orbit_frames_ms": {
+      "max": 8.239,
+      "n": 90,
+      "over_33ms": 0,
+      "p50": 6.96,
+      "p95": 8.122,
+      "p99": 8.239
+    },
+    "path": [
+      "078f4032f495197b71d1fae3673e077ce5c70bb6",
+      "1856671164f91fee5377aba68859a6a664772a92",
+      "af0d010bb6d003a6338b1e851c6e0fe267666837",
+      "b35975b9dbbb27a8f9bd865571f7def7bb60a116"
+    ],
+    "path_ms": 122.412,
+    "playback_frames_ms": {
+      "max": 6.747,
+      "n": 224,
+      "over_33ms": 0,
+      "p50": 4.996,
+      "p95": 5.142,
+      "p99": 5.53
+    },
+    "preview_ms": 160.002,
+    "renderer": "gl_compatibility",
+    "returned": true,
+    "root": {
+      "aggregate_objects": 0,
+      "batches": 7,
+      "drawn": 7,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 7,
+      "projected": 7,
+      "total_entries": 7,
+      "transform_uploads": 7,
+      "visible_directories": 6,
+      "visible_files": 1,
+      "visible_roofs": 7
+    },
+    "search_ms": 245.077,
+    "selected": 1024,
+    "vsync": 1,
+    "window": [
+      1440,
+      900
+    ],
+    "case": "10000",
+    "head": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+    "memory": {
+      "empty": {
+        "working_mib": 261.17,
+        "peak_mib": 261.17,
+        "private_mib": 259.59,
+        "gpu_dedicated_mib": 50.05,
+        "gpu_shared_mib": 11.17
+      },
+      "district": {
+        "working_mib": 317.85,
+        "peak_mib": 317.85,
+        "private_mib": 362.63,
+        "gpu_dedicated_mib": 69.0,
+        "gpu_shared_mib": 31.16
+      },
+      "closed_2s": {
+        "working_mib": 310.26,
+        "peak_mib": 327.26,
+        "private_mib": 345.42,
+        "gpu_dedicated_mib": 68.88,
+        "gpu_shared_mib": 31.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  },
+  "100000": {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "box_ms": 0.804,
+    "box_total_ms": 18.001,
+    "commit": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+    "directories": 397,
+    "directory_ms": 191.639,
+    "district": {
+      "aggregate_objects": 0,
+      "batches": 16,
+      "drawn": 1024,
+      "labels": 7,
+      "off_page": 32308,
+      "page_entries": 1024,
+      "projected": 1024,
+      "total_entries": 33332,
+      "transform_uploads": 2619,
+      "visible_directories": 0,
+      "visible_files": 1024,
+      "visible_roofs": 1024
+    },
+    "district_entries": 33332,
+    "district_switch_ms": 105.542,
+    "engine": "4.6.3-stable (official)",
+    "files": 100000,
+    "first_frame_ms": 106.916,
+    "layer_ms": 149.991,
+    "orbit_frames_ms": {
+      "max": 8.061,
+      "n": 90,
+      "over_33ms": 0,
+      "p50": 7.008,
+      "p95": 7.948,
+      "p99": 8.061
+    },
+    "path": [
+      "d2abc93060822128df57fdb010fc907e78f5d018",
+      "14d31f309d69c6707f656696c449f0a5c40171c4",
+      "f708941affe22ce8e8e5f7aec3f19755076d6adb",
+      "58d7eb703bf3b206486e4376eda8bf87297152e7"
+    ],
+    "path_ms": 112.023,
+    "playback_frames_ms": {
+      "max": 10.007,
+      "n": 222,
+      "over_33ms": 0,
+      "p50": 4.998,
+      "p95": 5.169,
+      "p99": 5.451
+    },
+    "preview_ms": 115.037,
+    "renderer": "gl_compatibility",
+    "returned": true,
+    "root": {
+      "aggregate_objects": 0,
+      "batches": 7,
+      "drawn": 7,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 7,
+      "projected": 7,
+      "total_entries": 7,
+      "transform_uploads": 7,
+      "visible_directories": 6,
+      "visible_files": 1,
+      "visible_roofs": 7
+    },
+    "search_ms": 414.995,
+    "selected": 1024,
+    "vsync": 1,
+    "window": [
+      1440,
+      900
+    ],
+    "case": "100000",
+    "head": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+    "memory": {
+      "empty": {
+        "working_mib": 262.81,
+        "peak_mib": 262.81,
+        "private_mib": 259.59,
+        "gpu_dedicated_mib": 50.05,
+        "gpu_shared_mib": 11.17
+      },
+      "district": {
+        "working_mib": 362.4,
+        "peak_mib": 367.59,
+        "private_mib": 405.98,
+        "gpu_dedicated_mib": 69.0,
+        "gpu_shared_mib": 33.16
+      },
+      "closed_2s": {
+        "working_mib": 319.12,
+        "peak_mib": 369.25,
+        "private_mib": 356.83,
+        "gpu_dedicated_mib": 68.88,
+        "gpu_shared_mib": 33.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  },
+  "git": {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "box_ms": 0.139,
+    "box_total_ms": 3.413,
+    "commit": "0b6218211dbf6e1161bfe29c645fa13a56f34c57",
+    "directories": 224,
+    "directory_ms": 77.396,
+    "district": {
+      "aggregate_objects": 0,
+      "batches": 16,
+      "drawn": 130,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 130,
+      "projected": 130,
+      "total_entries": 130,
+      "transform_uploads": 693,
+      "visible_directories": 0,
+      "visible_files": 130,
+      "visible_roofs": 130
+    },
+    "district_entries": 130,
+    "district_switch_ms": 78.868,
+    "engine": "4.6.3-stable (official)",
+    "files": 4876,
+    "first_frame_ms": 124.276,
+    "layer_ms": 89.961,
+    "orbit_frames_ms": {
+      "max": 8.511,
+      "n": 90,
+      "over_33ms": 0,
+      "p50": 6.967,
+      "p95": 7.987,
+      "p99": 8.511
+    },
+    "path": [
+      "f5a180530a3c431c1f6979a2a204fcbbd4fd793a",
+      "b002c9493100338a83b7d9a6e53cf71a3bb220ed",
+      "a3accdcda641d72f4e3ee14f2a13c1bde14e84c8",
+      "0b6218211dbf6e1161bfe29c645fa13a56f34c57"
+    ],
+    "path_ms": 128.133,
+    "playback_frames_ms": {
+      "max": 18.763,
+      "n": 218,
+      "over_33ms": 0,
+      "p50": 5.0,
+      "p95": 5.136,
+      "p99": 17.588
+    },
+    "preview_ms": 155.122,
+    "renderer": "gl_compatibility",
+    "returned": true,
+    "root": {
+      "aggregate_objects": 0,
+      "batches": 16,
+      "drawn": 563,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 563,
+      "projected": 563,
+      "total_entries": 563,
+      "transform_uploads": 563,
+      "visible_directories": 14,
+      "visible_files": 498,
+      "visible_roofs": 512
+    },
+    "search_ms": 144.94,
+    "selected": 130,
+    "vsync": 1,
+    "window": [
+      1440,
+      900
+    ],
+    "case": "git-upstream.git",
+    "head": "566b6997dd4710b625c0882cf10a7443bf52d183",
+    "memory": {
+      "empty": {
+        "working_mib": 260.45,
+        "peak_mib": 260.45,
+        "private_mib": 258.17,
+        "gpu_dedicated_mib": 50.05,
+        "gpu_shared_mib": 11.17
+      },
+      "district": {
+        "working_mib": 458.98,
+        "peak_mib": 464.18,
+        "private_mib": 504.88,
+        "gpu_dedicated_mib": 71.0,
+        "gpu_shared_mib": 33.16
+      },
+      "closed_2s": {
+        "working_mib": 369.27,
+        "peak_mib": 474.46,
+        "private_mib": 407.25,
+        "gpu_dedicated_mib": 70.88,
+        "gpu_shared_mib": 33.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  },
+  "typescript": {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "box_ms": 0.894,
+    "box_total_ms": 19.169,
+    "commit": "23091b541b898c22c9695f72b417bdb631261c37",
+    "directories": 741,
+    "directory_ms": 301.041,
+    "district": {
+      "aggregate_objects": 0,
+      "batches": 16,
+      "drawn": 1024,
+      "labels": 7,
+      "off_page": 24148,
+      "page_entries": 1024,
+      "projected": 1024,
+      "total_entries": 25172,
+      "transform_uploads": 1066,
+      "visible_directories": 0,
+      "visible_files": 998,
+      "visible_roofs": 998
+    },
+    "district_entries": 25172,
+    "district_switch_ms": 120.866,
+    "engine": "4.6.3-stable (official)",
+    "files": 69719,
+    "first_frame_ms": 111.447,
+    "layer_ms": 84.966,
+    "orbit_frames_ms": {
+      "max": 8.173,
+      "n": 90,
+      "over_33ms": 0,
+      "p50": 6.975,
+      "p95": 7.724,
+      "p99": 8.173
+    },
+    "path": [
+      "4b2efbfc27503ef369659acc4290a85701d53d16",
+      "265968360de01b8a3d3a9789f7c9edd0d9cc628b",
+      "091247c9f5f35a82a02699f2725d6b469c0ab1bf",
+      "23091b541b898c22c9695f72b417bdb631261c37"
+    ],
+    "path_ms": 127.034,
+    "playback_frames_ms": {
+      "max": 5.483,
+      "n": 232,
+      "over_33ms": 0,
+      "p50": 5.001,
+      "p95": 5.106,
+      "p99": 5.152
+    },
+    "preview_ms": 175.222,
+    "renderer": "gl_compatibility",
+    "returned": true,
+    "root": {
+      "aggregate_objects": 0,
+      "batches": 14,
+      "drawn": 26,
+      "labels": 7,
+      "off_page": 0,
+      "page_entries": 26,
+      "projected": 26,
+      "total_entries": 26,
+      "transform_uploads": 26,
+      "visible_directories": 6,
+      "visible_files": 20,
+      "visible_roofs": 26
+    },
+    "search_ms": 370.043,
+    "selected": 1024,
+    "vsync": 1,
+    "window": [
+      1440,
+      900
+    ],
+    "case": "TypeScript.git",
+    "head": "23091b541b898c22c9695f72b417bdb631261c37",
+    "memory": {
+      "empty": {
+        "working_mib": 261.83,
+        "peak_mib": 261.83,
+        "private_mib": 260.51,
+        "gpu_dedicated_mib": 50.05,
+        "gpu_shared_mib": 11.17
+      },
+      "district": {
+        "working_mib": 399.62,
+        "peak_mib": 404.81,
+        "private_mib": 443.68,
+        "gpu_dedicated_mib": 69.0,
+        "gpu_shared_mib": 31.16
+      },
+      "closed_2s": {
+        "working_mib": 367.25,
+        "peak_mib": 409.02,
+        "private_mib": 404.46,
+        "gpu_dedicated_mib": 68.88,
+        "gpu_shared_mib": 31.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  }
+}
