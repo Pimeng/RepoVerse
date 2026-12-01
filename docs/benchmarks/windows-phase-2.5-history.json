@@ -1,0 +1,452 @@
+{
+  "environment": "Windows 11 x64, i5-12400, release, Rust 1.88.0, Git 2.55.0.windows.5; worker monotonic wall time. File-system cache and desktop load uncontrolled.",
+  "baseline_git": {
+    "repo": "target\\bench-1000000-phase2",
+    "tip": "834473d5113a591f264e67531668c676c5a885ba",
+    "source": "Baseline Git plumbing only; cat-file output drained to null; process start included, no UI or Rust parse.",
+    "pages": [
+      {
+        "limit": 100000,
+        "id_bytes": 4100041,
+        "walk_s": 4.6579,
+        "cat_file_to_null_s": 0.688
+      },
+      {
+        "limit": 200000,
+        "id_bytes": 8200041,
+        "walk_s": 4.9549,
+        "cat_file_to_null_s": 1.3295
+      },
+      {
+        "limit": 400000,
+        "id_bytes": 16400041,
+        "walk_s": 5.2556,
+        "cat_file_to_null_s": 2.872
+      },
+      {
+        "limit": 800000,
+        "id_bytes": 32800041,
+        "walk_s": 6.1096,
+        "cat_file_to_null_s": 5.2373
+      },
+      {
+        "limit": 1000000,
+        "id_bytes": 41000000,
+        "walk_s": 6.1673,
+        "cat_file_to_null_s": 6.7009
+      }
+    ]
+  },
+  "baseline_application": [
+    {
+      "rows": 100000,
+      "wall_s": 6.096,
+      "open_s": 0.297,
+      "history_s": 5.534,
+      "topology_s": 0.056,
+      "layout_s": 0.086
+    },
+    {
+      "rows": 200000,
+      "wall_s": 7.04,
+      "open_s": 0.0,
+      "history_s": 6.458,
+      "topology_s": 0.165,
+      "layout_s": 0.197
+    },
+    {
+      "rows": 400000,
+      "wall_s": 8.822,
+      "open_s": 0.0,
+      "history_s": 7.864,
+      "topology_s": 0.311,
+      "layout_s": 0.4
+    },
+    {
+      "rows": 800000,
+      "wall_s": 12.697,
+      "open_s": 0.0,
+      "history_s": 10.615,
+      "topology_s": 0.709,
+      "layout_s": 0.925
+    },
+    {
+      "rows": 1000000,
+      "wall_s": 15.757,
+      "open_s": 0.0,
+      "history_s": 12.584,
+      "topology_s": 1.248,
+      "layout_s": 1.193
+    }
+  ],
+  "cold_index": [
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 2,
+      "git_ms": 766.437,
+      "history_ms": 6965.059,
+      "hits": 0,
+      "index_bytes": 32538624,
+      "insert_ms": 253.761,
+      "layout_ms": 85.07,
+      "lookup_ms": 38.087,
+      "metric": "snapshot",
+      "misses": 100000,
+      "open_ms": 278.173,
+      "rows": 100000,
+      "status": "Ready",
+      "topology_ms": 68.58,
+      "walk_ms": 5750.965,
+      "wall_ms": 7526.032
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 2,
+      "git_ms": 737.849,
+      "history_ms": 1308.322,
+      "hits": 0,
+      "index_bytes": 65081344,
+      "insert_ms": 330.534,
+      "layout_ms": 172.404,
+      "lookup_ms": 77.529,
+      "metric": "snapshot",
+      "misses": 100000,
+      "open_ms": 0.0,
+      "rows": 200000,
+      "status": "Ready",
+      "topology_ms": 119.093,
+      "walk_ms": 0.0,
+      "wall_ms": 1755.304
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 4,
+      "git_ms": 1363.539,
+      "history_ms": 3112.827,
+      "hits": 0,
+      "index_bytes": 130121728,
+      "insert_ms": 1240.715,
+      "layout_ms": 354.075,
+      "lookup_ms": 163.999,
+      "metric": "snapshot",
+      "misses": 200000,
+      "open_ms": 0.0,
+      "rows": 400000,
+      "status": "Ready",
+      "topology_ms": 246.732,
+      "walk_ms": 0.0,
+      "wall_ms": 3892.268
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 7,
+      "git_ms": 2890.079,
+      "history_ms": 13403.13,
+      "hits": 0,
+      "index_bytes": 260407296,
+      "insert_ms": 9289.44,
+      "layout_ms": 800.153,
+      "lookup_ms": 452.135,
+      "metric": "snapshot",
+      "misses": 400000,
+      "open_ms": 0.0,
+      "rows": 800000,
+      "status": "Ready",
+      "topology_ms": 633.764,
+      "walk_ms": 0.0,
+      "wall_ms": 15072.76
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 4,
+      "git_ms": 1320.921,
+      "history_ms": 3623.48,
+      "hits": 0,
+      "index_bytes": 325382144,
+      "insert_ms": 1418.368,
+      "layout_ms": 1234.886,
+      "lookup_ms": 228.464,
+      "metric": "snapshot",
+      "misses": 200000,
+      "open_ms": 0.0,
+      "rows": 1000000,
+      "status": "Ready",
+      "topology_ms": 909.319,
+      "walk_ms": 0.0,
+      "wall_ms": 6156.179
+    },
+    {
+      "metric": "search",
+      "more": false,
+      "ms": 10.985,
+      "rows": [
+        999999
+      ],
+      "term": "f4706b3f468f1ad4dc29a1872961d6430481fe4b"
+    },
+    {
+      "metric": "search",
+      "more": false,
+      "ms": 3817.909,
+      "rows": [],
+      "term": "history-profile-no-match-4535dd51"
+    },
+    {
+      "canceled": true,
+      "metric": "cancel",
+      "ms": 4.62
+    }
+  ],
+  "warm_index": [
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 6177.072,
+      "hits": 100000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 68.91,
+      "lookup_ms": 242.41,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 278.684,
+      "rows": 100000,
+      "status": "Ready",
+      "topology_ms": 42.913,
+      "walk_ms": 5798.793,
+      "wall_ms": 6681.679
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 390.1,
+      "hits": 100000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 153.296,
+      "lookup_ms": 226.42,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 200000,
+      "status": "Ready",
+      "topology_ms": 113.978,
+      "walk_ms": 0.0,
+      "wall_ms": 799.366
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 769.932,
+      "hits": 200000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 361.404,
+      "lookup_ms": 429.741,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 400000,
+      "status": "Ready",
+      "topology_ms": 247.591,
+      "walk_ms": 0.0,
+      "wall_ms": 1553.178
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 1601.956,
+      "hits": 400000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 809.028,
+      "lookup_ms": 910.467,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 800000,
+      "status": "Ready",
+      "topology_ms": 565.322,
+      "walk_ms": 0.0,
+      "wall_ms": 3224.176
+    },
+    {
+      "complete": true,
+      "covered": 1000000,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 1099.897,
+      "hits": 200000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 1325.254,
+      "lookup_ms": 500.994,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 1000000,
+      "status": "Ready",
+      "topology_ms": 1006.002,
+      "walk_ms": 0.0,
+      "wall_ms": 3825.205
+    },
+    {
+      "metric": "search",
+      "more": false,
+      "ms": 7.372,
+      "rows": [
+        999999
+      ],
+      "term": "f4706b3f468f1ad4dc29a1872961d6430481fe4b"
+    },
+    {
+      "metric": "search",
+      "more": false,
+      "ms": 3799.019,
+      "rows": [],
+      "term": "history-profile-no-match-4535dd51"
+    },
+    {
+      "canceled": true,
+      "metric": "cancel",
+      "ms": 4.674
+    }
+  ],
+  "one_new_commit": [
+    {
+      "complete": true,
+      "covered": 1000001,
+      "git_batches": 1,
+      "git_ms": 31.75,
+      "history_ms": 6389.86,
+      "hits": 99999,
+      "index_bytes": 325382144,
+      "insert_ms": 2.981,
+      "layout_ms": 68.177,
+      "lookup_ms": 245.298,
+      "metric": "snapshot",
+      "misses": 1,
+      "open_ms": 281.351,
+      "rows": 100000,
+      "status": "Ready",
+      "topology_ms": 39.187,
+      "walk_ms": 5978.328,
+      "wall_ms": 6895.739
+    },
+    {
+      "complete": true,
+      "covered": 1000001,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 412.642,
+      "hits": 100000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 221.301,
+      "lookup_ms": 238.764,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 200000,
+      "status": "Ready",
+      "topology_ms": 136.946,
+      "walk_ms": 0.0,
+      "wall_ms": 926.876
+    },
+    {
+      "complete": true,
+      "covered": 1000001,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 817.989,
+      "hits": 200000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 464.83,
+      "lookup_ms": 470.305,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 400000,
+      "status": "Ready",
+      "topology_ms": 258.016,
+      "walk_ms": 0.0,
+      "wall_ms": 1754.161
+    },
+    {
+      "complete": true,
+      "covered": 1000001,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 1657.727,
+      "hits": 400000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 922.93,
+      "lookup_ms": 915.472,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 800000,
+      "status": "Ready",
+      "topology_ms": 615.957,
+      "walk_ms": 0.0,
+      "wall_ms": 3461.076
+    },
+    {
+      "complete": true,
+      "covered": 1000001,
+      "git_batches": 0,
+      "git_ms": 0.0,
+      "history_ms": 1094.3,
+      "hits": 200000,
+      "index_bytes": 325382144,
+      "insert_ms": 0.0,
+      "layout_ms": 1268.303,
+      "lookup_ms": 473.724,
+      "metric": "snapshot",
+      "misses": 0,
+      "open_ms": 0.0,
+      "rows": 1000000,
+      "status": "Ready",
+      "topology_ms": 923.541,
+      "walk_ms": 0.0,
+      "wall_ms": 3682.495
+    },
+    {
+      "metric": "search",
+      "more": false,
+      "ms": 11.437,
+      "rows": [
+        1000000
+      ],
+      "term": "f4706b3f468f1ad4dc29a1872961d6430481fe4b"
+    },
+    {
+      "metric": "search",
+      "more": false,
+      "ms": 3678.628,
+      "rows": [],
+      "term": "history-profile-no-match-4535dd51"
+    },
+    {
+      "canceled": true,
+      "metric": "cancel",
+      "ms": 4.584
+    }
+  ],
+  "updated_tip": "e0717f665869c25ece84d4e85d3312694ce91eda"
+}

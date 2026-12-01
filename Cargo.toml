@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/git",
+    "crates/cli",
+    "crates/layout",
+    "crates/application",
+    "crates/gdextension",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[workspace.dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+tempfile = "3"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+repoverse-core = { path = "crates/core" }
+repoverse-git = { path = "crates/git" }
+repoverse-layout = { path = "crates/layout" }
+repoverse-application = { path = "crates/application" }

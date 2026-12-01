@@ -1,0 +1,12 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = "4.5"
+reloadable = false
+
+[libraries]
+windows.debug.x86_64 = "res://extensions/debug/repoverse_gdextension.dll"
+windows.release.x86_64 = "res://extensions/release/repoverse_gdextension.dll"
+linux.debug.x86_64 = "res://extensions/debug/librepoverse_gdextension.so"
+linux.release.x86_64 = "res://extensions/release/librepoverse_gdextension.so"
+macos.debug = "res://extensions/debug/librepoverse_gdextension.dylib"
+macos.release = "res://extensions/release/librepoverse_gdextension.dylib"

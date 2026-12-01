@@ -1,0 +1,18 @@
+config_version=5
+
+[application]
+config/name="RepoVerse"
+config/version="0.4.0-alpha"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/min_width=920
+window/size/min_height=600
+window/dpi/allow_hidpi=true
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.044, 0.054, 0.078, 1)

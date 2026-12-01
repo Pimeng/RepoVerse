@@ -1,0 +1,1090 @@
+[
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 1085.405,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 913.342,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 205.234014664654,
+            "max_ms": 7.859,
+            "mode": 0,
+            "p50_ms": 4.82,
+            "p95_ms": 6.634,
+            "p99_ms": 7.366,
+            "viewport_cpu_p95_ms": 5.38199996948242,
+            "viewport_gpu_p95_ms": 0.577000021934509
+          },
+          "on": {
+            "fps": 192.928402340607,
+            "max_ms": 10.109,
+            "mode": 1,
+            "p50_ms": 5.008,
+            "p95_ms": 6.778,
+            "p99_ms": 9.817,
+            "viewport_cpu_p95_ms": 5.06400012969971,
+            "viewport_gpu_p95_ms": 0.574000000953674
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 29313121,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 395.85,
+        "peak_mib": 417.33,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 239.81,
+        "peak_mib": 417.33,
+        "gpu_dedicated_mib": 90.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 1,
+    "stage": "old",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 807.631,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 633.803,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 235.241534245286,
+            "max_ms": 9.828,
+            "mode": 0,
+            "p50_ms": 3.993,
+            "p95_ms": 6.119,
+            "p99_ms": 7.786,
+            "viewport_cpu_p95_ms": 4.84899997711182,
+            "viewport_gpu_p95_ms": 0.600000023841858
+          },
+          "on": {
+            "fps": 196.020522041854,
+            "max_ms": 10.066,
+            "mode": 1,
+            "p50_ms": 4.996,
+            "p95_ms": 6.563,
+            "p99_ms": 9.687,
+            "viewport_cpu_p95_ms": 5.14599990844727,
+            "viewport_gpu_p95_ms": 0.472000002861023
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 395.27,
+        "peak_mib": 405.04,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 239.05,
+        "peak_mib": 405.04,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 2,
+    "stage": "new",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 801.148,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 631.504,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 357.445409149887,
+            "max_ms": 6.326,
+            "mode": 0,
+            "p50_ms": 2.615,
+            "p95_ms": 3.93,
+            "p99_ms": 5.27,
+            "viewport_cpu_p95_ms": 2.97900009155273,
+            "viewport_gpu_p95_ms": 0.492000013589859
+          },
+          "on": {
+            "fps": 200.009867153446,
+            "max_ms": 5.652,
+            "mode": 1,
+            "p50_ms": 5.001,
+            "p95_ms": 5.083,
+            "p99_ms": 5.121,
+            "viewport_cpu_p95_ms": 3.29900002479553,
+            "viewport_gpu_p95_ms": 0.458999991416931
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 395.06,
+        "peak_mib": 404.78,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 238.97,
+        "peak_mib": 404.78,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 3,
+    "stage": "new",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 1234.703,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 1033.976,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 237.726761614735,
+            "max_ms": 6.114,
+            "mode": 0,
+            "p50_ms": 3.998,
+            "p95_ms": 5.593,
+            "p99_ms": 5.928,
+            "viewport_cpu_p95_ms": 4.55900001525879,
+            "viewport_gpu_p95_ms": 0.476000010967255
+          },
+          "on": {
+            "fps": 195.384369901689,
+            "max_ms": 10.079,
+            "mode": 1,
+            "p50_ms": 4.993,
+            "p95_ms": 6.646,
+            "p99_ms": 10.032,
+            "viewport_cpu_p95_ms": 5.14200019836426,
+            "viewport_gpu_p95_ms": 0.497999995946884
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 397.03,
+        "peak_mib": 417.6,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 239.31,
+        "peak_mib": 417.6,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 4,
+    "stage": "old",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 785.638,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 615.058,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 288.66221421238,
+            "max_ms": 8.265,
+            "mode": 0,
+            "p50_ms": 3.4,
+            "p95_ms": 4.767,
+            "p99_ms": 6.158,
+            "viewport_cpu_p95_ms": 3.47300004959106,
+            "viewport_gpu_p95_ms": 0.462000012397766
+          },
+          "on": {
+            "fps": 197.370758337928,
+            "max_ms": 15.126,
+            "mode": 1,
+            "p50_ms": 5.0,
+            "p95_ms": 5.737,
+            "p99_ms": 8.264,
+            "viewport_cpu_p95_ms": 4.3600001335144,
+            "viewport_gpu_p95_ms": 0.46399998664856
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 29313121,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 394.78,
+        "peak_mib": 404.44,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 239.49,
+        "peak_mib": 404.44,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 5,
+    "stage": "new",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 858.594,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 711.816,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 308.3111434952,
+            "max_ms": 5.906,
+            "mode": 0,
+            "p50_ms": 3.057,
+            "p95_ms": 4.573,
+            "p99_ms": 5.226,
+            "viewport_cpu_p95_ms": 3.61700010299683,
+            "viewport_gpu_p95_ms": 0.532999992370605
+          },
+          "on": {
+            "fps": 200.006933573697,
+            "max_ms": 9.998,
+            "mode": 1,
+            "p50_ms": 4.996,
+            "p95_ms": 5.096,
+            "p99_ms": 5.96,
+            "viewport_cpu_p95_ms": 3.54299998283386,
+            "viewport_gpu_p95_ms": 0.453999996185303
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 399.81,
+        "peak_mib": 416.27,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 238.51,
+        "peak_mib": 416.27,
+        "gpu_dedicated_mib": 90.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 6,
+    "stage": "old",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 846.923,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 699.386,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 353.653059275789,
+            "max_ms": 5.471,
+            "mode": 0,
+            "p50_ms": 2.66,
+            "p95_ms": 4.036,
+            "p99_ms": 4.87,
+            "viewport_cpu_p95_ms": 3.28399991989136,
+            "viewport_gpu_p95_ms": 0.527999997138977
+          },
+          "on": {
+            "fps": 199.995600096798,
+            "max_ms": 5.441,
+            "mode": 1,
+            "p50_ms": 5.002,
+            "p95_ms": 5.084,
+            "p99_ms": 5.109,
+            "viewport_cpu_p95_ms": 3.34800004959106,
+            "viewport_gpu_p95_ms": 0.453000009059906
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 396.33,
+        "peak_mib": 416.46,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 239.2,
+        "peak_mib": 416.46,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 7,
+    "stage": "old",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 878.908,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 708.858,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 382.26202277772,
+            "max_ms": 4.45,
+            "mode": 0,
+            "p50_ms": 2.492,
+            "p95_ms": 3.412,
+            "p99_ms": 3.956,
+            "viewport_cpu_p95_ms": 2.81500005722046,
+            "viewport_gpu_p95_ms": 0.448000013828278
+          },
+          "on": {
+            "fps": 200.01266746894,
+            "max_ms": 10.0,
+            "mode": 1,
+            "p50_ms": 4.997,
+            "p95_ms": 5.059,
+            "p99_ms": 5.088,
+            "viewport_cpu_p95_ms": 3.44000005722046,
+            "viewport_gpu_p95_ms": 0.465000003576279
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 393.59,
+        "peak_mib": 403.45,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 237.13,
+        "peak_mib": 403.45,
+        "gpu_dedicated_mib": 90.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 8,
+    "stage": "new",
+    "viewport_timer_queries": true
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 742.228,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 580.293,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 412.113952255225,
+            "max_ms": 3.85,
+            "mode": 0,
+            "p50_ms": 2.335,
+            "p95_ms": 3.081,
+            "p99_ms": 3.422
+          },
+          "on": {
+            "fps": 200.00333338889,
+            "max_ms": 5.129,
+            "mode": 1,
+            "p50_ms": 5.001,
+            "p95_ms": 5.091,
+            "p99_ms": 5.111
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 394.02,
+        "peak_mib": 403.84,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 239.04,
+        "peak_mib": 403.84,
+        "gpu_dedicated_mib": 90.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 1,
+    "stage": "new",
+    "viewport_timer_queries": false
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 923.811,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 756.993,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 233.613201949268,
+            "max_ms": 6.601,
+            "mode": 0,
+            "p50_ms": 4.172,
+            "p95_ms": 5.756,
+            "p99_ms": 6.257
+          },
+          "on": {
+            "fps": 150.507813362284,
+            "max_ms": 9.182,
+            "mode": 1,
+            "p50_ms": 6.53,
+            "p95_ms": 8.391,
+            "p99_ms": 8.823
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 399.33,
+        "peak_mib": 415.89,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 237.71,
+        "peak_mib": 415.89,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 2,
+    "stage": "old",
+    "viewport_timer_queries": false
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 1219.875,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 1063.027,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 206.920811405475,
+            "max_ms": 8.252,
+            "mode": 0,
+            "p50_ms": 4.638,
+            "p95_ms": 6.912,
+            "p99_ms": 7.755
+          },
+          "on": {
+            "fps": 200.00333338889,
+            "max_ms": 10.066,
+            "mode": 1,
+            "p50_ms": 5.0,
+            "p95_ms": 5.644,
+            "p99_ms": 6.99
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27182929,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 402.0,
+        "peak_mib": 416.92,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 239.38,
+        "peak_mib": 416.92,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 3,
+    "stage": "old",
+    "viewport_timer_queries": false
+  },
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cases": [
+      {
+        "build_to_frame_ms": 1093.719,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 891.649,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 305.555300926138,
+            "max_ms": 5.963,
+            "mode": 0,
+            "p50_ms": 3.024,
+            "p95_ms": 4.944,
+            "p99_ms": 5.482
+          },
+          "on": {
+            "fps": 191.432380021351,
+            "max_ms": 10.087,
+            "mode": 1,
+            "p50_ms": 5.01,
+            "p95_ms": 6.751,
+            "p99_ms": 8.718
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 29313121,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 300,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 394.35,
+        "peak_mib": 404.16,
+        "gpu_dedicated_mib": 97.2,
+        "gpu_shared_mib": 27.16
+      },
+      "closed": {
+        "working_mib": 238.39,
+        "peak_mib": 404.16,
+        "gpu_dedicated_mib": 94.62,
+        "gpu_shared_mib": 27.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0",
+    "round": 4,
+    "stage": "new",
+    "viewport_timer_queries": false
+  }
+]

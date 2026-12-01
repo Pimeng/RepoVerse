@@ -1,0 +1,409 @@
+[
+  {
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "cycles": [
+      {
+        "closed_2000": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 2014.927,
+          "godot_static_bytes": 122384709,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "closed_300": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 298.377,
+          "godot_static_bytes": 122382717,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "closed_8000": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 8014.84,
+          "godot_static_bytes": 122386697,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "loaded": {
+          "cache_status": "Ready",
+          "godot_static_bytes": 119099619,
+          "node_count": 643,
+          "object_count": 3098,
+          "orphan_nodes": 0,
+          "total": 1000000
+        },
+        "small_count": 1,
+        "spatial": {
+          "aggregates": 0,
+          "build_ms": 278.832,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "godot_static_bytes": 324816066,
+          "labels": 0,
+          "node_count": 644,
+          "object_count": 3116,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 1,
+          "total": 1000000,
+          "video_mem_bytes": 33072303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "switch_ms": 532.733
+      },
+      {
+        "closed_2000": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 2015.277,
+          "godot_static_bytes": 122408029,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "closed_300": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 298.197,
+          "godot_static_bytes": 122406037,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "closed_8000": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 8014.014,
+          "godot_static_bytes": 122410017,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "loaded": {
+          "cache_status": "Ready",
+          "godot_static_bytes": 123871695,
+          "node_count": 643,
+          "object_count": 3115,
+          "orphan_nodes": 0,
+          "total": 1000000
+        },
+        "small_count": 1,
+        "spatial": {
+          "aggregates": 0,
+          "build_ms": 288.299,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "godot_static_bytes": 324843324,
+          "labels": 0,
+          "node_count": 644,
+          "object_count": 3117,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 1,
+          "total": 1000000,
+          "video_mem_bytes": 33072303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "switch_ms": 499.339
+      },
+      {
+        "closed_2000": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 2014.314,
+          "godot_static_bytes": 122426565,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "closed_300": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 297.867,
+          "godot_static_bytes": 122424573,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "closed_8000": {
+          "aggregates": 0,
+          "build_ms": 0.0,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "elapsed_ms": 8014.64,
+          "godot_static_bytes": 122428553,
+          "labels": 0,
+          "node_count": 606,
+          "object_count": 3018,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 0,
+          "total": 0,
+          "video_mem_bytes": 24811303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "loaded": {
+          "cache_status": "Ready",
+          "godot_static_bytes": 123894935,
+          "node_count": 643,
+          "object_count": 3115,
+          "orphan_nodes": 0,
+          "total": 1000000
+        },
+        "small_count": 1,
+        "spatial": {
+          "aggregates": 0,
+          "build_ms": 228.667,
+          "cached_chunks": 0,
+          "crossing_batches": 0,
+          "draw_calls": 0,
+          "godot_static_bytes": 324861560,
+          "labels": 0,
+          "node_count": 644,
+          "object_count": 3117,
+          "orphan_nodes": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 0,
+          "submitted_nodes": 1,
+          "total": 1000000,
+          "video_mem_bytes": 33072303,
+          "visible_edge_candidates": 0,
+          "visible_nodes": 0
+        },
+        "switch_ms": 499.882
+      }
+    ],
+    "empty": {
+      "godot_static_bytes": 116644569,
+      "node_count": 606,
+      "object_count": 2966,
+      "orphan_nodes": 0
+    },
+    "engine": "4.6.3-stable (official)",
+    "renderer": "gl_compatibility",
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-1000000-phase2",
+    "head": "834473d5113a591f264e67531668c676c5a885ba",
+    "memory": {
+      "empty": {
+        "working_mib": 241.91,
+        "peak_mib": 241.91,
+        "private_mib": 244.0,
+        "gpu_dedicated_mib": 49.57,
+        "gpu_shared_mib": 8.17
+      },
+      "cycle_1_loaded": {
+        "working_mib": 1556.0,
+        "peak_mib": 1589.97,
+        "private_mib": 1601.56,
+        "gpu_dedicated_mib": 53.45,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_1_spatial": {
+        "working_mib": 1634.45,
+        "peak_mib": 1783.81,
+        "private_mib": 1701.28,
+        "gpu_dedicated_mib": 71.79,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_1_closed_300": {
+        "working_mib": 803.4,
+        "peak_mib": 1783.81,
+        "private_mib": 849.75,
+        "gpu_dedicated_mib": 67.41,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_1_closed_2000": {
+        "working_mib": 294.75,
+        "peak_mib": 1783.81,
+        "private_mib": 328.66,
+        "gpu_dedicated_mib": 67.41,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_1_closed_8000": {
+        "working_mib": 294.75,
+        "peak_mib": 1783.81,
+        "private_mib": 316.5,
+        "gpu_dedicated_mib": 67.41,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_2_loaded": {
+        "working_mib": 1573.54,
+        "peak_mib": 1783.81,
+        "private_mib": 1641.96,
+        "gpu_dedicated_mib": 67.41,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_2_spatial": {
+        "working_mib": 1745.8,
+        "peak_mib": 1899.7,
+        "private_mib": 1807.05,
+        "gpu_dedicated_mib": 75.91,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_2_closed_300": {
+        "working_mib": 818.86,
+        "peak_mib": 1899.7,
+        "private_mib": 865.69,
+        "gpu_dedicated_mib": 66.59,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_2_closed_2000": {
+        "working_mib": 300.38,
+        "peak_mib": 1899.7,
+        "private_mib": 331.46,
+        "gpu_dedicated_mib": 66.59,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_2_closed_8000": {
+        "working_mib": 299.62,
+        "peak_mib": 1899.7,
+        "private_mib": 316.25,
+        "gpu_dedicated_mib": 66.59,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_3_loaded": {
+        "working_mib": 1579.59,
+        "peak_mib": 1899.7,
+        "private_mib": 1645.51,
+        "gpu_dedicated_mib": 66.59,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_3_spatial": {
+        "working_mib": 1764.18,
+        "peak_mib": 1918.87,
+        "private_mib": 1832.34,
+        "gpu_dedicated_mib": 75.91,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_3_closed_300": {
+        "working_mib": 909.69,
+        "peak_mib": 1918.87,
+        "private_mib": 962.78,
+        "gpu_dedicated_mib": 71.54,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_3_closed_2000": {
+        "working_mib": 309.07,
+        "peak_mib": 1918.87,
+        "private_mib": 345.74,
+        "gpu_dedicated_mib": 71.54,
+        "gpu_shared_mib": 31.16
+      },
+      "cycle_3_closed_8000": {
+        "working_mib": 309.07,
+        "peak_mib": 1918.87,
+        "private_mib": 338.25,
+        "gpu_dedicated_mib": 71.54,
+        "gpu_shared_mib": 31.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  }
+]

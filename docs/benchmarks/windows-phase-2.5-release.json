@@ -1,0 +1,381 @@
+{
+  "version": "0.3.1-alpha",
+  "platform": "Windows x86_64",
+  "package": {
+    "SHA256": "4b903d29acf691eb297a04fd01173dd1a8721f7733323e520ec92c39ed745612",
+    "PackedBytes": 39406575,
+    "UnpackedBytes": 109391019,
+    "ProductVersion": "0.3.1.0",
+    "Topology": "RepoVerse smoke: 12000 real commits, first graph draw 0.08 ms",
+    "Spatial": "RepoVerse spatial smoke: 12000 real commits, 256 submitted nodes, 64 aggregates"
+  },
+  "cargo_gates": [
+    "fmt --all -- --check",
+    "clippy --workspace --all-targets -- -D warnings",
+    "test --workspace",
+    "build --workspace --release"
+  ],
+  "desktop_gates": [
+    "Smoke",
+    "Export -Profile Release",
+    "Verify -Repository bench-nonlinear"
+  ],
+  "million_warm_graphics": {
+    "2d_first_draw_cpu_ms": 0.25,
+    "2d_frames": {
+      "fps": 199.997000044999,
+      "max_ms": 7.815,
+      "mean_ms": 5.000075,
+      "p50_ms": 4.996,
+      "p95_ms": 5.067,
+      "p99_ms": 7.196
+    },
+    "3d_detail_frames": {
+      "fps": 199.990000499975,
+      "max_ms": 5.105,
+      "mean_ms": 5.00025,
+      "p50_ms": 4.998,
+      "p95_ms": 5.064,
+      "p99_ms": 5.105
+    },
+    "3d_overview_frames": {
+      "fps": 137.011169835621,
+      "max_ms": 25.971,
+      "mean_ms": 7.298675,
+      "p50_ms": 4.992,
+      "p95_ms": 20.676,
+      "p99_ms": 25.064
+    },
+    "3d_playback_frames": {
+      "fps": 200.033338889815,
+      "max_ms": 5.086,
+      "mean_ms": 4.99916666666666,
+      "p50_ms": 5.0,
+      "p95_ms": 5.059,
+      "p99_ms": 5.084
+    },
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "branch_tree": {
+      "bridge_ms": 90.657,
+      "first_frame_ms": 1804.678,
+      "index_ms": 147.079,
+      "layout_ms": 1067.0463,
+      "main_thread_build_ms": 198.697,
+      "render": {
+        "aggregates": 8192,
+        "build_ms": 198.697,
+        "cached_chunks": 1,
+        "crossing_batches": 0,
+        "draw_calls": 2,
+        "labels": 2,
+        "submitted_aggregates": 8192,
+        "submitted_edges": 0,
+        "submitted_nodes": 2,
+        "total": 1000000,
+        "video_mem_bytes": 33641205,
+        "visible_edge_candidates": 0,
+        "visible_nodes": 2
+      }
+    },
+    "closed_render": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 25297545,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "count": 1000000,
+    "detail_render": {
+      "aggregates": 0,
+      "build_ms": 158.077,
+      "cached_chunks": 30,
+      "crossing_batches": 0,
+      "draw_calls": 3,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 122,
+      "submitted_nodes": 123,
+      "total": 1000000,
+      "video_mem_bytes": 35371411,
+      "visible_edge_candidates": 122,
+      "visible_nodes": 29
+    },
+    "engine": "4.6.3-stable (official)",
+    "expanded_aggregate_commits": 123,
+    "expanded_aggregate_render": {
+      "aggregates": 0,
+      "build_ms": 158.077,
+      "cached_chunks": 2,
+      "crossing_batches": 0,
+      "draw_calls": 3,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 123,
+      "submitted_nodes": 124,
+      "total": 1000000,
+      "video_mem_bytes": 33226163,
+      "visible_edge_candidates": 123,
+      "visible_nodes": 55
+    },
+    "first_2d_ms": 7092.627,
+    "first_2d_with_inspector_ms": 7151.008,
+    "first_3d_ms": 2060.085,
+    "galaxy": {
+      "bridge_ms": 100.5049,
+      "first_frame_ms": 1573.726,
+      "index_ms": 263.3906,
+      "layout_ms": 637.0351,
+      "main_thread_build_ms": 267.289,
+      "render": {
+        "aggregates": 8192,
+        "build_ms": 267.289,
+        "cached_chunks": 0,
+        "crossing_batches": 0,
+        "draw_calls": 2,
+        "labels": 1,
+        "submitted_aggregates": 8192,
+        "submitted_edges": 0,
+        "submitted_nodes": 2,
+        "total": 1000000,
+        "video_mem_bytes": 33550357,
+        "visible_edge_candidates": 0,
+        "visible_nodes": 2
+      }
+    },
+    "git": "2.55.0.windows.5",
+    "has_more": false,
+    "hidden_3d_render": {
+      "aggregates": 8192,
+      "build_ms": 267.289,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "labels": 1,
+      "rendering_paused": true,
+      "submitted_aggregates": 8192,
+      "submitted_edges": 0,
+      "submitted_nodes": 2,
+      "total": 1000000,
+      "video_mem_bytes": 34358081,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 2
+    },
+    "initial_count": 100000,
+    "initial_history": {
+      "bridge_ms": 0.376,
+      "cache_bytes": 325382144,
+      "cache_hits": 100000,
+      "cache_misses": 0,
+      "cache_status": "Ready",
+      "history_ms": 6363.1464,
+      "layout_ms": 74.2287,
+      "open_ms": 442.6498,
+      "topology_ms": 59.6931
+    },
+    "lanes": 1,
+    "load_more_pages": [
+      {
+        "bridge_ms": 0.0296,
+        "cache_bytes": 325382144,
+        "cache_hits": 100000,
+        "cache_misses": 0,
+        "cache_status": "Ready",
+        "count": 200000,
+        "elapsed_ms": 765.65,
+        "history_ms": 383.4871,
+        "layout_ms": 153.1828,
+        "limit": 200000,
+        "open_ms": 0.0,
+        "topology_ms": 106.9249
+      },
+      {
+        "bridge_ms": 0.0253,
+        "cache_bytes": 325382144,
+        "cache_hits": 200000,
+        "cache_misses": 0,
+        "cache_status": "Ready",
+        "count": 400000,
+        "elapsed_ms": 1539.752,
+        "history_ms": 757.5244,
+        "layout_ms": 384.021,
+        "limit": 400000,
+        "open_ms": 0.0,
+        "topology_ms": 274.9349
+      },
+      {
+        "bridge_ms": 0.0238,
+        "cache_bytes": 325382144,
+        "cache_hits": 400000,
+        "cache_misses": 0,
+        "cache_status": "Ready",
+        "count": 800000,
+        "elapsed_ms": 3220.112,
+        "history_ms": 1544.0249,
+        "layout_ms": 961.2237,
+        "limit": 800000,
+        "open_ms": 0.0,
+        "topology_ms": 590.9443
+      },
+      {
+        "bridge_ms": 0.0247,
+        "cache_bytes": 325382144,
+        "cache_hits": 200000,
+        "cache_misses": 0,
+        "cache_status": "Ready",
+        "count": 1000000,
+        "elapsed_ms": 3394.56,
+        "history_ms": 1206.7293,
+        "layout_ms": 1130.2991,
+        "limit": 1000000,
+        "open_ms": 0.0,
+        "topology_ms": 931.0635
+      }
+    ],
+    "load_more_total_ms": 8920.074,
+    "missing_parents": 0,
+    "mode": "Windows",
+    "native_2d_layout_ms": 1130.2991,
+    "overview_render": {
+      "aggregates": 8192,
+      "build_ms": 158.077,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "labels": 1,
+      "submitted_aggregates": 8192,
+      "submitted_edges": 0,
+      "submitted_nodes": 1,
+      "total": 1000000,
+      "video_mem_bytes": 33610823,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 1
+    },
+    "picking": {
+      "max_ms": 0.262,
+      "mean_ms": 0.20067,
+      "p50_ms": 0.199,
+      "p95_ms": 0.211,
+      "p99_ms": 0.245
+    },
+    "playback_events": 14,
+    "playback_render": {
+      "aggregates": 0,
+      "build_ms": 158.077,
+      "cached_chunks": 30,
+      "crossing_batches": 0,
+      "draw_calls": 3,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 122,
+      "submitted_nodes": 123,
+      "total": 1000000,
+      "video_mem_bytes": 35327721,
+      "visible_edge_candidates": 122,
+      "visible_nodes": 22
+    },
+    "renderer": "gl_compatibility",
+    "rendering_driver": "opengl3",
+    "repository_switch_ms": 506.909,
+    "requested_count": 1000000,
+    "sample_frames": 120,
+    "screen_hz": 200.0,
+    "shallow": false,
+    "space_viewport": "945x535",
+    "temporal_river": {
+      "bridge_ms": 88.4401,
+      "index_ms": 146.4252,
+      "layout_ms": 632.7258,
+      "main_thread_build_ms": 158.077
+    },
+    "timeline_jump": {
+      "cpu": {
+        "max_ms": 0.14,
+        "mean_ms": 0.1153,
+        "p50_ms": 0.113,
+        "p95_ms": 0.139,
+        "p99_ms": 0.14
+      },
+      "to_frame": {
+        "max_ms": 5.082,
+        "mean_ms": 4.994,
+        "p50_ms": 4.989,
+        "p95_ms": 5.063,
+        "p99_ms": 5.082
+      }
+    },
+    "verified_date_and_stats_dialogs": true,
+    "viewport": "1440x900",
+    "vsync_mode": 1,
+    "vsync_requested": "enabled",
+    "case": "bench-1000000-phase2",
+    "head": "834473d5113a591f264e67531668c676c5a885ba",
+    "memory": {
+      "empty_start": {
+        "working_mib": 241.03,
+        "peak_mib": 241.03,
+        "gpu_dedicated_mib": 49.57,
+        "gpu_shared_mib": 8.17
+      },
+      "2d": {
+        "working_mib": 1204.35,
+        "peak_mib": 1590.04,
+        "gpu_dedicated_mib": 53.45,
+        "gpu_shared_mib": 31.16
+      },
+      "3d_detail": {
+        "working_mib": 1573.23,
+        "peak_mib": 1590.04,
+        "gpu_dedicated_mib": 71.79,
+        "gpu_shared_mib": 31.16
+      },
+      "2d_after_3d": {
+        "working_mib": 1650.77,
+        "peak_mib": 1798.63,
+        "gpu_dedicated_mib": 76.73,
+        "gpu_shared_mib": 31.16
+      },
+      "switched": {
+        "working_mib": 883.02,
+        "peak_mib": 1798.63,
+        "gpu_dedicated_mib": 67.54,
+        "gpu_shared_mib": 31.16
+      },
+      "closed": {
+        "working_mib": 883.3,
+        "peak_mib": 1798.63,
+        "gpu_dedicated_mib": 67.54,
+        "gpu_shared_mib": 31.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  },
+  "overlapping_work": {
+    "cancel_to_ui_ms": 9.624,
+    "inspector_during_search_ms": 36.764,
+    "shutdown_progress": 50,
+    "window_1.00": {
+      "applied_scale": 1.0,
+      "logical_3d": "(555.0, 436.0)",
+      "pixels": "(920, 600)"
+    },
+    "window_1.50": {
+      "applied_scale": 1.5,
+      "logical_3d": "(555.0, 436.0)",
+      "pixels": "(1380, 900)"
+    }
+  },
+  "manual_title_selection": {
+    "case": "git-upstream.git",
+    "count": 83187,
+    "action": "double-click graph title on third visible row",
+    "selected": "3bfbb52c36662f2f9cf137c08ed305c7dc3b0f17"
+  }
+}

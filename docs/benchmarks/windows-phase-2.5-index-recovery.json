@@ -1,0 +1,211 @@
+{
+  "abrupt_termination": {
+    "test": "Windows TerminateProcess on isolated release TaskHub profile with synced rollback journal",
+    "fixture_head": "834473d5113a591f264e67531668c676c5a885ba",
+    "localappdata": "isolated empty folder",
+    "sqlite_reader_version": "3.50.4",
+    "trigger": {
+      "published_rows": 100000,
+      "published_database_bytes": 32538624,
+      "database_bytes_at_trigger": 32538624,
+      "journal_bytes_at_trigger": 3222152,
+      "journal_header": "d9d505f920a163d700000311db23b38f00001f080000020000001000",
+      "journal_records": 785,
+      "child_exit_code": 1,
+      "journal_bytes_after_termination": 3222152,
+      "readonly_attempt_before_recovery": "SQLITE_READONLY_ROLLBACK attempt to write a readonly database"
+    },
+    "after": {
+      "quick_check": "ok",
+      "objects": 1000000,
+      "journal_remains": false,
+      "events": [
+        {
+          "complete": true,
+          "covered": 1000000,
+          "git_batches": 0,
+          "git_ms": 0.0,
+          "history_ms": 6145.653,
+          "hits": 100000,
+          "index_bytes": 32538624,
+          "insert_ms": 0.0,
+          "layout_ms": 64.579,
+          "lookup_ms": 136.743,
+          "metric": "snapshot",
+          "misses": 0,
+          "open_ms": 286.506,
+          "rows": 100000,
+          "status": "Ready",
+          "topology_ms": 41.628,
+          "walk_ms": 5858.284,
+          "wall_ms": 6652.5
+        },
+        {
+          "complete": true,
+          "covered": 1000000,
+          "git_batches": 2,
+          "git_ms": 693.837,
+          "history_ms": 1217.031,
+          "hits": 0,
+          "index_bytes": 65081344,
+          "insert_ms": 299.944,
+          "layout_ms": 149.241,
+          "lookup_ms": 63.486,
+          "metric": "snapshot",
+          "misses": 100000,
+          "open_ms": 0.0,
+          "rows": 200000,
+          "status": "Ready",
+          "topology_ms": 101.797,
+          "walk_ms": 0.0,
+          "wall_ms": 1584.859
+        },
+        {
+          "complete": true,
+          "covered": 1000000,
+          "git_batches": 4,
+          "git_ms": 1299.565,
+          "history_ms": 2527.045,
+          "hits": 0,
+          "index_bytes": 130121728,
+          "insert_ms": 758.259,
+          "layout_ms": 339.462,
+          "lookup_ms": 149.707,
+          "metric": "snapshot",
+          "misses": 200000,
+          "open_ms": 0.0,
+          "rows": 400000,
+          "status": "Ready",
+          "topology_ms": 236.201,
+          "walk_ms": 0.0,
+          "wall_ms": 3217.788
+        },
+        {
+          "complete": true,
+          "covered": 1000000,
+          "git_batches": 7,
+          "git_ms": 2612.627,
+          "history_ms": 6565.912,
+          "hits": 0,
+          "index_bytes": 260407296,
+          "insert_ms": 2953.506,
+          "layout_ms": 773.688,
+          "lookup_ms": 346.452,
+          "metric": "snapshot",
+          "misses": 400000,
+          "open_ms": 0.0,
+          "rows": 800000,
+          "status": "Ready",
+          "topology_ms": 542.774,
+          "walk_ms": 0.0,
+          "wall_ms": 8000.417
+        },
+        {
+          "complete": true,
+          "covered": 1000000,
+          "git_batches": 4,
+          "git_ms": 1355.08,
+          "history_ms": 7202.168,
+          "hits": 0,
+          "index_bytes": 325382144,
+          "insert_ms": 5027.584,
+          "layout_ms": 1190.864,
+          "lookup_ms": 219.95,
+          "metric": "snapshot",
+          "misses": 200000,
+          "open_ms": 0.0,
+          "rows": 1000000,
+          "status": "Ready",
+          "topology_ms": 974.604,
+          "walk_ms": 0.0,
+          "wall_ms": 9508.16
+        },
+        {
+          "metric": "search",
+          "more": false,
+          "ms": 9.854,
+          "rows": [
+            999999
+          ],
+          "term": "f4706b3f468f1ad4dc29a1872961d6430481fe4b"
+        },
+        {
+          "metric": "search",
+          "more": false,
+          "ms": 3712.561,
+          "rows": [],
+          "term": "history-profile-no-match-4535dd51"
+        },
+        {
+          "canceled": true,
+          "metric": "cancel",
+          "ms": 4.607
+        }
+      ]
+    }
+  },
+  "native_separate_probe": {
+    "fixture_head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "rows": 100000,
+    "raw_bytes": 25749952,
+    "reporting": "Uninstrumented release timings, first pass discarded. Allocation including realloc request counts and sizes measured in a separate System allocator run, excluding frees, input preparation and output drops except per-search decoded value drops.",
+    "stages": {
+      "summary_parse_and_install": {
+        "wall_ms": [
+          123.1041,
+          130.6039,
+          123.6829,
+          126.8941,
+          120.7563,
+          121.1851,
+          120.9894
+        ],
+        "median_ms": 123.104,
+        "requested_allocations": 1200000,
+        "requested_bytes": 44526696
+      },
+      "share_existing_prefix": {
+        "wall_ms": [
+          26.1801,
+          25.3105,
+          24.0774,
+          22.7959,
+          24.9893,
+          25.6628,
+          24.765
+        ],
+        "median_ms": 24.989,
+        "requested_allocations": 100001,
+        "requested_bytes": 8876800
+      },
+      "clone_raw_buffers": {
+        "wall_ms": [
+          11.063,
+          10.3474,
+          10.0368,
+          10.8503,
+          10.4197,
+          10.0912,
+          9.0702
+        ],
+        "median_ms": 10.347,
+        "requested_allocations": 100001,
+        "requested_bytes": 28149952
+      },
+      "decode_search_commit": {
+        "wall_ms": [
+          106.5949,
+          103.0562,
+          102.9077,
+          102.9177,
+          102.2492,
+          102.4426,
+          103.4737
+        ],
+        "median_ms": 102.918,
+        "requested_allocations": 999998,
+        "requested_bytes": 28949880
+      }
+    }
+  }
+}

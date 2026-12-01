@@ -1,0 +1,18 @@
+[package]
+name = "repoverse-application"
+version = "0.4.0-alpha"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+repoverse-core.workspace = true
+repoverse-git.workspace = true
+repoverse-layout.workspace = true
+fs2 = "0.4"
+rusqlite = { version = "0.37", features = ["bundled", "limits"] }
+sha1 = "0.10"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile.workspace = true
+serde_json.workspace = true

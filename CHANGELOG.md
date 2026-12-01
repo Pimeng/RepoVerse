@@ -1,0 +1,43 @@
+# 更新记录
+
+版本对应项目的迭代里程碑。当前发布以完整的 Phase 3 源码为基准。早期版本的报告、实测和局部项目副本见[迭代沿革](docs/history.md)。
+
+## v0.4.0-alpha · Phase 3 · Interactive Repository
+
+- 新增 Navigate、Select、Move 和 Inspect 工具，支持框选、轴向移动、固定、分组、展开、隔离及撤销重做。
+- 提交变化支持按选定父对象拆解，目录和文件按需分页。原始路径字节贯穿查询、预览和 Diff。
+- 新增研究工作台、轻量版本比较、标记、备注和本地现场保存。恢复时保留原始对象 ID，检查窗口之外的提交是否仍可访问。
+- Windows x64 阶段验收涵盖实际鼠标键盘交互、独立便携包、多父比较及百万行会话。批量移动、撤销和极端密度框选的长帧已有记录。
+
+[开发报告](docs/phase-3-report.md) · [性能实测](docs/phase-3-performance.md) · [GUI 验收](docs/phase-3-ux-audit.md) · [发布说明](docs/releases/v0.4.0-alpha.md)
+
+## v0.3.1-alpha · Phase 2.5 · Experience & Performance Update
+
+- 固定快照搜索覆盖哈希、消息、身份、时间和引用。图窗口扩展复用固定拓扑行序，SQLite 对象缓存可清理或重建。
+- 增加探索位置回退、相机交接、稳定拾取和时间轴精确拖动。
+- 实测包括百万行扩展、索引恢复、高密度渲染和资源回收。首次采集快照的成本仍取决于遍历规模与缓存。
+
+[开发报告](docs/phase-2.5-report.md) · [性能实测](docs/phase-2.5-performance.md) · [GUI 验收](docs/phase-2.5-ux-audit.md)
+
+## v0.3.0-alpha · Phase 2 · Spatial Repository Exploration
+
+- 新增 Temporal River、Branch Tree、Galaxy，支持轨道相机、自由飞行、空间块聚合和提交拾取。
+- 增加双向历史播放、历史切片和提交空间信息。二维与三维共用会话行号和选择。
+- Windows x64 阶段验收覆盖独立便携包和百万提交线性仓库。
+
+[开发及图形验收](docs/phase-2-report.md) · [性能实测](docs/phase-2-performance.md)
+
+## v0.2.0-alpha · Phase 1 · Desktop Repository Browser
+
+- 新增 Godot 桌面、Rust GDExtension、二维提交拓扑、引用、文件树和统一 Diff。
+- 后台仓库会话支持固定引用范围、分页和取消。Windows x64 阶段验收覆盖独立运行和真实仓库。
+
+[开发及 GUI 证据](docs/phase-1-report.md) · [性能实测](docs/performance.md)
+
+## v0.1.0 · Phase 0 · Git Core & CLI
+
+- 建立核心仓库契约、原始提交和独立 DAG 模型，以及系统 Git 的本地只读后端。
+- CLI 支持引用和提交历史、提交图、历史树、对象查看及快照 Diff，提供带版本的 JSON。
+- 真实临时 Git 仓库覆盖 bare、worktree、shallow、SHA-256 和任意路径字节。
+
+[阶段资料](docs/phase-0-report.md) · [Git 后端决策](docs/decisions/0001-git-cli-backend.md) · [拓扑决策](docs/decisions/0002-raw-commits-and-graph.md)

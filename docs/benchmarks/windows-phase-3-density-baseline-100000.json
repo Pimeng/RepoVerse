@@ -1,0 +1,90 @@
+[
+  {
+    "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1062)",
+    "cases": [
+      {
+        "build_to_frame_ms": 2162.801,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 1991.433,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 127.125108056342,
+            "max_ms": 9.569,
+            "mode": 0,
+            "p50_ms": 7.672,
+            "p95_ms": 9.326,
+            "p99_ms": 9.569
+          },
+          "on": {
+            "fps": 124.135961981293,
+            "max_ms": 10.354,
+            "mode": 1,
+            "p50_ms": 7.99,
+            "p95_ms": 9.507,
+            "p99_ms": 10.354
+          }
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 29313121,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3_angle",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 60,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 431.13,
+        "peak_mib": 440.91,
+        "private_mib": 479.41,
+        "gpu_dedicated_mib": 96.82,
+        "gpu_shared_mib": 29.86
+      },
+      "closed": {
+        "working_mib": 322.04,
+        "peak_mib": 440.91,
+        "private_mib": 372.61,
+        "gpu_dedicated_mib": 96.82,
+        "gpu_shared_mib": 28.86
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  }
+]

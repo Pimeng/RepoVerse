@@ -1,0 +1,100 @@
+[
+  {
+    "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1062)",
+    "cases": [
+      {
+        "build_to_frame_ms": 1397.265,
+        "labels": 0,
+        "rasterized_nodes": 100000,
+        "render": {
+          "aggregates": 0,
+          "build_ms": 988.795,
+          "cached_chunks": 782,
+          "crossing_batches": 0,
+          "draw_calls": 1564,
+          "labels": 0,
+          "submitted_aggregates": 0,
+          "submitted_edges": 99999,
+          "submitted_nodes": 100000,
+          "total": 100000,
+          "video_mem_bytes": 52645909,
+          "visible_edge_candidates": 99999,
+          "visible_nodes": 100000
+        },
+        "requested": 100000,
+        "vsync": {
+          "off": {
+            "fps": 122.026369898535,
+            "max_ms": 10.831,
+            "mode": 0,
+            "p50_ms": 7.944,
+            "p95_ms": 10.038,
+            "p99_ms": 10.831
+          },
+          "on": {
+            "fps": 120.693747661559,
+            "max_ms": 10.6,
+            "mode": 1,
+            "p50_ms": 8.166,
+            "p95_ms": 9.854,
+            "p99_ms": 10.6
+          }
+        },
+        "workspace_box": {
+          "height": 252.0,
+          "p50_ms": 921.067,
+          "p95_ms": 1113.938,
+          "p99_ms": 1113.938,
+          "projected_centers": 8280,
+          "samples": 12,
+          "selected": 8280,
+          "width": 403.200012207031
+        }
+      }
+    ],
+    "closed": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 0,
+      "labels": 0,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 29313121,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "driver": "opengl3_angle",
+    "engine": "4.6.3-stable (official)",
+    "loaded_commits": 100000,
+    "renderer": "gl_compatibility",
+    "sample_frames": 60,
+    "screen_hz": 200.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory": {
+      "dense_100000": {
+        "working_mib": 420.47,
+        "peak_mib": 450.95,
+        "private_mib": 475.14,
+        "gpu_dedicated_mib": 96.88,
+        "gpu_shared_mib": 29.86
+      },
+      "closed": {
+        "working_mib": 308.36,
+        "peak_mib": 450.95,
+        "private_mib": 361.26,
+        "gpu_dedicated_mib": 96.88,
+        "gpu_shared_mib": 28.86
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  }
+]

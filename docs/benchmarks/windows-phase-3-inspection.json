@@ -1,0 +1,358 @@
+{
+  "headless": true,
+  "max_fps": 240,
+  "rows": [
+    {
+      "bridge_ms": 0.0933,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 248.441,
+      "entries": 2,
+      "kind": "root",
+      "offset": 0,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.0975,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 234.568,
+      "entries": 2,
+      "kind": "root",
+      "offset": 0,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.6342,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 8.426,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 0,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.172,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.418,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 64,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.9642,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.494,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 128,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8394,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.646,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 192,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8511,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.845,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 256,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8625,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.773,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 320,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8162,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.697,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 384,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8678,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.898,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 448,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8076,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.654,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 512,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8286,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.843,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 576,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.1889,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 7.194,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 640,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.0615,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.557,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 704,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.3021,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.946,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 0,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.1715,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.673,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 64,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.5889,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 7.169,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 128,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.3912,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.503,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 192,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.4307,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.835,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 256,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.7786,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 8.227,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 320,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 2.2775,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.099,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 384,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 5.3928,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 9.65,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 448,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 3.0057,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 5.224,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 512,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 2.3006,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 12.081,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 576,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.5113,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 5.071,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 640,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.6808,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.93,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 704,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.4558,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 6.525,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 0,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.823,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 7.584,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 64,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.3575,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 5.566,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 128,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.8072,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.208,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 192,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.4289,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 7.408,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 256,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 1.1738,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.467,
+      "entries": 64,
+      "kind": "directory",
+      "offset": 320,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.0581,
+      "commit": "c5aa175d245150b18abaaa9c064c5b5371278fa3",
+      "count": 5001,
+      "elapsed_ms": 5.68,
+      "entries": 1,
+      "kind": "focus",
+      "offset": -1,
+      "retained": 5001
+    },
+    {
+      "bridge_ms": 0.0477,
+      "commit": "668b06d36b221ad74d8c9d3539855636002e4bd7",
+      "count": 5001,
+      "elapsed_ms": 6.742,
+      "entries": 1,
+      "kind": "focus",
+      "offset": -1,
+      "retained": 5001
+    }
+  ],
+  "fixture": {
+    "commits": 3,
+    "files_per_commit": 5000,
+    "changes_per_compared_commit": 5001
+  },
+  "environment": {
+    "os": "Windows 11 Pro",
+    "cpu": "Intel Core i5-12400",
+    "godot": "4.6.3 stable",
+    "git": "2.55.0.windows.5",
+    "profile": "Debug"
+  }
+}

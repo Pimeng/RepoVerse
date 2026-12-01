@@ -1,0 +1,274 @@
+[
+  {
+    "2d_first_draw_cpu_ms": 0.073,
+    "2d_frames": {
+      "fps": 200.000444445432,
+      "mean_ms": 4.99998888888889,
+      "p50_ms": 4.997,
+      "p95_ms": 5.098,
+      "p99_ms": 5.122
+    },
+    "3d_detail_frames": {
+      "fps": 170.623553254455,
+      "mean_ms": 5.86085555555556,
+      "p50_ms": 4.998,
+      "p95_ms": 14.427,
+      "p99_ms": 15.729
+    },
+    "3d_overview_frames": {
+      "fps": 149.007609321916,
+      "mean_ms": 6.71106666666667,
+      "p50_ms": 5.001,
+      "p95_ms": 17.574,
+      "p99_ms": 18.549
+    },
+    "3d_playback_frames": {
+      "fps": 164.794268089146,
+      "mean_ms": 6.06817222222222,
+      "p50_ms": 4.994,
+      "p95_ms": 14.928,
+      "p99_ms": 21.808
+    },
+    "adapter": "NVIDIA GeForce RTX 5060 Ti",
+    "branch_tree": {
+      "first_frame_ms": 2053.333,
+      "index_ms": 148.0766,
+      "layout_ms": 1267.9108,
+      "main_thread_build_ms": 224.986,
+      "render": {
+        "aggregates": 8192,
+        "build_ms": 224.986,
+        "cached_chunks": 1,
+        "crossing_batches": 0,
+        "draw_calls": 2,
+        "submitted_aggregates": 8192,
+        "submitted_edges": 0,
+        "submitted_nodes": 2,
+        "total": 1000000,
+        "video_mem_bytes": 33773477,
+        "visible_edge_candidates": 0,
+        "visible_nodes": 2
+      }
+    },
+    "closed_render": {
+      "aggregates": 0,
+      "build_ms": 0.0,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "submitted_aggregates": 0,
+      "submitted_edges": 0,
+      "submitted_nodes": 0,
+      "total": 0,
+      "video_mem_bytes": 27621473,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 0
+    },
+    "count": 1000000,
+    "detail_render": {
+      "aggregates": 0,
+      "build_ms": 148.792,
+      "cached_chunks": 34,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "submitted_aggregates": 0,
+      "submitted_edges": 122,
+      "submitted_nodes": 123,
+      "total": 1000000,
+      "video_mem_bytes": 33538751,
+      "visible_edge_candidates": 122,
+      "visible_nodes": 42
+    },
+    "engine": "4.6.3-stable (official)",
+    "expanded_aggregate_commits": 122,
+    "expanded_aggregate_render": {
+      "aggregates": 0,
+      "build_ms": 148.792,
+      "cached_chunks": 2,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "submitted_aggregates": 0,
+      "submitted_edges": 121,
+      "submitted_nodes": 123,
+      "total": 1000000,
+      "video_mem_bytes": 33288767,
+      "visible_edge_candidates": 121,
+      "visible_nodes": 78
+    },
+    "first_2d_ms": 6014.334,
+    "first_2d_with_inspector_ms": 6060.912,
+    "first_3d_ms": 2116.781,
+    "galaxy": {
+      "first_frame_ms": 1922.917,
+      "index_ms": 297.5107,
+      "layout_ms": 871.7993,
+      "main_thread_build_ms": 284.687,
+      "render": {
+        "aggregates": 8192,
+        "build_ms": 284.687,
+        "cached_chunks": 0,
+        "crossing_batches": 0,
+        "draw_calls": 2,
+        "submitted_aggregates": 8192,
+        "submitted_edges": 0,
+        "submitted_nodes": 2,
+        "total": 1000000,
+        "video_mem_bytes": 33751437,
+        "visible_edge_candidates": 0,
+        "visible_nodes": 2
+      }
+    },
+    "git": "2.55.0.windows.5",
+    "has_more": false,
+    "hidden_3d_render": {
+      "aggregates": 8192,
+      "build_ms": 284.687,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "rendering_paused": true,
+      "submitted_aggregates": 8192,
+      "submitted_edges": 0,
+      "submitted_nodes": 2,
+      "total": 1000000,
+      "video_mem_bytes": 36667585,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 2
+    },
+    "initial_count": 100000,
+    "lanes": 1,
+    "load_more_pages": [
+      {
+        "count": 200000,
+        "elapsed_ms": 6416.21,
+        "limit": 200000
+      },
+      {
+        "count": 400000,
+        "elapsed_ms": 8090.208,
+        "limit": 400000
+      },
+      {
+        "count": 800000,
+        "elapsed_ms": 11605.99,
+        "limit": 800000
+      },
+      {
+        "count": 1000000,
+        "elapsed_ms": 13878.077,
+        "limit": 1000000
+      }
+    ],
+    "load_more_total_ms": 39990.485,
+    "missing_parents": 0,
+    "mode": "Windows",
+    "native_2d_layout_ms": 1093.1462,
+    "overview_render": {
+      "aggregates": 8192,
+      "build_ms": 148.792,
+      "cached_chunks": 0,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "submitted_aggregates": 8192,
+      "submitted_edges": 0,
+      "submitted_nodes": 1,
+      "total": 1000000,
+      "video_mem_bytes": 33811671,
+      "visible_edge_candidates": 0,
+      "visible_nodes": 1
+    },
+    "picking": {
+      "mean_ms": 0.12303,
+      "p50_ms": 0.115,
+      "p95_ms": 0.182,
+      "p99_ms": 0.203
+    },
+    "playback_events": 25,
+    "playback_render": {
+      "aggregates": 0,
+      "build_ms": 148.792,
+      "cached_chunks": 34,
+      "crossing_batches": 0,
+      "draw_calls": 2,
+      "submitted_aggregates": 0,
+      "submitted_edges": 122,
+      "submitted_nodes": 123,
+      "total": 1000000,
+      "video_mem_bytes": 33495061,
+      "visible_edge_candidates": 122,
+      "visible_nodes": 29
+    },
+    "renderer": "gl_compatibility",
+    "rendering_driver": "opengl3",
+    "repository_switch_ms": 738.431,
+    "requested_count": 1000000,
+    "sample_frames": 180,
+    "screen_hz": 200.0,
+    "shallow": false,
+    "space_viewport": "945x564",
+    "temporal_river": {
+      "index_ms": 136.0459,
+      "layout_ms": 781.8511,
+      "main_thread_build_ms": 148.792
+    },
+    "timeline_jump": {
+      "cpu": {
+        "mean_ms": 0.1163,
+        "p50_ms": 0.109,
+        "p95_ms": 0.165,
+        "p99_ms": 0.18
+      },
+      "to_frame": {
+        "mean_ms": 5.24265,
+        "p50_ms": 4.977,
+        "p95_ms": 5.146,
+        "p99_ms": 14.016
+      }
+    },
+    "verified_date_and_stats_dialogs": true,
+    "viewport": "1440x900",
+    "vsync_mode": 1,
+    "vsync_requested": "enabled",
+    "case": "bench-1000000-phase2",
+    "head": "834473d5113a591f264e67531668c676c5a885ba",
+    "memory": {
+      "empty_start": {
+        "working_mib": 249.78,
+        "peak_mib": 249.78,
+        "gpu_dedicated_mib": 49.57,
+        "gpu_shared_mib": 8.17
+      },
+      "2d": {
+        "working_mib": 1292.34,
+        "peak_mib": 1962.02,
+        "gpu_dedicated_mib": 53.45,
+        "gpu_shared_mib": 31.16
+      },
+      "3d_detail": {
+        "working_mib": 1660.07,
+        "peak_mib": 1962.02,
+        "gpu_dedicated_mib": 69.79,
+        "gpu_shared_mib": 31.16
+      },
+      "2d_after_3d": {
+        "working_mib": 1731.77,
+        "peak_mib": 1993.92,
+        "gpu_dedicated_mib": 76.61,
+        "gpu_shared_mib": 33.16
+      },
+      "switched": {
+        "working_mib": 307.48,
+        "peak_mib": 1993.92,
+        "gpu_dedicated_mib": 73.79,
+        "gpu_shared_mib": 33.16
+      },
+      "closed": {
+        "working_mib": 303.35,
+        "peak_mib": 1993.92,
+        "gpu_dedicated_mib": 67.41,
+        "gpu_shared_mib": 33.16
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  }
+]

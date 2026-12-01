@@ -1,0 +1,42 @@
+target/
+/.cache/
+/dist/
+
+# Local editors and credentials
+/.idea/
+/.vscode/
+.env
+.env.*
+!.env.example
+export_credentials.cfg
+
+# Godot imports, native libraries and export outputs
+/apps/desktop/.godot/
+/apps/desktop/extensions/debug/
+/apps/desktop/extensions/release/
+*.pck
+*.tpz
+*.dll
+*.dylib
+*.so
+*.exe
+*.pdb
+RepoVerse-*.zip
+*.zip.sha256
+
+# Local desktop data and transient diagnostics
+desktop.cfg
+spatial-workspaces/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Local copies of release recordings
+/docs/media/*.mp4
+/docs/media/*.avi

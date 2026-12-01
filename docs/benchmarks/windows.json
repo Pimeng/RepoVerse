@@ -1,0 +1,210 @@
+[
+  {
+    "count": 100,
+    "draw_cpu_ms": 0.067,
+    "engine": "4.6.3-stable (official)",
+    "first_usable_ms": 485.259,
+    "fps": 201.051274776777,
+    "frame_median_ms": 5.001,
+    "frame_p95_ms": 5.119,
+    "history_ms": 63.9248,
+    "lanes": 1,
+    "layout_ms": 0.0598,
+    "mode": "Windows",
+    "open_ms": 301.9218,
+    "renderer": "NVIDIA GeForce RTX 5060 Ti",
+    "screen_hz": 200.0,
+    "startup_to_usable_ms": 1336.865,
+    "switch_ms": 533.668,
+    "topology_ms": 0.06,
+    "viewport": "1440x900",
+    "case": "bench-100",
+    "head": "6027bdb27261d097f04eeb71a551bbf131c01ee5",
+    "memory_before_switch": {
+      "working_mib": 233.21,
+      "peak_mib": 233.21
+    },
+    "memory_after_switch": {
+      "working_mib": 234.06,
+      "peak_mib": 234.08
+    },
+    "memory_at_end": {
+      "working_mib": 234.08,
+      "peak_mib": 234.08
+    }
+  },
+  {
+    "count": 1000,
+    "draw_cpu_ms": 0.062,
+    "engine": "4.6.3-stable (official)",
+    "first_usable_ms": 533.826,
+    "fps": 201.038026342683,
+    "frame_median_ms": 5.002,
+    "frame_p95_ms": 5.084,
+    "history_ms": 71.4939,
+    "lanes": 1,
+    "layout_ms": 0.3792,
+    "mode": "Windows",
+    "open_ms": 338.077,
+    "renderer": "NVIDIA GeForce RTX 5060 Ti",
+    "screen_hz": 200.0,
+    "startup_to_usable_ms": 1433.62,
+    "switch_ms": 440.209,
+    "topology_ms": 0.3222,
+    "viewport": "1440x900",
+    "case": "bench-1000",
+    "head": "5f8a2c85fc89be782d61cbc518eaaacbbb2177b2",
+    "memory_before_switch": {
+      "working_mib": 234.38,
+      "peak_mib": 234.38
+    },
+    "memory_after_switch": {
+      "working_mib": 234.39,
+      "peak_mib": 234.41
+    },
+    "memory_at_end": {
+      "working_mib": 234.43,
+      "peak_mib": 234.43
+    }
+  },
+  {
+    "cancel_op_ms": 9.93,
+    "count": 10000,
+    "draw_cpu_ms": 0.06,
+    "engine": "4.6.3-stable (official)",
+    "first_usable_ms": 585.4,
+    "fps": 201.018718192976,
+    "frame_median_ms": 4.998,
+    "frame_p95_ms": 5.113,
+    "history_ms": 160.0287,
+    "lanes": 1,
+    "layout_ms": 4.3901,
+    "mode": "Windows",
+    "open_ms": 297.2514,
+    "renderer": "NVIDIA GeForce RTX 5060 Ti",
+    "screen_hz": 200.0,
+    "startup_to_usable_ms": 1419.501,
+    "switch_ms": 463.655,
+    "topology_ms": 3.3849,
+    "viewport": "1440x900",
+    "case": "bench-10000",
+    "head": "8cf505ee0c865ed7f19d4f7b7534e2a6220ab86f",
+    "memory_before_switch": {
+      "working_mib": 241.94,
+      "peak_mib": 241.94
+    },
+    "memory_after_switch": {
+      "working_mib": 233.87,
+      "peak_mib": 241.95
+    },
+    "memory_at_end": {
+      "working_mib": 233.89,
+      "peak_mib": 241.95
+    }
+  },
+  {
+    "cancel_op_ms": 10.021,
+    "count": 100000,
+    "draw_cpu_ms": 0.061,
+    "engine": "4.6.3-stable (official)",
+    "first_usable_ms": 1653.301,
+    "fps": 200.803436862379,
+    "frame_median_ms": 5.0,
+    "frame_p95_ms": 5.113,
+    "history_ms": 1098.8876,
+    "lanes": 1,
+    "layout_ms": 77.3771,
+    "mode": "Windows",
+    "open_ms": 284.4775,
+    "renderer": "NVIDIA GeForce RTX 5060 Ti",
+    "screen_hz": 200.0,
+    "startup_to_usable_ms": 2469.967,
+    "switch_ms": 520.72,
+    "topology_ms": 70.9293,
+    "viewport": "1440x900",
+    "case": "bench-100000",
+    "head": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+    "memory_before_switch": {
+      "working_mib": 308.06,
+      "peak_mib": 308.06
+    },
+    "memory_after_switch": {
+      "working_mib": 234.07,
+      "peak_mib": 308.06
+    },
+    "memory_at_end": {
+      "working_mib": 234.1,
+      "peak_mib": 308.06
+    }
+  },
+  {
+    "cancel_op_ms": 9.931,
+    "count": 12000,
+    "draw_cpu_ms": 0.07,
+    "engine": "4.6.3-stable (official)",
+    "first_usable_ms": 606.461,
+    "fps": 200.09070778753,
+    "frame_median_ms": 5.004,
+    "frame_p95_ms": 5.134,
+    "history_ms": 174.3875,
+    "lanes": 6,
+    "layout_ms": 5.1341,
+    "mode": "Windows",
+    "open_ms": 293.1311,
+    "renderer": "NVIDIA GeForce RTX 5060 Ti",
+    "screen_hz": 200.0,
+    "startup_to_usable_ms": 1393.106,
+    "switch_ms": 537.818,
+    "topology_ms": 4.0887,
+    "viewport": "1440x900",
+    "case": "bench-nonlinear",
+    "head": "859a2cd8c96c18c0fb768455a3cdab60b89bc168",
+    "memory_before_switch": {
+      "working_mib": 246.86,
+      "peak_mib": 246.86
+    },
+    "memory_after_switch": {
+      "working_mib": 237.71,
+      "peak_mib": 246.87
+    },
+    "memory_at_end": {
+      "working_mib": 238.06,
+      "peak_mib": 246.87
+    }
+  },
+  {
+    "cancel_op_ms": 9.836,
+    "count": 83187,
+    "draw_cpu_ms": 0.064,
+    "engine": "4.6.3-stable (official)",
+    "first_usable_ms": 2094.502,
+    "fps": 200.203985616456,
+    "frame_median_ms": 4.995,
+    "frame_p95_ms": 5.118,
+    "history_ms": 1568.4701,
+    "lanes": 157,
+    "layout_ms": 70.2601,
+    "mode": "Windows",
+    "open_ms": 279.4384,
+    "renderer": "NVIDIA GeForce RTX 5060 Ti",
+    "screen_hz": 200.0,
+    "startup_to_usable_ms": 2845.64,
+    "switch_ms": 528.401,
+    "topology_ms": 54.5003,
+    "viewport": "1440x900",
+    "case": "git-upstream.git",
+    "head": "566b6997dd4710b625c0882cf10a7443bf52d183",
+    "memory_before_switch": {
+      "working_mib": 305.19,
+      "peak_mib": 305.19
+    },
+    "memory_after_switch": {
+      "working_mib": 234.69,
+      "peak_mib": 305.24
+    },
+    "memory_at_end": {
+      "working_mib": 234.72,
+      "peak_mib": 305.24
+    }
+  }
+]

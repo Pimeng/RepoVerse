@@ -1,0 +1,583 @@
+[
+  {
+    "box": {
+      "cpu_ms": {
+        "max": 1.254,
+        "over_33ms": 0,
+        "p50": 0.877,
+        "p95": 1.041,
+        "p99": 1.254,
+        "samples": 60
+      },
+      "selected": 52
+    },
+    "captured_commits": 1000000,
+    "cases": [
+      {
+        "actual_vsync": 1,
+        "baseline_frame_ms": {
+          "max": 6.4,
+          "over_33ms": 0,
+          "p50": 4.95,
+          "p95": 6.017,
+          "p99": 6.4,
+          "samples": 60
+        },
+        "edges_limited": false,
+        "edit_frame_ms": {
+          "max": 6.067,
+          "over_33ms": 0,
+          "p50": 4.866,
+          "p95": 5.399,
+          "p99": 6.067,
+          "samples": 24
+        },
+        "edited_edges": 116,
+        "grab_ms": 1.899,
+        "memory": {
+          "godot_static_bytes": 282667912,
+          "objects": 3466,
+          "video_bytes": 34978399
+        },
+        "move_cpu_ms": {
+          "max": 2.188,
+          "over_33ms": 0,
+          "p50": 1.88,
+          "p95": 2.188,
+          "p99": 2.188,
+          "samples": 12
+        },
+        "moved": 100,
+        "preview_frame_ms": {
+          "max": 6.624,
+          "over_33ms": 0,
+          "p50": 4.91,
+          "p95": 5.822,
+          "p99": 6.624,
+          "samples": 60
+        },
+        "render": {
+          "aggregates": 0,
+          "build_ms": 164.558,
+          "cached_chunks": 1,
+          "crossing_batches": 0,
+          "draw_calls": 6,
+          "labels": 0,
+          "submitted_aggregates": 1,
+          "submitted_edges": 239,
+          "submitted_nodes": 224,
+          "total": 1000000,
+          "video_mem_bytes": 35050223,
+          "visible_edge_candidates": 123,
+          "visible_nodes": 68
+        },
+        "requested": 100,
+        "requested_vsync": 1,
+        "select_ms": 1.226,
+        "selected": 100,
+        "undo_cpu_ms": {
+          "max": 1.01,
+          "over_33ms": 0,
+          "p50": 0.816,
+          "p95": 1.01,
+          "p99": 1.01,
+          "samples": 12
+        }
+      },
+      {
+        "actual_vsync": 1,
+        "baseline_frame_ms": {
+          "max": 6.4,
+          "over_33ms": 0,
+          "p50": 4.95,
+          "p95": 6.017,
+          "p99": 6.4,
+          "samples": 60
+        },
+        "edges_limited": false,
+        "edit_frame_ms": {
+          "max": 18.183,
+          "over_33ms": 0,
+          "p50": 9.346,
+          "p95": 17.756,
+          "p99": 18.183,
+          "samples": 24
+        },
+        "edited_edges": 1000,
+        "grab_ms": 13.882,
+        "memory": {
+          "godot_static_bytes": 283230200,
+          "objects": 3466,
+          "video_bytes": 35093087
+        },
+        "move_cpu_ms": {
+          "max": 16.155,
+          "over_33ms": 0,
+          "p50": 14.676,
+          "p95": 16.155,
+          "p99": 16.155,
+          "samples": 12
+        },
+        "moved": 1000,
+        "preview_frame_ms": {
+          "max": 5.921,
+          "over_33ms": 0,
+          "p50": 4.95,
+          "p95": 5.639,
+          "p99": 5.921,
+          "samples": 60
+        },
+        "render": {
+          "aggregates": 0,
+          "build_ms": 164.558,
+          "cached_chunks": 1,
+          "crossing_batches": 0,
+          "draw_calls": 6,
+          "labels": 0,
+          "submitted_aggregates": 1,
+          "submitted_edges": 1123,
+          "submitted_nodes": 1124,
+          "total": 1000000,
+          "video_mem_bytes": 35721087,
+          "visible_edge_candidates": 1000,
+          "visible_nodes": 85
+        },
+        "requested": 1000,
+        "requested_vsync": 1,
+        "select_ms": 9.595,
+        "selected": 1000,
+        "undo_cpu_ms": {
+          "max": 7.457,
+          "over_33ms": 0,
+          "p50": 6.908,
+          "p95": 7.457,
+          "p99": 7.457,
+          "samples": 12
+        }
+      },
+      {
+        "actual_vsync": 1,
+        "baseline_frame_ms": {
+          "max": 6.4,
+          "over_33ms": 0,
+          "p50": 4.95,
+          "p95": 6.017,
+          "p99": 6.4,
+          "samples": 60
+        },
+        "edges_limited": false,
+        "edit_frame_ms": {
+          "max": 250.705,
+          "over_33ms": 24,
+          "p50": 116.127,
+          "p95": 228.911,
+          "p99": 250.705,
+          "samples": 24
+        },
+        "edited_edges": 10000,
+        "grab_ms": 160.238,
+        "memory": {
+          "godot_static_bytes": 289300536,
+          "objects": 3466,
+          "video_bytes": 37059167
+        },
+        "move_cpu_ms": {
+          "max": 247.65,
+          "over_33ms": 12,
+          "p50": 200.886,
+          "p95": 247.65,
+          "p99": 247.65,
+          "samples": 12
+        },
+        "moved": 10000,
+        "preview_frame_ms": {
+          "max": 7.379,
+          "over_33ms": 0,
+          "p50": 4.918,
+          "p95": 5.732,
+          "p99": 7.379,
+          "samples": 60
+        },
+        "render": {
+          "aggregates": 0,
+          "build_ms": 164.558,
+          "cached_chunks": 1,
+          "crossing_batches": 0,
+          "draw_calls": 6,
+          "labels": 0,
+          "submitted_aggregates": 1,
+          "submitted_edges": 10123,
+          "submitted_nodes": 10124,
+          "total": 1000000,
+          "video_mem_bytes": 43699167,
+          "visible_edge_candidates": 10000,
+          "visible_nodes": 85
+        },
+        "requested": 10000,
+        "requested_vsync": 1,
+        "select_ms": 113.045,
+        "selected": 10000,
+        "undo_cpu_ms": {
+          "max": 113.007,
+          "over_33ms": 12,
+          "p50": 90.363,
+          "p95": 113.007,
+          "p99": 113.007,
+          "samples": 12
+        }
+      },
+      {
+        "actual_vsync": 0,
+        "baseline_frame_ms": {
+          "max": 2.001,
+          "over_33ms": 0,
+          "p50": 1.147,
+          "p95": 1.736,
+          "p99": 2.001,
+          "samples": 60
+        },
+        "edges_limited": false,
+        "edit_frame_ms": {
+          "max": 5.059,
+          "over_33ms": 0,
+          "p50": 3.335,
+          "p95": 4.376,
+          "p99": 5.059,
+          "samples": 24
+        },
+        "edited_edges": 116,
+        "grab_ms": 2.026,
+        "memory": {
+          "godot_static_bytes": 283622084,
+          "objects": 3466,
+          "video_bytes": 34978399
+        },
+        "move_cpu_ms": {
+          "max": 3.247,
+          "over_33ms": 0,
+          "p50": 1.9,
+          "p95": 3.247,
+          "p99": 3.247,
+          "samples": 12
+        },
+        "moved": 100,
+        "preview_frame_ms": {
+          "max": 1.892,
+          "over_33ms": 0,
+          "p50": 1.204,
+          "p95": 1.531,
+          "p99": 1.892,
+          "samples": 60
+        },
+        "render": {
+          "aggregates": 0,
+          "build_ms": 164.558,
+          "cached_chunks": 1,
+          "crossing_batches": 0,
+          "draw_calls": 6,
+          "labels": 0,
+          "submitted_aggregates": 1,
+          "submitted_edges": 239,
+          "submitted_nodes": 224,
+          "total": 1000000,
+          "video_mem_bytes": 35050223,
+          "visible_edge_candidates": 123,
+          "visible_nodes": 68
+        },
+        "requested": 100,
+        "requested_vsync": 0,
+        "select_ms": 6.18,
+        "selected": 100,
+        "undo_cpu_ms": {
+          "max": 1.32,
+          "over_33ms": 0,
+          "p50": 0.825,
+          "p95": 1.32,
+          "p99": 1.32,
+          "samples": 12
+        }
+      },
+      {
+        "actual_vsync": 0,
+        "baseline_frame_ms": {
+          "max": 2.001,
+          "over_33ms": 0,
+          "p50": 1.147,
+          "p95": 1.736,
+          "p99": 2.001,
+          "samples": 60
+        },
+        "edges_limited": false,
+        "edit_frame_ms": {
+          "max": 18.22,
+          "over_33ms": 0,
+          "p50": 9.184,
+          "p95": 18.035,
+          "p99": 18.22,
+          "samples": 24
+        },
+        "edited_edges": 1000,
+        "grab_ms": 14.958,
+        "memory": {
+          "godot_static_bytes": 284104552,
+          "objects": 3466,
+          "video_bytes": 35093087
+        },
+        "move_cpu_ms": {
+          "max": 15.548,
+          "over_33ms": 0,
+          "p50": 14.923,
+          "p95": 15.548,
+          "p99": 15.548,
+          "samples": 12
+        },
+        "moved": 1000,
+        "preview_frame_ms": {
+          "max": 2.762,
+          "over_33ms": 0,
+          "p50": 1.334,
+          "p95": 1.765,
+          "p99": 2.762,
+          "samples": 60
+        },
+        "render": {
+          "aggregates": 0,
+          "build_ms": 164.558,
+          "cached_chunks": 1,
+          "crossing_batches": 0,
+          "draw_calls": 6,
+          "labels": 0,
+          "submitted_aggregates": 1,
+          "submitted_edges": 1123,
+          "submitted_nodes": 1124,
+          "total": 1000000,
+          "video_mem_bytes": 35721087,
+          "visible_edge_candidates": 1000,
+          "visible_nodes": 85
+        },
+        "requested": 1000,
+        "requested_vsync": 0,
+        "select_ms": 9.279,
+        "selected": 1000,
+        "undo_cpu_ms": {
+          "max": 7.178,
+          "over_33ms": 0,
+          "p50": 6.897,
+          "p95": 7.178,
+          "p99": 7.178,
+          "samples": 12
+        }
+      },
+      {
+        "actual_vsync": 0,
+        "baseline_frame_ms": {
+          "max": 2.001,
+          "over_33ms": 0,
+          "p50": 1.147,
+          "p95": 1.736,
+          "p99": 2.001,
+          "samples": 60
+        },
+        "edges_limited": false,
+        "edit_frame_ms": {
+          "max": 157.688,
+          "over_33ms": 24,
+          "p50": 80.08,
+          "p95": 151.665,
+          "p99": 157.688,
+          "samples": 24
+        },
+        "edited_edges": 10000,
+        "grab_ms": 135.835,
+        "memory": {
+          "godot_static_bytes": 289322288,
+          "objects": 3466,
+          "video_bytes": 37059167
+        },
+        "move_cpu_ms": {
+          "max": 155.594,
+          "over_33ms": 12,
+          "p50": 147.825,
+          "p95": 155.594,
+          "p99": 155.594,
+          "samples": 12
+        },
+        "moved": 10000,
+        "preview_frame_ms": {
+          "max": 1.995,
+          "over_33ms": 0,
+          "p50": 1.096,
+          "p95": 1.535,
+          "p99": 1.995,
+          "samples": 60
+        },
+        "render": {
+          "aggregates": 0,
+          "build_ms": 164.558,
+          "cached_chunks": 1,
+          "crossing_batches": 0,
+          "draw_calls": 6,
+          "labels": 0,
+          "submitted_aggregates": 1,
+          "submitted_edges": 10123,
+          "submitted_nodes": 10124,
+          "total": 1000000,
+          "video_mem_bytes": 43699167,
+          "visible_edge_candidates": 10000,
+          "visible_nodes": 85
+        },
+        "requested": 10000,
+        "requested_vsync": 0,
+        "select_ms": 81.27,
+        "selected": 10000,
+        "undo_cpu_ms": {
+          "max": 77.84,
+          "over_33ms": 12,
+          "p50": 70.096,
+          "p95": 77.84,
+          "p99": 77.84,
+          "samples": 12
+        }
+      }
+    ],
+    "closed": {
+      "memory": {
+        "godot_static_bytes": 128621495,
+        "objects": 3361,
+        "video_bytes": 28759147
+      },
+      "render": {
+        "aggregates": 0,
+        "build_ms": 0.0,
+        "cached_chunks": 0,
+        "crossing_batches": 0,
+        "draw_calls": 2,
+        "labels": 0,
+        "submitted_aggregates": 0,
+        "submitted_edges": 0,
+        "submitted_nodes": 0,
+        "total": 0,
+        "video_mem_bytes": 28759147,
+        "visible_edge_candidates": 0,
+        "visible_nodes": 0
+      }
+    },
+    "driver": "opengl3_angle",
+    "engine": "4.6.3-stable (official)",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1062)",
+    "initial_render": {
+      "aggregates": 0,
+      "build_ms": 164.558,
+      "cached_chunks": 1,
+      "crossing_batches": 0,
+      "draw_calls": 4,
+      "labels": 0,
+      "submitted_aggregates": 1,
+      "submitted_edges": 123,
+      "submitted_nodes": 124,
+      "total": 1000000,
+      "video_mem_bytes": 34962015,
+      "visible_edge_candidates": 123,
+      "visible_nodes": 68
+    },
+    "investigation": {
+      "close_ms": 50.666,
+      "closed_routes": 0,
+      "members": 1000,
+      "memory_closed": {
+        "godot_static_bytes": 289486083,
+        "objects": 3473,
+        "video_bytes": 37802855
+      },
+      "memory_open": {
+        "godot_static_bytes": 285164380,
+        "objects": 3385,
+        "video_bytes": 37559979
+      },
+      "open_ms": 57.156,
+      "position_error": 0.00624999403953552,
+      "render": {
+        "aggregates": 0,
+        "build_ms": 164.558,
+        "cached_chunks": 1,
+        "crossing_batches": 0,
+        "draw_calls": 2,
+        "labels": 1,
+        "submitted_aggregates": 0,
+        "submitted_edges": 999,
+        "submitted_nodes": 1000,
+        "total": 1000000,
+        "video_mem_bytes": 37559979,
+        "visible_edge_candidates": 999,
+        "visible_nodes": 1000
+      }
+    },
+    "loaded_commits": 1000000,
+    "loaded_memory": {
+      "godot_static_bytes": 282578064,
+      "objects": 3463,
+      "video_bytes": 34962015
+    },
+    "renderer": "gl_compatibility",
+    "sample_frames": 60,
+    "screen_hz": 200.0,
+    "viewport": [
+      945,
+      487
+    ],
+    "case": "bench-1000000-phase2",
+    "head": "834473d5113a591f264e67531668c676c5a885ba",
+    "memory": {
+      "startup": {
+        "working_mib": 250.71,
+        "peak_mib": 250.71,
+        "private_mib": 247.79,
+        "gpu_dedicated_mib": 32.09,
+        "gpu_shared_mib": 2.91
+      },
+      "loaded": {
+        "working_mib": 1601.41,
+        "peak_mib": 1603.91,
+        "private_mib": 1652.05,
+        "gpu_dedicated_mib": 71.23,
+        "gpu_shared_mib": 6.71
+      },
+      "batches_1": {
+        "working_mib": 1630.04,
+        "peak_mib": 1641.7,
+        "private_mib": 1688.18,
+        "gpu_dedicated_mib": 86.78,
+        "gpu_shared_mib": 17.07
+      },
+      "batches_0": {
+        "working_mib": 1634.39,
+        "peak_mib": 1645.04,
+        "private_mib": 1689.43,
+        "gpu_dedicated_mib": 86.79,
+        "gpu_shared_mib": 19.07
+      },
+      "investigation_open": {
+        "working_mib": 1635.51,
+        "peak_mib": 1645.04,
+        "private_mib": 1690.5,
+        "gpu_dedicated_mib": 80.73,
+        "gpu_shared_mib": 19.57
+      },
+      "investigation_closed": {
+        "working_mib": 1635.5,
+        "peak_mib": 1645.04,
+        "private_mib": 1698.01,
+        "gpu_dedicated_mib": 72.77,
+        "gpu_shared_mib": 7.98
+      },
+      "repository_closed": {
+        "working_mib": 1468.93,
+        "peak_mib": 1645.04,
+        "private_mib": 1539.57,
+        "gpu_dedicated_mib": 72.15,
+        "gpu_shared_mib": 5.82
+      }
+    },
+    "host": "Windows-11-10.0.26200-SP0"
+  }
+]
