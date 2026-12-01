@@ -1,0 +1,1513 @@
+{
+  "service_commit": "5b9544a",
+  "platform": "Windows 11 x64; Intel Core i5-12400; Rust 1.88.0 release; Git 2.55.0.windows.5",
+  "samples_per_case": 5,
+  "cases": [
+    {
+      "name": "fixture-100",
+      "directory": "catalog",
+      "peak_working_set_bytes": 8343552,
+      "peak_private_bytes": 2285568,
+      "sessions": [
+        {
+          "captured_commits": 4,
+          "commit": "5f4717878fb0c004cb42f8c56884344abcc7150e",
+          "directories": 7,
+          "directory_children": 32,
+          "files": 100,
+          "playback_ids": [
+            "f5435a43c0d5be68ffc90c6ae79b9a393d78d535",
+            "20e121e1a1000eef0ede4890853d8851324a010a",
+            "95751fe24c9d13014fcd50de53d17edcbd31c3c2",
+            "5f4717878fb0c004cb42f8c56884344abcc7150e"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.268,
+            "clear_submit": 0.009,
+            "directory_first": 66.8,
+            "directory_last_page": 1.534,
+            "first_full_search": 59.678,
+            "first_parent_path": 28.929,
+            "keyframe": 86.281,
+            "locate_file": 157.549,
+            "preview": 90.695,
+            "repeat_full_search": 1.557,
+            "repository_open": 507.506,
+            "root_city": 114.552,
+            "temporal_comparison": 90.377
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 63.752
+            },
+            {
+              "changed_files": 2,
+              "ms": 62.087
+            },
+            {
+              "changed_files": 2,
+              "ms": 29.536
+            }
+          ],
+          "tree": "f0b211cbeaa8039c0df384fbd2353751f9b75b8d"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "5f4717878fb0c004cb42f8c56884344abcc7150e",
+          "directories": 7,
+          "directory_children": 32,
+          "files": 100,
+          "playback_ids": [
+            "f5435a43c0d5be68ffc90c6ae79b9a393d78d535",
+            "20e121e1a1000eef0ede4890853d8851324a010a",
+            "95751fe24c9d13014fcd50de53d17edcbd31c3c2",
+            "5f4717878fb0c004cb42f8c56884344abcc7150e"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.183,
+            "clear_submit": 0.007,
+            "directory_first": 61.95,
+            "directory_last_page": 1.544,
+            "first_full_search": 66.203,
+            "first_parent_path": 38.161,
+            "keyframe": 103.168,
+            "locate_file": 178.609,
+            "preview": 102.98,
+            "repeat_full_search": 1.499,
+            "repository_open": 424.695,
+            "root_city": 85.819,
+            "temporal_comparison": 89.846
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 70.245
+            },
+            {
+              "changed_files": 2,
+              "ms": 64.517
+            },
+            {
+              "changed_files": 2,
+              "ms": 32.399
+            }
+          ],
+          "tree": "f0b211cbeaa8039c0df384fbd2353751f9b75b8d"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "5f4717878fb0c004cb42f8c56884344abcc7150e",
+          "directories": 7,
+          "directory_children": 32,
+          "files": 100,
+          "playback_ids": [
+            "f5435a43c0d5be68ffc90c6ae79b9a393d78d535",
+            "20e121e1a1000eef0ede4890853d8851324a010a",
+            "95751fe24c9d13014fcd50de53d17edcbd31c3c2",
+            "5f4717878fb0c004cb42f8c56884344abcc7150e"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.261,
+            "clear_submit": 0.011,
+            "directory_first": 63.119,
+            "directory_last_page": 1.536,
+            "first_full_search": 72.076,
+            "first_parent_path": 37.917,
+            "keyframe": 183.005,
+            "locate_file": 160.224,
+            "preview": 106.767,
+            "repeat_full_search": 1.555,
+            "repository_open": 444.361,
+            "root_city": 100.103,
+            "temporal_comparison": 103.879
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 112.688
+            },
+            {
+              "changed_files": 2,
+              "ms": 78.541
+            },
+            {
+              "changed_files": 2,
+              "ms": 31.855
+            }
+          ],
+          "tree": "f0b211cbeaa8039c0df384fbd2353751f9b75b8d"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "5f4717878fb0c004cb42f8c56884344abcc7150e",
+          "directories": 7,
+          "directory_children": 32,
+          "files": 100,
+          "playback_ids": [
+            "f5435a43c0d5be68ffc90c6ae79b9a393d78d535",
+            "20e121e1a1000eef0ede4890853d8851324a010a",
+            "95751fe24c9d13014fcd50de53d17edcbd31c3c2",
+            "5f4717878fb0c004cb42f8c56884344abcc7150e"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.146,
+            "clear_submit": 0.006,
+            "directory_first": 64.936,
+            "directory_last_page": 1.48,
+            "first_full_search": 62.984,
+            "first_parent_path": 36.938,
+            "keyframe": 92.479,
+            "locate_file": 194.295,
+            "preview": 121.067,
+            "repeat_full_search": 1.79,
+            "repository_open": 422.27,
+            "root_city": 95.662,
+            "temporal_comparison": 84.358
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 60.311
+            },
+            {
+              "changed_files": 2,
+              "ms": 55.772
+            },
+            {
+              "changed_files": 2,
+              "ms": 31.459
+            }
+          ],
+          "tree": "f0b211cbeaa8039c0df384fbd2353751f9b75b8d"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "5f4717878fb0c004cb42f8c56884344abcc7150e",
+          "directories": 7,
+          "directory_children": 32,
+          "files": 100,
+          "playback_ids": [
+            "f5435a43c0d5be68ffc90c6ae79b9a393d78d535",
+            "20e121e1a1000eef0ede4890853d8851324a010a",
+            "95751fe24c9d13014fcd50de53d17edcbd31c3c2",
+            "5f4717878fb0c004cb42f8c56884344abcc7150e"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.194,
+            "clear_submit": 0.008,
+            "directory_first": 56.223,
+            "directory_last_page": 1.567,
+            "first_full_search": 55.625,
+            "first_parent_path": 28.464,
+            "keyframe": 82.466,
+            "locate_file": 146.228,
+            "preview": 87.283,
+            "repeat_full_search": 1.553,
+            "repository_open": 389.396,
+            "root_city": 107.699,
+            "temporal_comparison": 81.521
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 53.824
+            },
+            {
+              "changed_files": 2,
+              "ms": 55.91
+            },
+            {
+              "changed_files": 2,
+              "ms": 27.939
+            }
+          ],
+          "tree": "f0b211cbeaa8039c0df384fbd2353751f9b75b8d"
+        }
+      ]
+    },
+    {
+      "name": "fixture-1000",
+      "directory": "catalog",
+      "peak_working_set_bytes": 9007104,
+      "peak_private_bytes": 3555328,
+      "sessions": [
+        {
+          "captured_commits": 4,
+          "commit": "aad3da9ae901ba72c60f8551928470a06837fc07",
+          "directories": 10,
+          "directory_children": 332,
+          "files": 1000,
+          "playback_ids": [
+            "a9c089b18f4517f6e587cfd528c37ec77d95950e",
+            "63cd6de9c1551849b1838fb23104afc7b0bafcbe",
+            "0dd54596347be32e5f11f2a922c5eb83fbbe526d",
+            "aad3da9ae901ba72c60f8551928470a06837fc07"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.311,
+            "clear_submit": 0.007,
+            "directory_first": 54.807,
+            "directory_last_page": 1.548,
+            "first_full_search": 60.555,
+            "first_parent_path": 27.758,
+            "keyframe": 82.839,
+            "locate_file": 136.748,
+            "preview": 84.023,
+            "repeat_full_search": 1.972,
+            "repository_open": 429.082,
+            "root_city": 84.493,
+            "temporal_comparison": 80.083
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 55.028
+            },
+            {
+              "changed_files": 2,
+              "ms": 55.018
+            },
+            {
+              "changed_files": 2,
+              "ms": 29.631
+            }
+          ],
+          "tree": "a311ce6ce0800738e1bbb7edca1c1189e42fedb0"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "aad3da9ae901ba72c60f8551928470a06837fc07",
+          "directories": 10,
+          "directory_children": 332,
+          "files": 1000,
+          "playback_ids": [
+            "a9c089b18f4517f6e587cfd528c37ec77d95950e",
+            "63cd6de9c1551849b1838fb23104afc7b0bafcbe",
+            "0dd54596347be32e5f11f2a922c5eb83fbbe526d",
+            "aad3da9ae901ba72c60f8551928470a06837fc07"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.36,
+            "clear_submit": 0.01,
+            "directory_first": 55.206,
+            "directory_last_page": 1.565,
+            "first_full_search": 53.857,
+            "first_parent_path": 27.292,
+            "keyframe": 82.118,
+            "locate_file": 137.499,
+            "preview": 78.985,
+            "repeat_full_search": 1.599,
+            "repository_open": 380.428,
+            "root_city": 80.237,
+            "temporal_comparison": 83.334
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 55.073
+            },
+            {
+              "changed_files": 2,
+              "ms": 54.557
+            },
+            {
+              "changed_files": 2,
+              "ms": 28.93
+            }
+          ],
+          "tree": "a311ce6ce0800738e1bbb7edca1c1189e42fedb0"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "aad3da9ae901ba72c60f8551928470a06837fc07",
+          "directories": 10,
+          "directory_children": 332,
+          "files": 1000,
+          "playback_ids": [
+            "a9c089b18f4517f6e587cfd528c37ec77d95950e",
+            "63cd6de9c1551849b1838fb23104afc7b0bafcbe",
+            "0dd54596347be32e5f11f2a922c5eb83fbbe526d",
+            "aad3da9ae901ba72c60f8551928470a06837fc07"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.303,
+            "clear_submit": 0.007,
+            "directory_first": 55.149,
+            "directory_last_page": 1.494,
+            "first_full_search": 54.709,
+            "first_parent_path": 26.325,
+            "keyframe": 82.517,
+            "locate_file": 135.773,
+            "preview": 83.656,
+            "repeat_full_search": 1.559,
+            "repository_open": 405.2,
+            "root_city": 80.017,
+            "temporal_comparison": 87.003
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 55.856
+            },
+            {
+              "changed_files": 2,
+              "ms": 54.569
+            },
+            {
+              "changed_files": 2,
+              "ms": 28.802
+            }
+          ],
+          "tree": "a311ce6ce0800738e1bbb7edca1c1189e42fedb0"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "aad3da9ae901ba72c60f8551928470a06837fc07",
+          "directories": 10,
+          "directory_children": 332,
+          "files": 1000,
+          "playback_ids": [
+            "a9c089b18f4517f6e587cfd528c37ec77d95950e",
+            "63cd6de9c1551849b1838fb23104afc7b0bafcbe",
+            "0dd54596347be32e5f11f2a922c5eb83fbbe526d",
+            "aad3da9ae901ba72c60f8551928470a06837fc07"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.347,
+            "clear_submit": 0.008,
+            "directory_first": 58.846,
+            "directory_last_page": 1.538,
+            "first_full_search": 63.023,
+            "first_parent_path": 27.629,
+            "keyframe": 85.676,
+            "locate_file": 138.478,
+            "preview": 80.795,
+            "repeat_full_search": 1.574,
+            "repository_open": 387.03,
+            "root_city": 83.733,
+            "temporal_comparison": 77.708
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 55.296
+            },
+            {
+              "changed_files": 2,
+              "ms": 56.508
+            },
+            {
+              "changed_files": 2,
+              "ms": 27.574
+            }
+          ],
+          "tree": "a311ce6ce0800738e1bbb7edca1c1189e42fedb0"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "aad3da9ae901ba72c60f8551928470a06837fc07",
+          "directories": 10,
+          "directory_children": 332,
+          "files": 1000,
+          "playback_ids": [
+            "a9c089b18f4517f6e587cfd528c37ec77d95950e",
+            "63cd6de9c1551849b1838fb23104afc7b0bafcbe",
+            "0dd54596347be32e5f11f2a922c5eb83fbbe526d",
+            "aad3da9ae901ba72c60f8551928470a06837fc07"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 0.311,
+            "clear_submit": 0.009,
+            "directory_first": 55.558,
+            "directory_last_page": 1.46,
+            "first_full_search": 58.078,
+            "first_parent_path": 28.505,
+            "keyframe": 84.501,
+            "locate_file": 133.452,
+            "preview": 81.603,
+            "repeat_full_search": 2.004,
+            "repository_open": 380.023,
+            "root_city": 83.475,
+            "temporal_comparison": 92.406
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 61.089
+            },
+            {
+              "changed_files": 2,
+              "ms": 56.059
+            },
+            {
+              "changed_files": 2,
+              "ms": 31.505
+            }
+          ],
+          "tree": "a311ce6ce0800738e1bbb7edca1c1189e42fedb0"
+        }
+      ]
+    },
+    {
+      "name": "fixture-10000",
+      "directory": "catalog",
+      "peak_working_set_bytes": 15994880,
+      "peak_private_bytes": 11194368,
+      "sessions": [
+        {
+          "captured_commits": 4,
+          "commit": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+          "directories": 46,
+          "directory_children": 3332,
+          "files": 10000,
+          "playback_ids": [
+            "078f4032f495197b71d1fae3673e077ce5c70bb6",
+            "1856671164f91fee5377aba68859a6a664772a92",
+            "af0d010bb6d003a6338b1e851c6e0fe267666837",
+            "b35975b9dbbb27a8f9bd865571f7def7bb60a116"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 1.335,
+            "clear_submit": 0.008,
+            "directory_first": 70.693,
+            "directory_last_page": 1.521,
+            "first_full_search": 95.592,
+            "first_parent_path": 31.112,
+            "keyframe": 93.235,
+            "locate_file": 170.035,
+            "preview": 101.532,
+            "repeat_full_search": 1.52,
+            "repository_open": 495.316,
+            "root_city": 84.301,
+            "temporal_comparison": 101.139
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 58.585
+            },
+            {
+              "changed_files": 2,
+              "ms": 85.75
+            },
+            {
+              "changed_files": 2,
+              "ms": 34.49
+            }
+          ],
+          "tree": "75de22c69b2be3866ba13d7e1b062189d437aa33"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+          "directories": 46,
+          "directory_children": 3332,
+          "files": 10000,
+          "playback_ids": [
+            "078f4032f495197b71d1fae3673e077ce5c70bb6",
+            "1856671164f91fee5377aba68859a6a664772a92",
+            "af0d010bb6d003a6338b1e851c6e0fe267666837",
+            "b35975b9dbbb27a8f9bd865571f7def7bb60a116"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 1.822,
+            "clear_submit": 0.011,
+            "directory_first": 66.743,
+            "directory_last_page": 1.559,
+            "first_full_search": 90.816,
+            "first_parent_path": 50.053,
+            "keyframe": 157.769,
+            "locate_file": 160.397,
+            "preview": 89.416,
+            "repeat_full_search": 1.562,
+            "repository_open": 436.743,
+            "root_city": 83.453,
+            "temporal_comparison": 91.02
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 72.341
+            },
+            {
+              "changed_files": 2,
+              "ms": 58.613
+            },
+            {
+              "changed_files": 2,
+              "ms": 28.593
+            }
+          ],
+          "tree": "75de22c69b2be3866ba13d7e1b062189d437aa33"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+          "directories": 46,
+          "directory_children": 3332,
+          "files": 10000,
+          "playback_ids": [
+            "078f4032f495197b71d1fae3673e077ce5c70bb6",
+            "1856671164f91fee5377aba68859a6a664772a92",
+            "af0d010bb6d003a6338b1e851c6e0fe267666837",
+            "b35975b9dbbb27a8f9bd865571f7def7bb60a116"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 1.288,
+            "clear_submit": 0.006,
+            "directory_first": 80.72,
+            "directory_last_page": 1.708,
+            "first_full_search": 88.018,
+            "first_parent_path": 31.065,
+            "keyframe": 91.473,
+            "locate_file": 244.105,
+            "preview": 95.055,
+            "repeat_full_search": 1.556,
+            "repository_open": 503.778,
+            "root_city": 99.571,
+            "temporal_comparison": 88.933
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 59.788
+            },
+            {
+              "changed_files": 2,
+              "ms": 62.234
+            },
+            {
+              "changed_files": 2,
+              "ms": 28.822
+            }
+          ],
+          "tree": "75de22c69b2be3866ba13d7e1b062189d437aa33"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+          "directories": 46,
+          "directory_children": 3332,
+          "files": 10000,
+          "playback_ids": [
+            "078f4032f495197b71d1fae3673e077ce5c70bb6",
+            "1856671164f91fee5377aba68859a6a664772a92",
+            "af0d010bb6d003a6338b1e851c6e0fe267666837",
+            "b35975b9dbbb27a8f9bd865571f7def7bb60a116"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 1.559,
+            "clear_submit": 0.007,
+            "directory_first": 66.931,
+            "directory_last_page": 1.603,
+            "first_full_search": 92.465,
+            "first_parent_path": 34.88,
+            "keyframe": 89.435,
+            "locate_file": 155.522,
+            "preview": 86.005,
+            "repeat_full_search": 1.545,
+            "repository_open": 423.977,
+            "root_city": 89.874,
+            "temporal_comparison": 94.608
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 60.626
+            },
+            {
+              "changed_files": 2,
+              "ms": 55.634
+            },
+            {
+              "changed_files": 2,
+              "ms": 31.924
+            }
+          ],
+          "tree": "75de22c69b2be3866ba13d7e1b062189d437aa33"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+          "directories": 46,
+          "directory_children": 3332,
+          "files": 10000,
+          "playback_ids": [
+            "078f4032f495197b71d1fae3673e077ce5c70bb6",
+            "1856671164f91fee5377aba68859a6a664772a92",
+            "af0d010bb6d003a6338b1e851c6e0fe267666837",
+            "b35975b9dbbb27a8f9bd865571f7def7bb60a116"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 1.387,
+            "clear_submit": 0.011,
+            "directory_first": 71.836,
+            "directory_last_page": 1.472,
+            "first_full_search": 105.426,
+            "first_parent_path": 39.749,
+            "keyframe": 90.938,
+            "locate_file": 205.906,
+            "preview": 105.993,
+            "repeat_full_search": 1.927,
+            "repository_open": 498.694,
+            "root_city": 95.895,
+            "temporal_comparison": 102.079
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 59.188
+            },
+            {
+              "changed_files": 2,
+              "ms": 65.073
+            },
+            {
+              "changed_files": 2,
+              "ms": 37.22
+            }
+          ],
+          "tree": "75de22c69b2be3866ba13d7e1b062189d437aa33"
+        }
+      ]
+    },
+    {
+      "name": "fixture-100000",
+      "directory": "catalog",
+      "peak_working_set_bytes": 70356992,
+      "peak_private_bytes": 71168000,
+      "sessions": [
+        {
+          "captured_commits": 4,
+          "commit": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+          "directories": 397,
+          "directory_children": 33332,
+          "files": 100000,
+          "playback_ids": [
+            "d2abc93060822128df57fdb010fc907e78f5d018",
+            "14d31f309d69c6707f656696c449f0a5c40171c4",
+            "f708941affe22ce8e8e5f7aec3f19755076d6adb",
+            "58d7eb703bf3b206486e4376eda8bf87297152e7"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 13.957,
+            "clear_submit": 0.01,
+            "directory_first": 180.729,
+            "directory_last_page": 1.482,
+            "first_full_search": 360.985,
+            "first_parent_path": 31.637,
+            "keyframe": 92.572,
+            "locate_file": 277.767,
+            "preview": 97.314,
+            "repeat_full_search": 7.668,
+            "repository_open": 443.706,
+            "root_city": 90.373,
+            "temporal_comparison": 96.571
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 59.448
+            },
+            {
+              "changed_files": 2,
+              "ms": 55.397
+            },
+            {
+              "changed_files": 2,
+              "ms": 28.355
+            }
+          ],
+          "tree": "9474aa369681670a6dc831c25e05e258ce096c78"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+          "directories": 397,
+          "directory_children": 33332,
+          "files": 100000,
+          "playback_ids": [
+            "d2abc93060822128df57fdb010fc907e78f5d018",
+            "14d31f309d69c6707f656696c449f0a5c40171c4",
+            "f708941affe22ce8e8e5f7aec3f19755076d6adb",
+            "58d7eb703bf3b206486e4376eda8bf87297152e7"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 11.444,
+            "clear_submit": 0.008,
+            "directory_first": 171.685,
+            "directory_last_page": 1.482,
+            "first_full_search": 354.568,
+            "first_parent_path": 31.028,
+            "keyframe": 92.436,
+            "locate_file": 260.61,
+            "preview": 103.158,
+            "repeat_full_search": 7.937,
+            "repository_open": 447.392,
+            "root_city": 92.767,
+            "temporal_comparison": 89.668
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 61.046
+            },
+            {
+              "changed_files": 2,
+              "ms": 58.333
+            },
+            {
+              "changed_files": 2,
+              "ms": 31.464
+            }
+          ],
+          "tree": "9474aa369681670a6dc831c25e05e258ce096c78"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+          "directories": 397,
+          "directory_children": 33332,
+          "files": 100000,
+          "playback_ids": [
+            "d2abc93060822128df57fdb010fc907e78f5d018",
+            "14d31f309d69c6707f656696c449f0a5c40171c4",
+            "f708941affe22ce8e8e5f7aec3f19755076d6adb",
+            "58d7eb703bf3b206486e4376eda8bf87297152e7"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 11.271,
+            "clear_submit": 0.007,
+            "directory_first": 149.934,
+            "directory_last_page": 1.543,
+            "first_full_search": 336.523,
+            "first_parent_path": 28.362,
+            "keyframe": 88.846,
+            "locate_file": 240.906,
+            "preview": 93.698,
+            "repeat_full_search": 7.3,
+            "repository_open": 401.568,
+            "root_city": 83.578,
+            "temporal_comparison": 83.506
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 58.062
+            },
+            {
+              "changed_files": 2,
+              "ms": 56.223
+            },
+            {
+              "changed_files": 2,
+              "ms": 27.785
+            }
+          ],
+          "tree": "9474aa369681670a6dc831c25e05e258ce096c78"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+          "directories": 397,
+          "directory_children": 33332,
+          "files": 100000,
+          "playback_ids": [
+            "d2abc93060822128df57fdb010fc907e78f5d018",
+            "14d31f309d69c6707f656696c449f0a5c40171c4",
+            "f708941affe22ce8e8e5f7aec3f19755076d6adb",
+            "58d7eb703bf3b206486e4376eda8bf87297152e7"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 15.837,
+            "clear_submit": 0.011,
+            "directory_first": 149.834,
+            "directory_last_page": 1.535,
+            "first_full_search": 337.348,
+            "first_parent_path": 32.094,
+            "keyframe": 133.257,
+            "locate_file": 229.986,
+            "preview": 90.276,
+            "repeat_full_search": 7.918,
+            "repository_open": 400.28,
+            "root_city": 86.387,
+            "temporal_comparison": 131.96
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 141.101
+            },
+            {
+              "changed_files": 2,
+              "ms": 73.334
+            },
+            {
+              "changed_files": 2,
+              "ms": 44.488
+            }
+          ],
+          "tree": "9474aa369681670a6dc831c25e05e258ce096c78"
+        },
+        {
+          "captured_commits": 4,
+          "commit": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+          "directories": 397,
+          "directory_children": 33332,
+          "files": 100000,
+          "playback_ids": [
+            "d2abc93060822128df57fdb010fc907e78f5d018",
+            "14d31f309d69c6707f656696c449f0a5c40171c4",
+            "f708941affe22ce8e8e5f7aec3f19755076d6adb",
+            "58d7eb703bf3b206486e4376eda8bf87297152e7"
+          ],
+          "root_lots": 7,
+          "timings_ms": {
+            "clear_and_join": 14.654,
+            "clear_submit": 0.009,
+            "directory_first": 169.663,
+            "directory_last_page": 1.544,
+            "first_full_search": 466.768,
+            "first_parent_path": 34.802,
+            "keyframe": 100.318,
+            "locate_file": 267.118,
+            "preview": 104.026,
+            "repeat_full_search": 9.126,
+            "repository_open": 504.309,
+            "root_city": 100.6,
+            "temporal_comparison": 94.531
+          },
+          "transitions": [
+            {
+              "changed_files": 2,
+              "ms": 68.864
+            },
+            {
+              "changed_files": 2,
+              "ms": 65.514
+            },
+            {
+              "changed_files": 2,
+              "ms": 30.547
+            }
+          ],
+          "tree": "9474aa369681670a6dc831c25e05e258ce096c78"
+        }
+      ]
+    },
+    {
+      "name": "RepoVerse v0.4.0-alpha",
+      "directory": "crates/core/src",
+      "peak_working_set_bytes": 8110080,
+      "peak_private_bytes": 2355200,
+      "sessions": [
+        {
+          "captured_commits": 8,
+          "commit": "b5a1c9feada6118210405e9839590cdbaabb9945",
+          "directories": 40,
+          "directory_children": 6,
+          "files": 248,
+          "playback_ids": [
+            "b5a1c9feada6118210405e9839590cdbaabb9945"
+          ],
+          "root_lots": 13,
+          "timings_ms": {
+            "clear_and_join": 0.196,
+            "clear_submit": 0.005,
+            "directory_first": 225.925,
+            "directory_last_page": 1.56,
+            "first_full_search": 74.367,
+            "first_parent_path": 35.439,
+            "locate_file": 246.869,
+            "preview": 90.248,
+            "repeat_full_search": 1.557,
+            "repository_open": 495.17,
+            "root_city": 89.236
+          },
+          "transitions": [],
+          "tree": "728ce60b0d6147e87042e0ab4feab3049c8d850e"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "b5a1c9feada6118210405e9839590cdbaabb9945",
+          "directories": 40,
+          "directory_children": 6,
+          "files": 248,
+          "playback_ids": [
+            "b5a1c9feada6118210405e9839590cdbaabb9945"
+          ],
+          "root_lots": 13,
+          "timings_ms": {
+            "clear_and_join": 0.198,
+            "clear_submit": 0.007,
+            "directory_first": 246.399,
+            "directory_last_page": 1.532,
+            "first_full_search": 73.525,
+            "first_parent_path": 32.004,
+            "locate_file": 271.245,
+            "preview": 100.13,
+            "repeat_full_search": 1.541,
+            "repository_open": 457.499,
+            "root_city": 86.441
+          },
+          "transitions": [],
+          "tree": "728ce60b0d6147e87042e0ab4feab3049c8d850e"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "b5a1c9feada6118210405e9839590cdbaabb9945",
+          "directories": 40,
+          "directory_children": 6,
+          "files": 248,
+          "playback_ids": [
+            "b5a1c9feada6118210405e9839590cdbaabb9945"
+          ],
+          "root_lots": 13,
+          "timings_ms": {
+            "clear_and_join": 0.329,
+            "clear_submit": 0.014,
+            "directory_first": 243.266,
+            "directory_last_page": 1.481,
+            "first_full_search": 73.089,
+            "first_parent_path": 32.738,
+            "locate_file": 271.731,
+            "preview": 95.774,
+            "repeat_full_search": 1.586,
+            "repository_open": 503.681,
+            "root_city": 98.675
+          },
+          "transitions": [],
+          "tree": "728ce60b0d6147e87042e0ab4feab3049c8d850e"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "b5a1c9feada6118210405e9839590cdbaabb9945",
+          "directories": 40,
+          "directory_children": 6,
+          "files": 248,
+          "playback_ids": [
+            "b5a1c9feada6118210405e9839590cdbaabb9945"
+          ],
+          "root_lots": 13,
+          "timings_ms": {
+            "clear_and_join": 0.231,
+            "clear_submit": 0.007,
+            "directory_first": 261.556,
+            "directory_last_page": 1.55,
+            "first_full_search": 70.89,
+            "first_parent_path": 35.215,
+            "locate_file": 288.344,
+            "preview": 91.956,
+            "repeat_full_search": 1.583,
+            "repository_open": 501.994,
+            "root_city": 109.315
+          },
+          "transitions": [],
+          "tree": "728ce60b0d6147e87042e0ab4feab3049c8d850e"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "b5a1c9feada6118210405e9839590cdbaabb9945",
+          "directories": 40,
+          "directory_children": 6,
+          "files": 248,
+          "playback_ids": [
+            "b5a1c9feada6118210405e9839590cdbaabb9945"
+          ],
+          "root_lots": 13,
+          "timings_ms": {
+            "clear_and_join": 0.301,
+            "clear_submit": 0.011,
+            "directory_first": 250.53,
+            "directory_last_page": 1.579,
+            "first_full_search": 70.157,
+            "first_parent_path": 32.354,
+            "locate_file": 262.692,
+            "preview": 88.377,
+            "repeat_full_search": 1.548,
+            "repository_open": 522.665,
+            "root_city": 100.556
+          },
+          "transitions": [],
+          "tree": "728ce60b0d6147e87042e0ab4feab3049c8d850e"
+        }
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "directory": "tsc/testdata/baselines/reference/compiler",
+      "peak_working_set_bytes": 64200704,
+      "peak_private_bytes": 69709824,
+      "sessions": [
+        {
+          "captured_commits": 8,
+          "commit": "23091b541b898c22c9695f72b417bdb631261c37",
+          "directories": 741,
+          "directory_children": 25172,
+          "files": 69719,
+          "playback_ids": [
+            "4b2efbfc27503ef369659acc4290a85701d53d16",
+            "265968360de01b8a3d3a9789f7c9edd0d9cc628b",
+            "091247c9f5f35a82a02699f2725d6b469c0ab1bf",
+            "23091b541b898c22c9695f72b417bdb631261c37"
+          ],
+          "root_lots": 26,
+          "timings_ms": {
+            "clear_and_join": 11.788,
+            "clear_submit": 0.007,
+            "directory_first": 439.165,
+            "directory_last_page": 1.57,
+            "first_full_search": 310.724,
+            "first_parent_path": 31.341,
+            "keyframe": 92.562,
+            "locate_file": 493.924,
+            "preview": 95.434,
+            "repeat_full_search": 8.967,
+            "repository_open": 504.493,
+            "root_city": 93.773,
+            "temporal_comparison": 114.297
+          },
+          "transitions": [
+            {
+              "changed_files": 3,
+              "ms": 60.247
+            },
+            {
+              "changed_files": 14,
+              "ms": 76.432
+            },
+            {
+              "changed_files": 5,
+              "ms": 47.627
+            }
+          ],
+          "tree": "c6c9878410f30302cb20cd4a36dfc0633af7373b"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "23091b541b898c22c9695f72b417bdb631261c37",
+          "directories": 741,
+          "directory_children": 25172,
+          "files": 69719,
+          "playback_ids": [
+            "4b2efbfc27503ef369659acc4290a85701d53d16",
+            "265968360de01b8a3d3a9789f7c9edd0d9cc628b",
+            "091247c9f5f35a82a02699f2725d6b469c0ab1bf",
+            "23091b541b898c22c9695f72b417bdb631261c37"
+          ],
+          "root_lots": 26,
+          "timings_ms": {
+            "clear_and_join": 11.356,
+            "clear_submit": 0.01,
+            "directory_first": 435.985,
+            "directory_last_page": 1.548,
+            "first_full_search": 284.32,
+            "first_parent_path": 31.603,
+            "keyframe": 89.286,
+            "locate_file": 462.644,
+            "preview": 98.686,
+            "repeat_full_search": 7.754,
+            "repository_open": 458.902,
+            "root_city": 88.402,
+            "temporal_comparison": 174.206
+          },
+          "transitions": [
+            {
+              "changed_files": 3,
+              "ms": 57.782
+            },
+            {
+              "changed_files": 14,
+              "ms": 73.075
+            },
+            {
+              "changed_files": 5,
+              "ms": 41.889
+            }
+          ],
+          "tree": "c6c9878410f30302cb20cd4a36dfc0633af7373b"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "23091b541b898c22c9695f72b417bdb631261c37",
+          "directories": 741,
+          "directory_children": 25172,
+          "files": 69719,
+          "playback_ids": [
+            "4b2efbfc27503ef369659acc4290a85701d53d16",
+            "265968360de01b8a3d3a9789f7c9edd0d9cc628b",
+            "091247c9f5f35a82a02699f2725d6b469c0ab1bf",
+            "23091b541b898c22c9695f72b417bdb631261c37"
+          ],
+          "root_lots": 26,
+          "timings_ms": {
+            "clear_and_join": 10.359,
+            "clear_submit": 0.007,
+            "directory_first": 425.768,
+            "directory_last_page": 1.737,
+            "first_full_search": 299.863,
+            "first_parent_path": 30.662,
+            "keyframe": 90.964,
+            "locate_file": 447.289,
+            "preview": 90.941,
+            "repeat_full_search": 7.676,
+            "repository_open": 451.435,
+            "root_city": 83.977,
+            "temporal_comparison": 101.762
+          },
+          "transitions": [
+            {
+              "changed_files": 3,
+              "ms": 62.637
+            },
+            {
+              "changed_files": 14,
+              "ms": 71.157
+            },
+            {
+              "changed_files": 5,
+              "ms": 44.47
+            }
+          ],
+          "tree": "c6c9878410f30302cb20cd4a36dfc0633af7373b"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "23091b541b898c22c9695f72b417bdb631261c37",
+          "directories": 741,
+          "directory_children": 25172,
+          "files": 69719,
+          "playback_ids": [
+            "4b2efbfc27503ef369659acc4290a85701d53d16",
+            "265968360de01b8a3d3a9789f7c9edd0d9cc628b",
+            "091247c9f5f35a82a02699f2725d6b469c0ab1bf",
+            "23091b541b898c22c9695f72b417bdb631261c37"
+          ],
+          "root_lots": 26,
+          "timings_ms": {
+            "clear_and_join": 11.439,
+            "clear_submit": 0.008,
+            "directory_first": 468.246,
+            "directory_last_page": 1.562,
+            "first_full_search": 292.569,
+            "first_parent_path": 28.243,
+            "keyframe": 88.798,
+            "locate_file": 469.457,
+            "preview": 98.94,
+            "repeat_full_search": 7.666,
+            "repository_open": 451.558,
+            "root_city": 93.63,
+            "temporal_comparison": 101.404
+          },
+          "transitions": [
+            {
+              "changed_files": 3,
+              "ms": 59.634
+            },
+            {
+              "changed_files": 14,
+              "ms": 76.157
+            },
+            {
+              "changed_files": 5,
+              "ms": 40.839
+            }
+          ],
+          "tree": "c6c9878410f30302cb20cd4a36dfc0633af7373b"
+        },
+        {
+          "captured_commits": 8,
+          "commit": "23091b541b898c22c9695f72b417bdb631261c37",
+          "directories": 741,
+          "directory_children": 25172,
+          "files": 69719,
+          "playback_ids": [
+            "4b2efbfc27503ef369659acc4290a85701d53d16",
+            "265968360de01b8a3d3a9789f7c9edd0d9cc628b",
+            "091247c9f5f35a82a02699f2725d6b469c0ab1bf",
+            "23091b541b898c22c9695f72b417bdb631261c37"
+          ],
+          "root_lots": 26,
+          "timings_ms": {
+            "clear_and_join": 9.966,
+            "clear_submit": 0.008,
+            "directory_first": 436.172,
+            "directory_last_page": 1.486,
+            "first_full_search": 313.696,
+            "first_parent_path": 31.319,
+            "keyframe": 91.745,
+            "locate_file": 483.131,
+            "preview": 99.03,
+            "repeat_full_search": 7.647,
+            "repository_open": 441.612,
+            "root_city": 83.151,
+            "temporal_comparison": 107.784
+          },
+          "transitions": [
+            {
+              "changed_files": 3,
+              "ms": 60.457
+            },
+            {
+              "changed_files": 14,
+              "ms": 73.191
+            },
+            {
+              "changed_files": 5,
+              "ms": 42.305
+            }
+          ],
+          "tree": "c6c9878410f30302cb20cd4a36dfc0633af7373b"
+        }
+      ]
+    },
+    {
+      "name": "git",
+      "directory": "t",
+      "peak_working_set_bytes": 19136512,
+      "peak_private_bytes": 14938112,
+      "sessions": [
+        {
+          "captured_commits": 83187,
+          "commit": "0b6218211dbf6e1161bfe29c645fa13a56f34c57",
+          "directories": 224,
+          "directory_children": 1204,
+          "files": 4876,
+          "playback_ids": [
+            "f5a180530a3c431c1f6979a2a204fcbbd4fd793a",
+            "b002c9493100338a83b7d9a6e53cf71a3bb220ed",
+            "a3accdcda641d72f4e3ee14f2a13c1bde14e84c8",
+            "0b6218211dbf6e1161bfe29c645fa13a56f34c57"
+          ],
+          "root_lots": 563,
+          "timings_ms": {
+            "clear_and_join": 4.527,
+            "clear_submit": 0.008,
+            "directory_first": 70.894,
+            "directory_last_page": 1.618,
+            "first_full_search": 102.498,
+            "first_parent_path": 32.348,
+            "keyframe": 116.313,
+            "locate_file": 162.125,
+            "preview": 90.819,
+            "repeat_full_search": 1.453,
+            "repository_open": 1250.274,
+            "root_city": 100.684,
+            "temporal_comparison": 105.652
+          },
+          "transitions": [
+            {
+              "changed_files": 1,
+              "ms": 65.175
+            },
+            {
+              "changed_files": 2,
+              "ms": 69.193
+            },
+            {
+              "changed_files": 7,
+              "ms": 76.806
+            }
+          ],
+          "tree": "339eb57918bde127344a84168903e9cf33919516"
+        },
+        {
+          "captured_commits": 83187,
+          "commit": "0b6218211dbf6e1161bfe29c645fa13a56f34c57",
+          "directories": 224,
+          "directory_children": 1204,
+          "files": 4876,
+          "playback_ids": [
+            "f5a180530a3c431c1f6979a2a204fcbbd4fd793a",
+            "b002c9493100338a83b7d9a6e53cf71a3bb220ed",
+            "a3accdcda641d72f4e3ee14f2a13c1bde14e84c8",
+            "0b6218211dbf6e1161bfe29c645fa13a56f34c57"
+          ],
+          "root_lots": 563,
+          "timings_ms": {
+            "clear_and_join": 3.892,
+            "clear_submit": 0.007,
+            "directory_first": 67.247,
+            "directory_last_page": 1.489,
+            "first_full_search": 90.587,
+            "first_parent_path": 32.11,
+            "keyframe": 94.934,
+            "locate_file": 161.057,
+            "preview": 90.802,
+            "repeat_full_search": 1.497,
+            "repository_open": 1231.747,
+            "root_city": 91.061,
+            "temporal_comparison": 98.978
+          },
+          "transitions": [
+            {
+              "changed_files": 1,
+              "ms": 59.422
+            },
+            {
+              "changed_files": 2,
+              "ms": 60.937
+            },
+            {
+              "changed_files": 7,
+              "ms": 33.139
+            }
+          ],
+          "tree": "339eb57918bde127344a84168903e9cf33919516"
+        },
+        {
+          "captured_commits": 83187,
+          "commit": "0b6218211dbf6e1161bfe29c645fa13a56f34c57",
+          "directories": 224,
+          "directory_children": 1204,
+          "files": 4876,
+          "playback_ids": [
+            "f5a180530a3c431c1f6979a2a204fcbbd4fd793a",
+            "b002c9493100338a83b7d9a6e53cf71a3bb220ed",
+            "a3accdcda641d72f4e3ee14f2a13c1bde14e84c8",
+            "0b6218211dbf6e1161bfe29c645fa13a56f34c57"
+          ],
+          "root_lots": 563,
+          "timings_ms": {
+            "clear_and_join": 5.141,
+            "clear_submit": 0.01,
+            "directory_first": 78.412,
+            "directory_last_page": 1.546,
+            "first_full_search": 104.165,
+            "first_parent_path": 32.503,
+            "keyframe": 97.88,
+            "locate_file": 170.617,
+            "preview": 91.401,
+            "repeat_full_search": 1.52,
+            "repository_open": 1177.555,
+            "root_city": 100.812,
+            "temporal_comparison": 105.784
+          },
+          "transitions": [
+            {
+              "changed_files": 1,
+              "ms": 63.358
+            },
+            {
+              "changed_files": 2,
+              "ms": 65.482
+            },
+            {
+              "changed_files": 7,
+              "ms": 34.496
+            }
+          ],
+          "tree": "339eb57918bde127344a84168903e9cf33919516"
+        },
+        {
+          "captured_commits": 83187,
+          "commit": "0b6218211dbf6e1161bfe29c645fa13a56f34c57",
+          "directories": 224,
+          "directory_children": 1204,
+          "files": 4876,
+          "playback_ids": [
+            "f5a180530a3c431c1f6979a2a204fcbbd4fd793a",
+            "b002c9493100338a83b7d9a6e53cf71a3bb220ed",
+            "a3accdcda641d72f4e3ee14f2a13c1bde14e84c8",
+            "0b6218211dbf6e1161bfe29c645fa13a56f34c57"
+          ],
+          "root_lots": 563,
+          "timings_ms": {
+            "clear_and_join": 3.694,
+            "clear_submit": 0.007,
+            "directory_first": 69.987,
+            "directory_last_page": 1.551,
+            "first_full_search": 107.914,
+            "first_parent_path": 34.689,
+            "keyframe": 104.49,
+            "locate_file": 167.271,
+            "preview": 113.784,
+            "repeat_full_search": 1.56,
+            "repository_open": 1274.983,
+            "root_city": 105.066,
+            "temporal_comparison": 108.663
+          },
+          "transitions": [
+            {
+              "changed_files": 1,
+              "ms": 70.345
+            },
+            {
+              "changed_files": 2,
+              "ms": 70.681
+            },
+            {
+              "changed_files": 7,
+              "ms": 40.501
+            }
+          ],
+          "tree": "339eb57918bde127344a84168903e9cf33919516"
+        },
+        {
+          "captured_commits": 83187,
+          "commit": "0b6218211dbf6e1161bfe29c645fa13a56f34c57",
+          "directories": 224,
+          "directory_children": 1204,
+          "files": 4876,
+          "playback_ids": [
+            "f5a180530a3c431c1f6979a2a204fcbbd4fd793a",
+            "b002c9493100338a83b7d9a6e53cf71a3bb220ed",
+            "a3accdcda641d72f4e3ee14f2a13c1bde14e84c8",
+            "0b6218211dbf6e1161bfe29c645fa13a56f34c57"
+          ],
+          "root_lots": 563,
+          "timings_ms": {
+            "clear_and_join": 3.488,
+            "clear_submit": 0.008,
+            "directory_first": 69.481,
+            "directory_last_page": 1.579,
+            "first_full_search": 89.245,
+            "first_parent_path": 28.578,
+            "keyframe": 97.123,
+            "locate_file": 168.413,
+            "preview": 93.165,
+            "repeat_full_search": 1.601,
+            "repository_open": 1256.928,
+            "root_city": 92.361,
+            "temporal_comparison": 100.315
+          },
+          "transitions": [
+            {
+              "changed_files": 1,
+              "ms": 63.675
+            },
+            {
+              "changed_files": 2,
+              "ms": 63.591
+            },
+            {
+              "changed_files": 7,
+              "ms": 35.033
+            }
+          ],
+          "tree": "339eb57918bde127344a84168903e9cf33919516"
+        }
+      ]
+    }
+  ]
+}
