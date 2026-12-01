@@ -55,6 +55,174 @@ fn blob(dir: &Path, bytes: &[u8]) -> ObjectId {
     id(git(dir, ["hash-object", "-w", "--stdin"], Some(bytes)))
 }
 
+fn commit_tree(dir: &Path, tree: &ObjectId, parent: Option<&ObjectId>) -> ObjectId {
+    let mut args = vec!["commit-tree", tree.as_str(), "-m", "code snapshot"];
+    if let Some(parent) = parent {
+        args.extend(["-p", parent.as_str()]);
+    }
+    id(git(dir, args, None))
+}
+
+#[test]
+fn code_pages_preserve_path_identity_modes_and_unknown_blob_sizes() {
+    let fixture = Fixture::new();
+    let dir = &fixture.repo;
+    let binary = blob(dir, b"\0\xff\r\n");
+    let empty = blob(dir, b"");
+    let target = blob(dir, b"../../outside");
+    let absent: ObjectId = "0101010101010101010101010101010101010101".parse().unwrap();
+    let children = tree(
+        dir,
+        &[
+            (EntryKind::Blob, &binary, b"odd-\xff.RS"),
+            (EntryKind::Blob, &binary, b"same.bin"),
+            (EntryKind::Blob, &absent, b"unavailable"),
+            (EntryKind::Submodule, &absent, b"foreign"),
+            (EntryKind::SymbolicLink, &target, b"link"),
+            (EntryKind::Blob, &empty, b".gitkeep"),
+        ],
+    );
+    let root = tree(dir, &[(EntryKind::Tree, &children, b"src")]);
+    let first = commit_tree(dir, &root, None);
+    let repo = GitRepository::open(dir).unwrap();
+    let snapshot = repo.code_snapshot(&first).unwrap();
+    assert_eq!(snapshot.commit, first);
+    assert_eq!(snapshot.git_dir, repo.info().unwrap().git_dir);
+    assert_eq!(snapshot.root_tree, root);
+    assert!(snapshot.parents.is_empty());
+    assert!(repo.code_snapshot(&root).is_err());
+    let top = repo.code_entries(&root, b"", false, 0, 5).unwrap();
+    assert_eq!(top.total, 1);
+    assert_eq!(top.entries[0].id, children);
+    assert_eq!(top.entries[0].size, None);
+    let all = repo.code_entries(&root, b"", true, 0, 32).unwrap();
+    assert_eq!(all.total, 7);
+    let by_path = |path: &[u8]| {
+        all.entries
+            .iter()
+            .find(|e| e.path.as_slice() == path)
+            .unwrap()
+    };
+    let odd = by_path(b"src/odd-\xff.RS");
+    assert_eq!(odd.id, by_path(b"src/same.bin").id);
+    assert_eq!(odd.extension(), b"RS");
+    assert_eq!(odd.file_type(), "source");
+    assert_eq!(odd.size, Some(4));
+    assert_eq!(by_path(b"src/link").size, Some(13));
+    assert_eq!(by_path(b"src/link").file_type(), "symlink");
+    assert_eq!(by_path(b"src/unavailable").size, None);
+    assert_eq!(by_path(b"src/foreign").size, None);
+    assert_eq!(by_path(b"src/foreign").file_type(), "submodule");
+    assert_eq!(by_path(b"src/.gitkeep").size, Some(0));
+    assert_eq!(by_path(b"src/.gitkeep").extension(), b"");
+    let page = repo.code_entries(&children, b"src", false, 2, 2).unwrap();
+    assert_eq!(page.total, 6);
+    assert_eq!(page.entries, all.entries[3..5]);
+    assert!(
+        repo.code_entries(&children, b"src", false, usize::MAX, 4)
+            .unwrap()
+            .entries
+            .is_empty()
+    );
+    assert!(
+        repo.code_entries(&children, b"../src", false, 0, 4)
+            .is_err()
+    );
+    assert_eq!(
+        repo.blob_sizes(&[binary.clone(), absent, binary, empty])
+            .unwrap(),
+        [Some(4), None, Some(4), Some(0)]
+    );
+    assert!(repo.blob_sizes(&[root.clone()]).is_err());
+    let cancel = repoverse_git::Cancellation::default();
+    cancel.cancel();
+    assert!(matches!(
+        repo.with_cancellation(cancel)
+            .code_entries(&root, b"", true, 0, 5),
+        Err(Error::Canceled)
+    ));
+}
+
+#[test]
+fn code_deltas_reconstruct_recursive_tree_including_empty_trees_and_type_changes() {
+    use std::collections::BTreeMap;
+    let fixture = Fixture::new();
+    let dir = &fixture.repo;
+    let source = blob(dir, b"same file at a new name\n");
+    let deleted = blob(dir, b"deleted\n");
+    let new = blob(dir, b"introduced\n");
+    let empty = tree(dir, &[]);
+    let moved = tree(dir, &[(EntryKind::Blob, &source, b"name-\xfe")]);
+    let before = tree(
+        dir,
+        &[
+            (EntryKind::Blob, &deleted, b"nowdir"),
+            (EntryKind::Tree, &empty, b"empty-before"),
+            (EntryKind::Tree, &moved, b"before"),
+        ],
+    );
+    let nowdir = tree(dir, &[(EntryKind::Blob, &new, b"new")]);
+    let after = tree(
+        dir,
+        &[
+            (EntryKind::Tree, &nowdir, b"nowdir"),
+            (EntryKind::Tree, &moved, b"after"),
+            (EntryKind::Tree, &empty, b"empty-after"),
+        ],
+    );
+    let first = commit_tree(dir, &before, None);
+    let second = commit_tree(dir, &after, Some(&first));
+    let repo = GitRepository::open(dir).unwrap();
+    assert_eq!(
+        repo.code_snapshot(&second).unwrap().parents,
+        [first.clone()]
+    );
+    assert_eq!(
+        repo.first_parent_path(&second, 2).unwrap(),
+        [second.clone(), first.clone()]
+    );
+    assert_eq!(
+        repo.first_parent_path(&second, 1).unwrap(),
+        [second.clone()]
+    );
+    let as_map = |tree: &ObjectId| {
+        repo.code_entries(tree, b"", true, 0, 32)
+            .unwrap()
+            .entries
+            .into_iter()
+            .map(|e| (e.path.as_slice().to_vec(), (e.kind, e.id)))
+            .collect::<BTreeMap<_, _>>()
+    };
+    for (from, to, before, after) in [
+        (&first, &second, &before, &after),
+        (&second, &first, &after, &before),
+    ] {
+        let mut state = as_map(before);
+        let changes = repo.code_changes(from, to).unwrap();
+        assert!(changes.iter().any(|c| c.kind == ChangeKind::Renamed
+            && c.similarity == Some(100)
+            && c.new.as_ref().unwrap().kind == EntryKind::Blob));
+        for change in &changes {
+            if let Some(side) = &change.old {
+                assert_eq!(
+                    state.remove(side.path.as_slice()),
+                    Some((side.kind, side.id.clone()))
+                );
+            }
+        }
+        for change in changes {
+            if let Some(side) = change.new {
+                assert!(
+                    state
+                        .insert(side.path.as_slice().to_vec(), (side.kind, side.id))
+                        .is_none()
+                );
+            }
+        }
+        assert_eq!(state, as_map(after));
+    }
+}
+
 #[test]
 fn path_slice_accepts_arbitrary_git_bytes_and_literal_pathspec_metacharacters() {
     let fixture = Fixture::new();

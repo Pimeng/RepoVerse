@@ -62,7 +62,7 @@ pub(crate) fn list(repo: &GitRepository, revision: &str, options: TreeOptions) -
     Ok(Tree { id, entries })
 }
 
-fn parse_entry(line: &[u8]) -> Result<TreeEntry> {
+pub(crate) fn parse_entry(line: &[u8]) -> Result<TreeEntry> {
     let (meta, path) = split_once(line, b'\t')
         .ok_or_else(|| Error::InvalidData("tree entry has no path separator".into()))?;
     let mut fields = meta.split(|&byte| byte == b' ');

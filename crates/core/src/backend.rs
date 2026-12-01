@@ -1,7 +1,8 @@
 use serde::Serialize;
 
 use crate::{
-    Commit, CommitGraph, Diff, FileContent, Head, ObjectId, Reference, RepositoryInfo, Result, Tree,
+    CodePage, CodeSnapshot, Commit, CommitGraph, Diff, FileContent, Head, ObjectId, Reference,
+    RepositoryInfo, Result, Tree,
 };
 
 /// Which tips to walk when no explicit revisions are supplied.
@@ -81,6 +82,20 @@ pub trait Repository {
     fn graph(&self, query: &HistoryQuery) -> Result<GraphPage>;
     /// Read the tree resolved by a commit, tag or tree revision.
     fn tree(&self, revision: &str, options: TreeOptions) -> Result<Tree>;
+    /// Pins a historical code world to the exact commit and root tree.
+    fn code_snapshot(&self, commit: &ObjectId) -> Result<CodeSnapshot>;
+    /// Lists a known directory tree and sizes only the requested page's blobs.
+    ///
+    /// Supply the matching repository-relative directory prefix from the parent entry,
+    /// or an empty prefix for the root. Recursive mode includes directory records.
+    fn code_entries(
+        &self,
+        tree: &ObjectId,
+        prefix: &[u8],
+        recursive: bool,
+        offset: usize,
+        limit: usize,
+    ) -> Result<CodePage>;
     /// Read a blob or symlink within a caller-set maximum size in bytes.
     fn read_file(&self, revision: &str, path: &[u8], max_bytes: u64) -> Result<FileContent>;
     /// Compare any two revisions that resolve to trees.

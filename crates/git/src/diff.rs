@@ -1,7 +1,8 @@
 use std::{collections::HashMap, ffi::OsStr};
 
 use repoverse_core::{
-    Bytes, ChangeKind, Diff, DiffOptions, DiffSide, EntryKind, Error, FileChange, Result,
+    Bytes, ChangeKind, CodeChange, Diff, DiffOptions, DiffSide, EntryKind, Error, FileChange,
+    Result,
 };
 
 use crate::{
@@ -99,7 +100,16 @@ fn parse_summary(bytes: &[u8]) -> Result<Vec<FileChange>> {
     while fields.peek().is_some_and(|line| line.starts_with(b":")) {
         let raw = required(fields.next(), "raw diff record")?;
         check_limit(changes.len() as u64 + 1, 1_000_000, "diff entries")?;
-        changes.push(parse_raw(raw, &mut fields)?);
+        let change = parse_raw(raw, &mut fields)?;
+        changes.push(FileChange {
+            kind: change.kind,
+            old: change.old,
+            new: change.new,
+            similarity: change.similarity,
+            additions: None,
+            deletions: None,
+            binary: false,
+        });
     }
 
     // Both formats use original path bytes, including both names for renames.
@@ -131,8 +141,14 @@ fn parse_summary(bytes: &[u8]) -> Result<Vec<FileChange>> {
     Ok(changes)
 }
 
-fn parse_raw<'a>(line: &[u8], fields: &mut impl Iterator<Item = &'a [u8]>) -> Result<FileChange> {
-    let mut tokens = line[1..].split(|&byte| byte == b' ');
+pub(crate) fn parse_raw<'a>(
+    line: &[u8],
+    fields: &mut impl Iterator<Item = &'a [u8]>,
+) -> Result<CodeChange> {
+    let line = line
+        .strip_prefix(b":")
+        .ok_or_else(|| Error::InvalidData("expected raw diff header".into()))?;
+    let mut tokens = line.split(|&byte| byte == b' ');
     let old_mode = required(tokens.next(), "old diff mode")?;
     let new_mode = required(tokens.next(), "new diff mode")?;
     let old_id = required(tokens.next(), "old diff ID")?;
@@ -161,14 +177,11 @@ fn parse_raw<'a>(line: &[u8], fields: &mut impl Iterator<Item = &'a [u8]>) -> Re
     if tokens.next().is_some() {
         return Err(Error::InvalidData("extra fields in raw diff".into()));
     }
-    Ok(FileChange {
+    Ok(CodeChange {
         kind,
         old: side(old_mode, old_id, old_path)?,
         new: side(new_mode, new_id, new_path)?,
         similarity,
-        additions: None,
-        deletions: None,
-        binary: false,
     })
 }
 

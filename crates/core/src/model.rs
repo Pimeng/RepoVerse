@@ -187,7 +187,7 @@ pub enum ChangeKind {
 }
 
 /// Path and object metadata on one side of a diff.
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, Serialize)]
 pub struct DiffSide {
     pub path: Bytes,
     pub id: ObjectId,

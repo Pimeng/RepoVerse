@@ -5,9 +5,9 @@ use std::{
 };
 
 use repoverse_core::{
-    Bytes, Commit, CommitPage, Diff, DiffOptions, Error, FileContent, GraphPage, Head,
-    HistoryQuery, ObjectId, RefKind, Reference, Remote, Repository, RepositoryInfo, Result, Tree,
-    TreeOptions,
+    Bytes, CodePage, CodeSnapshot, Commit, CommitPage, Diff, DiffOptions, Error, FileContent,
+    GraphPage, Head, HistoryQuery, ObjectId, RefKind, Reference, Remote, Repository,
+    RepositoryInfo, Result, Tree, TreeOptions,
 };
 
 use crate::{
@@ -412,6 +412,28 @@ impl Repository for GitRepository {
 
     fn tree(&self, revision: &str, options: TreeOptions) -> Result<Tree> {
         tree::list(self, revision, options)
+    }
+
+    fn code_snapshot(&self, commit: &ObjectId) -> Result<CodeSnapshot> {
+        let commit = self.commit(commit)?;
+        Ok(CodeSnapshot {
+            git_dir: self.git_dir.clone(),
+            object_format: self.object_format.clone(),
+            commit: commit.id,
+            parents: commit.parents,
+            root_tree: commit.tree,
+        })
+    }
+
+    fn code_entries(
+        &self,
+        tree: &ObjectId,
+        prefix: &[u8],
+        recursive: bool,
+        offset: usize,
+        limit: usize,
+    ) -> Result<CodePage> {
+        crate::code::entries(self, tree, prefix, recursive, offset, limit)
     }
 
     fn read_file(&self, revision: &str, path: &[u8], max_bytes: u64) -> Result<FileContent> {

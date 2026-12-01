@@ -1,6 +1,7 @@
 //! Read-only Git CLI backend for RepoVerse.
 
 mod batch;
+mod code;
 mod commit;
 mod diff;
 mod history;
