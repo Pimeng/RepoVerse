@@ -1,6 +1,6 @@
 use crate::Snapshot;
 use repoverse_core::{Error, ObjectId, Result};
-use repoverse_git::{Cancellation, GitRepository};
+use repoverse_git::{Cancellation, GitRepository, decode_commit};
 
 /// Requested ancestry path. Explicit paths are ordered oldest to newest.
 pub struct CodePathQuery {
@@ -39,6 +39,14 @@ pub(crate) fn build(
     }
     let (commits, truncated) = if q.explicit.is_empty() {
         let mut path = repo.first_parent_path(&q.tip, q.limit + 1)?;
+        // Deepening a shallow repository after opening it cannot extend this session's
+        // captured ancestry. A refresh starts a new session at the new boundary.
+        if let Some(boundary) = path
+            .iter()
+            .position(|id| snapshot.order.shallow_roots.contains(id))
+        {
+            path.truncate(boundary + 1);
+        }
         let truncated = path.len() > q.limit;
         path.truncate(q.limit);
         path.reverse();
@@ -49,25 +57,7 @@ pub(crate) fn build(
                 "explicit path must end at the tip and fit the selected range".into(),
             ));
         }
-        // Verify even a single explicit ID, which need not belong to the loaded window.
-        if snapshot.graph.parents(&q.tip).is_none() {
-            repo.commit(&q.tip)?;
-        }
-        for pair in q.explicit.windows(2) {
-            cancel.check()?;
-            let child = &pair[1];
-            let parent = &pair[0];
-            let valid = !snapshot.order.shallow_roots.contains(child)
-                && match snapshot.graph.parents(child) {
-                    Some(parents) => parents.contains(parent),
-                    None => repo.commit(child)?.parents.contains(parent),
-                };
-            if !valid {
-                return Err(Error::InvalidInput(
-                    "explicit playback requires a direct available Git parent at each step".into(),
-                ));
-            }
-        }
+        validate_explicit(snapshot, repo, &q.explicit, cancel)?;
         (q.explicit.clone(), false)
     };
     let walked = commits.len();
@@ -82,4 +72,48 @@ pub(crate) fn build(
         stride: q.stride,
         truncated,
     })
+}
+
+fn validate_explicit(
+    snapshot: &Snapshot,
+    repo: &GitRepository,
+    ids: &[ObjectId],
+    cancel: &Cancellation,
+) -> Result<()> {
+    let mut expected = None;
+    for group in ids.chunks(128) {
+        cancel.check()?;
+        let outside: Vec<_> = group
+            .iter()
+            .filter(|id| snapshot.graph.parents(id).is_none())
+            .cloned()
+            .collect();
+        let mut objects = if outside.is_empty() {
+            Vec::new()
+        } else {
+            repo.raw_commits(outside)?
+        }
+        .into_iter();
+        for child in group {
+            cancel.check()?;
+            // Read every off-window commit, including the oldest endpoint. Its name in
+            // a child's parent header is not proof the parent object is present locally.
+            let commit;
+            let parents = if let Some(parents) = snapshot.graph.parents(child) {
+                parents
+            } else {
+                commit = decode_commit(child.clone(), &objects.next().expect("requested commit"))?;
+                &commit.parents
+            };
+            if let Some(parent) = expected
+                && (snapshot.order.shallow_roots.contains(child) || !parents.contains(parent))
+            {
+                return Err(Error::InvalidInput(
+                    "explicit playback requires a direct available Git parent at each step".into(),
+                ));
+            }
+            expected = Some(child);
+        }
+    }
+    Ok(())
 }

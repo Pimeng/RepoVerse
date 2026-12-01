@@ -256,3 +256,58 @@ fn playback_pins_first_parent_and_validates_explicit_merge_parent_outside_window
         Err(Error::InvalidInput(_))
     ));
 }
+
+#[test]
+fn explicit_playback_rejects_an_unavailable_oldest_endpoint() {
+    let f = Fixture::new();
+    fs::write(f.repo.join("file"), "base").unwrap();
+    commit(&f, "base");
+    let tree = id(git(&f.repo, ["rev-parse", "HEAD^{tree}"], None));
+    let missing: ObjectId = "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef".parse().unwrap();
+    let raw = format!(
+        "tree {tree}\nparent {missing}\nauthor x <x@example.test> 1700000000 +0000\ncommitter x <x@example.test> 1700000000 +0000\n\ndangling child\n"
+    );
+    let child = id(git(
+        &f.repo,
+        ["hash-object", "-t", "commit", "-w", "--stdin"],
+        Some(raw.as_bytes()),
+    ));
+    let mut hub = hub(&f);
+    let q = CodePathQuery {
+        tip: child.clone(),
+        explicit: vec![missing, child],
+        limit: 2,
+        stride: 1,
+    };
+    assert!(run(&mut hub, Request::CodePath(q)).is_err());
+}
+
+#[test]
+fn deepening_after_open_preserves_captured_playback_boundary_until_refresh() {
+    let f = Fixture::new();
+    fs::write(f.repo.join("file"), "ancient").unwrap();
+    let ancient = commit(&f, "ancient");
+    fs::write(f.repo.join("file"), "boundary").unwrap();
+    let boundary = commit(&f, "boundary");
+    fs::write(f.repo.join("file"), "tip").unwrap();
+    let tip = commit(&f, "tip");
+    fs::write(f.repo.join(".git/shallow"), format!("{boundary}\n")).unwrap();
+    let mut hub = hub(&f);
+    fs::remove_file(f.repo.join(".git/shallow")).unwrap();
+    let path = |explicit| {
+        Request::CodePath(CodePathQuery {
+            tip: tip.clone(),
+            explicit,
+            limit: 9,
+            stride: 1,
+        })
+    };
+    let Payload::CodePath(visible) = run(&mut hub, path(vec![])).unwrap() else {
+        panic!()
+    };
+    assert_eq!(visible.ids, [boundary.clone(), tip.clone()]);
+    assert!(matches!(
+        run(&mut hub, path(vec![ancient, boundary, tip.clone()])),
+        Err(Error::InvalidInput(_))
+    ));
+}

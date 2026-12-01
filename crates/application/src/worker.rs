@@ -694,7 +694,9 @@ fn execute(job: &Job, cache: &mut Cache) -> Result<Payload> {
             // comparison can still be matched against original byte paths.
             if cfg!(windows)
                 && paths.iter().any(|path| {
-                    path.as_slice().len() > 8192 || std::str::from_utf8(path.as_slice()).is_err()
+                    path.as_slice().len() > 8192
+                        || path.as_slice().contains(&b'\\')
+                        || std::str::from_utf8(path.as_slice()).is_err()
                 })
             {
                 paths.clear();

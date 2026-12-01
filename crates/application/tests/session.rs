@@ -187,7 +187,13 @@ fn inspection_pages_large_directories_and_keeps_the_real_parent_basis() {
 }
 
 #[test]
-fn inspection_preserves_non_utf8_paths_in_saved_changes_and_diff() {
+fn inspection_preserves_git_paths_in_saved_changes_and_diff() {
+    for raw in [b"history-\xff.txt".as_slice(), br"back\slash.txt"] {
+        check_raw_diff_path(raw);
+    }
+}
+
+fn check_raw_diff_path(raw: &[u8]) {
     let fixture = Fixture::new();
     let blob = String::from_utf8(git(
         &fixture.repo,
@@ -195,7 +201,6 @@ fn inspection_preserves_non_utf8_paths_in_saved_changes_and_diff() {
         Some(b"fixture\n"),
     ))
     .unwrap();
-    let raw = b"history-\xff.txt";
     let mut entries = format!("100644 blob {}\t", blob.trim()).into_bytes();
     entries.extend_from_slice(raw);
     entries.push(0);
@@ -218,7 +223,7 @@ fn inspection_preserves_non_utf8_paths_in_saved_changes_and_diff() {
         result(&mut hub, open).result,
         Ok(Payload::Snapshot(_))
     ));
-    let path = Bytes::from(raw.as_slice());
+    let path = Bytes::from(raw);
     let focus = hub.submit(Request::InspectionFocus {
         from: None,
         to: id.clone(),
