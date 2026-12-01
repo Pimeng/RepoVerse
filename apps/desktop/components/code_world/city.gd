@@ -44,22 +44,36 @@ var info: AcceptDialog
 var legend: AcceptDialog
 var empty: Label
 var reduced_motion := false
+var session_controls: HBoxContainer
 
 static func words(en: String, zh: String) -> String:
 	return zh if TranslationServer.get_locale().begins_with("zh") else en
 
+static func contents_label(file_count: int, directory_count: int) -> String:
+	var files := words("%d file" if file_count == 1 else "%d files", "%d 个文件") % file_count
+	var directories := words("%d directory" if directory_count == 1 else "%d directories", "%d 个目录") % directory_count
+	return "%s · %s" % [files, directories]
+
 func _ready() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 0)
+	var header := HFlowContainer.new()
+	header.add_theme_constant_override("h_separation", 12)
+	header.add_theme_constant_override("v_separation", 3)
+	if session_controls:
+		header.add_child(session_controls)
 	var bar := UI.row(4)
-	up = _button("↑", words("Parent directory", "上一级目录"), _up)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(bar)
+	up = UI.icon_button("up", words("Parent directory", "上一级目录"), _up)
 	bar.add_child(up)
 	district = UI.clip(UI.label("/", 14, UI.TEXT))
 	district.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	district.custom_minimum_size.x = 32
 	bar.add_child(district)
-	previous = _button("‹", UI.t("Previous"), func() -> void: _page(-1))
-	next = _button("›", UI.t("Next"), func() -> void: _page(1))
-	pages = UI.label("", 11, UI.MUTED)
+	previous = UI.icon_button("back", UI.t("Previous"), func() -> void: _page(-1))
+	next = UI.icon_button("forward", UI.t("Next"), func() -> void: _page(1))
+	pages = UI.label("", 12, UI.MUTED)
 	bar.add_child(previous)
 	bar.add_child(pages)
 	bar.add_child(next)
@@ -69,11 +83,11 @@ func _ready() -> void:
 	mode_choice.item_selected.connect(func(i: int) -> void: set_view_mode("side" if i == 1 else "overlay"))
 	bar.add_child(mode_choice)
 	menu = MenuButton.new()
-	menu.text = words("View ▾", "视图 ▾")
+	menu.text = words("View", "视图")
 	menu.about_to_popup.connect(_menu_items)
 	menu.get_popup().id_pressed.connect(_menu_action)
 	bar.add_child(menu)
-	add_child(UI.panel(UI.margin(bar, 9, 3, 7, 3)))
+	add_child(UI.panel(UI.margin(header, 12, 4, 12, 4)))
 	_build_filters()
 	var frame := Control.new()
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -93,21 +107,21 @@ func _ready() -> void:
 	empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(empty)
-	var footer := UI.column(2)
+	var selection := UI.column(1)
+	selection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var actions := UI.row(4)
 	caption = UI.clip(UI.label("", 14, UI.TEXT))
-	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(caption)
-	inspect_button = _button("ⓘ", words("Object metadata", "查看对象元数据"), _inspect)
+	selection.add_child(caption)
+	detail = UI.clip(UI.label("", 12, UI.MUTED))
+	selection.add_child(detail)
+	actions.add_child(selection)
+	inspect_button = UI.icon_button("inspect", words("Object metadata", "查看对象元数据"), _inspect)
 	open_button = _button(words("Open", "打开"), words("Open directory or preview file", "进入目录或预览文件"), _open)
 	diff_button = _button("Diff", UI.t("Open file diff"), _diff)
-	pin_button = _button("＋", words("Add to research records", "添加至研究记录"), _pin)
+	pin_button = UI.icon_button("bookmark", words("Add to research records", "添加至研究记录"), _pin)
 	for button: Button in [inspect_button, open_button, diff_button, pin_button]:
 		actions.add_child(button)
-	footer.add_child(actions)
-	detail = UI.clip(UI.label("", 12, UI.MUTED))
-	footer.add_child(detail)
-	add_child(UI.panel(UI.margin(footer, 10, 3, 7, 4)))
+	add_child(UI.panel(UI.margin(actions, 12, 4, 12, 4)))
 	info = AcceptDialog.new()
 	info.title = words("Git object", "Git 对象")
 	add_child(info)
@@ -117,7 +131,6 @@ func _ready() -> void:
 func _button(title: String, hint: String, action: Callable) -> Button:
 	var button := UI.button(title, action)
 	button.tooltip_text = hint
-	button.focus_mode = Control.FOCUS_CLICK
 	return button
 
 func _build_filters() -> void:
@@ -146,6 +159,7 @@ func _filter() -> void:
 	var b := max_input.text.strip_edges()
 	if (not a.is_empty() and (not a.is_valid_int() or a.to_int() < 0)) or (not b.is_empty() and (not b.is_valid_int() or b.to_int() < 0)) or (not a.is_empty() and not b.is_empty() and a.to_int() > b.to_int()):
 		detail.text = words("Enter a nonnegative byte range, with minimum ≤ maximum.", "请输入非负字节数，最小值须小于或等于最大值。")
+		detail.show()
 		return
 	options.query = path_input.text.strip_edges()
 	options.extension = extension.text.strip_edges().trim_prefix(".").to_lower()
@@ -421,7 +435,10 @@ func _update_ui() -> void:
 	var offset: int = data.get("offset", 0)
 	var count: int = data.get("entries", []).size()
 	var total: int = data.get("total", 0)
-	pages.text = "0" if count == 0 else "%d–%d / %d" % [offset + 1, offset + count, total]
+	pages.text = "%d–%d / %d" % [offset + 1, offset + count, total] if total > count else ""
+	pages.visible = total > count
+	previous.visible = total > count
+	next.visible = total > count
 	previous.disabled = offset <= 0
 	next.disabled = offset + count >= total
 	mode_choice.visible = data.get("comparison", false)
@@ -440,13 +457,13 @@ func _caption(hover: Dictionary) -> void:
 		return
 	var item := _active() if hover.is_empty() or not selected.is_empty() else hover
 	if item.is_empty():
-		caption.text = words("No selection", "未选中对象")
-		if selected.size() > 0:
-			caption.text = words("%d selected", "已选 %d 个对象") % selected.size()
-		var contents := words("%d files · %d directories", "%d 个文件 · %d 个目录") % [int(data.get("file_count", 0)), int(data.get("directory_count", 0))]
+		caption.tooltip_text = ""
+		var contents := contents_label(data.get("file_count", 0), data.get("directory_count", 0))
 		if scene.pair:
 			contents += "    " + words("Left", "左") + " " + String(data.get("from", "")).left(8) + "    " + words("Right", "右") + " " + String(data.get("commit", "")).left(8)
-		detail.text = contents
+		caption.text = words("%d selected", "已选 %d 个对象") % selected.size() if not selected.is_empty() else contents
+		detail.text = contents if not selected.is_empty() else ""
+		detail.visible = not detail.text.is_empty()
 		return
 	var bytes: int = item.entry.get("old_size" if item.old else "size", -1)
 	caption.text = item.label
@@ -462,6 +479,7 @@ func _caption(hover: Dictionary) -> void:
 		info_parts.append(words("%d changed files", "%d 个变化文件") % int(item.entry.changes))
 	info_parts.append(String(item.entry.get("old_id" if item.old else "id", "")).left(12))
 	detail.text = "  ·  ".join(info_parts)
+	detail.show()
 
 static func _bytes(value: int) -> String:
 	return "? " + words("bytes", "字节") if value < 0 else "%d B" % value

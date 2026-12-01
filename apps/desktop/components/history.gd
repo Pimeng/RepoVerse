@@ -10,7 +10,10 @@ signal workspace_requested(ids: Array)
 
 var search: LineEdit
 var reference: OptionButton
-var list: ItemList
+var list: Tree
+var rows := {}
+var empty: Label
+var add_selected: Button
 var previous: Button
 var next: Button
 var paging: Label
@@ -29,14 +32,17 @@ var complete := false
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	var filters := UI.row()
-	search = UI.field(UI.t("Hash, message or identity"))
+	search = UI.search_field(UI.t("Hash, message or identity"))
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	filters.add_child(search)
 	reference = OptionButton.new()
 	reference.fit_to_longest_item = false
-	reference.custom_minimum_size.x = 150
+	reference.custom_minimum_size.x = 108
 	filters.add_child(reference)
-	var filter_button := UI.button(UI.t("Filters"), func() -> void: extra.visible = not extra.visible)
+	var filter_button := UI.icon_button("filter", UI.t("Filters"), func() -> void:
+		extra.visible = not extra.visible
+		if extra.visible:
+			UI.reveal(extra))
 	filter_button.toggle_mode = true
 	filters.add_child(filter_button)
 	add_child(filters)
@@ -59,25 +65,55 @@ func _ready() -> void:
 	extra.hide()
 	scope = UI.clip(UI.label("", 12, UI.MUTED))
 	add_child(scope)
-	list = UI.list_box()
-	list.select_mode = ItemList.SELECT_MULTI
-	list.multi_selected.connect(func(index: int, active: bool) -> void:
+	list = Tree.new()
+	list.hide_root = true
+	list.hide_folding = true
+	list.select_mode = Tree.SELECT_MULTI
+	list.columns = 3
+	list.column_titles_visible = true
+	for i in list.columns:
+		list.set_column_clip_content(i, true)
+		list.set_column_title_alignment(i, HORIZONTAL_ALIGNMENT_LEFT)
+		list.set_column_title(i, UI.t(["Subject", "Author", "Commit"][i]))
+	list.set_column_expand_ratio(0, 3)
+	list.set_column_expand(2, false)
+	list.set_column_custom_minimum_width(2, 92)
+	list.multi_selected.connect(func(item: TreeItem, _column: int, active: bool) -> void:
+		_tint_row(item, active)
+		add_selected.disabled = list.get_next_selected(null) == null
 		if active:
-			commit_picked.emit(entries[index].id))
-	list.item_activated.connect(func(index: int) -> void: commit_activated.emit(entries[index].id))
-	add_child(list)
+			commit_picked.emit(item.get_metadata(0)))
+	list.item_activated.connect(func() -> void:
+		if list.get_selected():
+			commit_activated.emit(list.get_selected().get_metadata(0)))
+	var stage := Control.new()
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(stage)
+	stage.add_child(list)
+	list.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	empty = UI.wrap(UI.label("", 15, UI.MUTED))
+	empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(empty)
+	empty.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	empty.offset_left = 16
+	empty.offset_right = -16
 	var footer := UI.row()
-	paging = UI.label(UI.t("Search loaded history"), 12, UI.MUTED)
+	paging = UI.clip(UI.label("", 12, UI.MUTED))
+	paging.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(paging)
-	footer.add_child(UI.spring())
-	footer.add_child(UI.button(UI.t("Add to workspace…"), func() -> void:
+	add_selected = UI.button(UI.t("Add to workspace…"), func() -> void:
 		var ids: Array = []
-		for index in list.get_selected_items():
-			ids.append(entries[index].id)
+		var item := list.get_next_selected(null)
+		while item:
+			ids.append(item.get_metadata(0))
+			item = list.get_next_selected(item)
 		if not ids.is_empty():
-			workspace_requested.emit(ids)))
-	previous = UI.button(UI.t("Previous"), func() -> void: offset = maxi(0, offset - 200); run())
-	next = UI.button(UI.t("Next"), func() -> void: offset += 200; run())
+			workspace_requested.emit(ids))
+	footer.add_child(add_selected)
+	previous = UI.icon_button("back", UI.t("Previous"), func() -> void: offset = maxi(0, offset - 200); run())
+	next = UI.icon_button("forward", UI.t("Next"), func() -> void: offset += 200; run())
 	footer.add_child(previous)
 	footer.add_child(next)
 	add_child(footer)
@@ -95,13 +131,14 @@ func reset(refs: Array) -> void:
 	idle.stop()
 	offset = 0
 	entries.clear()
-	search.clear()
+	# Reset fields silently so closing or switching a repository cannot debounce a new query.
+	search.text = ""
 	selected = ""
 	for field: LineEdit in fields.values():
-		field.clear()
+		field.text = ""
 	merges.set_pressed_no_signal(false)
 	criteria.clear()
-	list.clear()
+	_clear_results()
 	reference.clear()
 	reference.add_item(UI.t("All references"))
 	reference.set_item_metadata(0, "")
@@ -118,6 +155,19 @@ func set_scope(count: int, full: bool) -> void:
 	covered = count
 	complete = full
 	scope.text = (UI.t("Full snapshot · %d commits") if full else UI.t("Partial snapshot · %d commits searched")) % count
+	scope.tooltip_text = scope.text
+
+func _clear_results(message := "", tint := UI.MUTED) -> void:
+	rows.clear()
+	list.clear()
+	add_selected.disabled = true
+	empty.text = message
+	empty.visible = not message.is_empty()
+	empty.add_theme_color_override("font_color", tint)
+	paging.text = ""
+
+func show_problem(message: String) -> void:
+	_clear_results(message, UI.RED)
 
 func _reset_filters() -> void:
 	for field: LineEdit in fields.values():
@@ -129,10 +179,9 @@ func _reset_filters() -> void:
 func _edit() -> void:
 	offset = 0
 	entries = []
-	list.clear()
+	_clear_results(UI.t("Searching…"))
 	previous.disabled = true
 	next.disabled = true
-	paging.text = UI.t("Searching…")
 	invalidated.emit()
 	idle.start()
 
@@ -155,7 +204,7 @@ func restore(state: Dictionary) -> void:
 	idle.stop()
 	invalidated.emit()
 	entries = []
-	list.clear()
+	_clear_results()
 	search.text = state.text
 	offset = state.offset
 	for key: String in fields:
@@ -178,17 +227,16 @@ func run() -> void:
 		if key in ["start", "end"]:
 			var date_value: Variant = Player.parse_date(term)
 			if date_value == null:
-				paging.text = UI.t("Enter a valid UTC date or date and time.")
+				show_problem(UI.t("Enter a valid UTC date or date and time."))
 				return
 			criteria[key] = int(date_value) + (86399 if key == "end" and term.length() == 10 else 0)
 		else:
 			criteria[key] = term
 	if criteria.has("start") and criteria.has("end") and criteria.start > criteria.end:
-		paging.text = UI.t("Start date must precede the end date.")
+		show_problem(UI.t("Start date must precede the end date."))
 		return
-	list.clear()
+	_clear_results(UI.t("Opening history…"))
 	entries = []
-	paging.text = UI.t("Opening history…")
 	previous.disabled = true
 	next.disabled = true
 	query.emit(search.text.strip_edges(), reference.get_item_metadata(reference.selected), offset, criteria)
@@ -199,23 +247,54 @@ func focus_search() -> void:
 
 func set_selection(id: String) -> void:
 	selected = id
-	for i in entries.size():
-		if entries[i].id == id:
-			if not list.is_selected(i):
-				list.select(i)
-			list.ensure_current_is_visible()
-			return
+	var item: TreeItem = rows.get(id)
+	if not item:
+		_clear_selection()
+		add_selected.disabled = true
+		return
+	if not (item.is_selected(0) or item.is_selected(1) or item.is_selected(2)):
+		_clear_selection()
+		item.select(0)
+		_tint_row(item, true)
+	list.scroll_to_item(item)
+	add_selected.disabled = false
+
+func _clear_selection() -> void:
+	var item := list.get_next_selected(null)
+	while item:
+		_tint_row(item, false)
+		item = list.get_next_selected(item)
 	list.deselect_all()
+
+func _tint_row(item: TreeItem, active: bool) -> void:
+	# Follow native multi-selection without moving its cursor or clearing other rows.
+	for column in list.columns:
+		if active:
+			item.set_custom_bg_color(column, UI.SELECTED)
+		else:
+			item.clear_custom_bg_color(column)
 
 func show_results(data: Dictionary) -> void:
 	entries = data.entries
-	list.clear()
+	_clear_results(UI.t("No matching commits") if entries.is_empty() else "")
+	var root := list.create_item()
+	var mono := UI.font(true)
 	for item: Dictionary in entries:
-		var caption := "%s    %s    %s" % [item.id.left(8), item.title, item.author]
-		list.add_item(caption)
-		list.set_item_tooltip(list.item_count - 1, "%s\n%s\n%s" % [item.id, item.title, UI.date(item.when)])
+		var row := list.create_item(root)
+		rows[item.id] = row
+		row.set_metadata(0, item.id)
+		row.set_text(0, item.title)
+		row.set_text(1, item.author)
+		row.set_text(2, item.id.left(8))
+		row.set_custom_color(1, UI.MUTED)
+		row.set_custom_color(2, UI.MUTED)
+		row.set_custom_font(2, mono)
+		row.set_custom_font_size(2, 12)
+		var tooltip := "%s\n%s\n%s · %s" % [item.title, item.id, item.author, UI.date(item.when)]
+		for i in list.columns:
+			row.set_tooltip_text(i, tooltip)
 	set_scope(data.get("covered", covered), data.get("complete", complete))
-	paging.text = UI.t("No matching commits") if entries.is_empty() else "%d–%d" % [1 + offset, offset + entries.size()]
+	paging.text = "" if entries.is_empty() else "%d–%d" % [1 + offset, offset + entries.size()]
 	previous.disabled = offset == 0
 	next.disabled = not data.more
 	if not selected.is_empty():

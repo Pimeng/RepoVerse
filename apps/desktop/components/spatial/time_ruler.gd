@@ -111,6 +111,9 @@ func _draw() -> void:
 		if _calendar_axis() and density[i] > 0:
 			var height := 3 + 15 * log(1.0 + density[i]) / log(1.0 + peak)
 			draw_rect(Rect2(x, 27 - height, maxf(1, width - 1), height), UI.BLUE.darkened(0.35))
+		elif end > start:
+			var event_x := clampf(_x(_axis(end - 1)), 0, size.x - 1)
+			draw_line(Vector2(event_x, 24), Vector2(event_x, 31), UI.MUTED, 1)
 		if filter_span.x >= 0 and end > filter_span.x and start <= filter_span.y:
 			draw_line(Vector2(x, 29), Vector2(x + width, 29), UI.GREEN, 2)
 		if _within(merge_ranks, start, end):
@@ -122,9 +125,13 @@ func _draw() -> void:
 	draw_line(Vector2(0, 31), Vector2(size.x, 31), UI.LINE, 1)
 	var ticks := maxi(1, int(size.x / 135))
 	var font := get_theme_default_font()
+	var first := mini(times.size() - 1, _prefix(window.x))
+	var last := clampi(_prefix(window.y) - 1, first, times.size() - 1)
+	if not _calendar_axis():
+		ticks = mini(ticks, last - first + 1)
 	for i in ticks:
 		var pos := lerpf(window.x, window.y, float(i) / ticks)
-		var rank := clampi(_prefix(pos) - 1, 0, times.size() - 1)
+		var rank := roundi(lerpf(first, last, float(i) / maxi(1, ticks - 1)))
 		var caption := "#%d" % (rank + 1)
 		if _calendar_axis():
 			var seconds := _time_at(pos)
@@ -135,7 +142,10 @@ func _draw() -> void:
 				caption = "%d s" % seconds
 		elif times[rank] >= -62135596800 and times[rank] <= 253402300799:
 			caption += " · " + Time.get_date_string_from_unix_time(times[rank])
-		draw_string(font, Vector2(size.x * i / ticks + 3, 45), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UI.MUTED)
+		var x := size.x * i / ticks + 3 if _calendar_axis() else _x(_axis(rank))
+		var caption_width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		x = clampf(x - (0.0 if _calendar_axis() else caption_width * 0.5), 3, maxf(3, size.x - caption_width - 3))
+		draw_string(font, Vector2(x, 45), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UI.MUTED)
 	if loop_range.x >= 0 and loop_range.y > loop_range.x:
 		var a := _x(_axis(loop_range.x - 1))
 		var b := _x(_axis(loop_range.y - 1))

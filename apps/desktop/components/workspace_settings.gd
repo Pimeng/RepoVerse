@@ -13,7 +13,16 @@ var bindings := SHORTCUTS.duplicate()
 var rows := {}
 var listening := ""
 var notice: Label
-var dialog: AcceptDialog
+var dialog: Window
+var surface: PanelContainer
+var search: LineEdit
+var motion_toggle: CheckButton
+var restore: Button
+var empty: Label
+var groups := {}
+var candidates: Array[Dictionary] = []
+var closing := false
+var previous_focus: Control
 signal shortcuts_changed
 
 func _normalized(code: int) -> int:
@@ -83,66 +92,182 @@ func handle(event: InputEventKey) -> bool:
 
 func show_dialog() -> void:
 	if is_instance_valid(dialog):
-		dialog.grab_focus()
+		if not closing:
+			search.grab_focus()
 		return
-	dialog = AcceptDialog.new()
+	closing = false
+	listening = ""
+	previous_focus = app.get_viewport().gui_get_focus_owner()
+	dialog = Window.new()
 	dialog.title = UI.t("Workspace settings")
-	dialog.ok_button_text = UI.t("Close")
-	var body := UI.column(7)
-	body.custom_minimum_size = Vector2(355, 340)
-	dialog.add_child(body)
-	var search := UI.field(UI.t("Find a setting or shortcut"))
+	dialog.transient = true
+	dialog.exclusive = true
+	dialog.borderless = true
+	dialog.unresizable = true
+	dialog.theme = app.theme
+	dialog.visible = false
+	surface = PanelContainer.new()
+	surface.theme_type_variation = &"CardPanel"
+	dialog.add_child(surface)
+	surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var body := UI.column(13)
+	surface.add_child(UI.margin(body, 22, 18, 22, 16))
+	body.add_child(UI.label(UI.t("Workspace settings"), 23))
+	search = UI.search_field(UI.t("Find a setting or shortcut"))
 	body.add_child(search)
 	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
 	body.add_child(scroll)
-	var list := UI.column(4)
+	var list := UI.column(16)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
-	rows = {}
-	for action: String in bindings:
-		var line := UI.row()
-		line.add_child(UI.label(UI.t(action), 13))
-		line.add_child(UI.spring())
-		var key := UI.button(OS.get_keycode_string(_normalized(bindings[action])), func() -> void:
-			listening = action
-			notice.text = UI.t("Press a shortcut. Esc cancels."))
-		line.add_child(key)
-		list.add_child(line)
-		rows[action] = {"row": line, "key": key}
-	var appearance := UI.button(UI.t("Display and camera settings…"), func() -> void:
-		dialog.hide()
-		dialog.queue_free()
-		app.spatial._appearance_dialog())
-	list.add_child(appearance)
-	var cache := UI.button(UI.t("Repository index…"), func() -> void:
-		dialog.hide()
-		dialog.queue_free()
-		show_cache())
+	rows.clear()
+	groups.clear()
+	candidates.clear()
+	var appearance := _group(list, "Appearance")
+	motion_toggle = CheckButton.new()
+	motion_toggle.text = UI.t("Reduced motion")
+	motion_toggle.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	motion_toggle.tooltip_text = UI.t("Limit interface and camera transitions.")
+	motion_toggle.set_pressed_no_signal(app.spatial.options.reduced_motion)
+	motion_toggle.toggled.connect(func(active: bool) -> void:
+		app.spatial.options.reduced_motion = active
+		app.spatial._apply_appearance())
+	_setting(appearance, motion_toggle, ["Reduced motion", "Animation strength"])
+	var display := UI.button(UI.t("Display and camera settings…"), func() -> void: _close(app.spatial._appearance_dialog))
+	display.icon = UI.icon("settings")
+	display.theme_type_variation = &"QuietButton"
+	display.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_setting(appearance, display, ["Display and camera settings…", "Camera sensitivity", "Camera inertia", "Zoom speed", "Flight speed", "Label density", "Animation strength", "Show control guide"])
+	var repository := _group(list, "Repository")
+	var cache := UI.button(UI.t("Repository index…"), func() -> void: _close(show_cache))
+	cache.icon = UI.icon("folder")
+	cache.theme_type_variation = &"QuietButton"
+	cache.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	cache.disabled = app.session.is_empty()
-	list.add_child(cache)
-	search.text_changed.connect(func(term: String) -> void:
-		for action: String in rows:
-			rows[action].row.visible = UI.t(action).containsn(term) or action.containsn(term)
-		appearance.visible = appearance.text.containsn(term)
-		for setting: String in ["Camera sensitivity", "Camera inertia", "Zoom speed", "Flight speed", "Label density", "Animation strength", "Reduced motion", "Show control guide"]:
-			appearance.visible = appearance.visible or UI.t(setting).containsn(term)
-		cache.visible = cache.text.containsn(term) or UI.t("Clear this index").containsn(term) or UI.t("Rebuild this index").containsn(term))
+	_setting(repository, cache, ["Repository index", "Clear this index", "Rebuild this index"])
+	var shortcuts := _group(list, "Keyboard shortcuts")
+	for action: String in bindings:
+		var line := UI.row(6)
+		var label := UI.label(UI.t(action), 13)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(label)
+		var key := UI.button(shortcut(action), func() -> void:
+			listening = action
+			_set_notice(UI.t("Press a shortcut. Esc cancels.")))
+		key.theme_type_variation = &"KeycapButton"
+		key.accessibility_name = "%s · %s" % [label.text, key.text]
+		line.add_child(key)
+		_setting(shortcuts, line, [action], action)
+		rows[action] = {"row": line, "key": key}
+	empty = UI.wrap(UI.label(UI.t("No settings match your search."), 14, UI.MUTED))
+	empty.hide()
+	list.add_child(empty)
 	notice = UI.wrap(UI.label("", 12, UI.ACCENT))
+	notice.hide()
 	body.add_child(notice)
-	body.add_child(UI.button(UI.t("Restore defaults"), func() -> void:
-		bindings = SHORTCUTS.duplicate()
-		listening = ""
-		_save()
-		for action: String in rows:
-			rows[action].key.text = OS.get_keycode_string(_normalized(bindings[action]))
-		notice.text = UI.t("Default shortcuts restored.")))
-	dialog.window_input.connect(_capture_key)
-	dialog.confirmed.connect(dialog.queue_free)
-	dialog.canceled.connect(dialog.queue_free)
-	dialog.tree_exited.connect(func() -> void: listening = "")
+	body.add_child(UI.line())
+	var footer := UI.row()
+	restore = UI.button(UI.t("Restore shortcuts"), _reset_shortcuts)
+	restore.theme_type_variation = &"DangerButton"
+	restore.disabled = bindings == SHORTCUTS
+	footer.add_child(restore)
+	footer.add_child(UI.spring())
+	footer.add_child(UI.button(UI.t("Close"), _close, true))
+	body.add_child(footer)
+	search.text_changed.connect(_filter)
+	dialog.window_input.connect(_dialog_input)
+	dialog.close_requested.connect(_close)
 	add_child(dialog)
-	dialog.popup_centered()
+	app.resized.connect(_resize_dialog)
+	dialog.popup_centered(_dialog_size())
+	search.grab_focus()
+	UI.reveal(surface)
+
+func _group(list: VBoxContainer, title: String) -> VBoxContainer:
+	var section := UI.column(5)
+	list.add_child(section)
+	section.add_child(UI.label(UI.t(title), 13, UI.MUTED))
+	var card := PanelContainer.new()
+	card.theme_type_variation = &"CardPanel"
+	section.add_child(card)
+	var controls := UI.column(3)
+	card.add_child(UI.margin(controls, 9, 5, 9, 5))
+	groups[controls] = {"section": section, "title": title}
+	return controls
+
+func _setting(group: VBoxContainer, row: Control, terms: Array, action := "") -> void:
+	group.add_child(row)
+	candidates.append({"group": group, "row": row, "terms": terms, "action": action})
+
+func _filter(raw: String) -> void:
+	var term := raw.strip_edges()
+	var visible_groups := {}
+	for entry: Dictionary in candidates:
+		var group_title: String = groups[entry.group].title
+		var match_term := term.is_empty() or group_title.containsn(term) or UI.t(group_title).containsn(term)
+		for word: String in entry.terms:
+			match_term = match_term or word.containsn(term) or UI.t(word).containsn(term)
+		if not entry.action.is_empty():
+			match_term = match_term or shortcut(entry.action).containsn(term)
+		entry.row.visible = match_term
+		if match_term:
+			visible_groups[entry.group] = true
+	for group: VBoxContainer in groups:
+		groups[group].section.visible = visible_groups.has(group)
+	empty.visible = visible_groups.is_empty()
+
+func _dialog_size() -> Vector2i:
+	return Vector2i(minf(530, app.size.x - 32), minf(622, app.size.y - 40))
+
+func _resize_dialog() -> void:
+	if is_instance_valid(dialog) and dialog.visible:
+		dialog.size = _dialog_size()
+		dialog.move_to_center()
+
+func _set_notice(message: String) -> void:
+	notice.text = message
+	notice.visible = not message.is_empty()
+
+func _reset_shortcuts() -> void:
+	bindings = SHORTCUTS.duplicate()
+	listening = ""
+	for action: String in rows:
+		rows[action].key.text = shortcut(action)
+		rows[action].key.accessibility_name = "%s · %s" % [UI.t(action), shortcut(action)]
+	restore.disabled = true
+	_save()
+	_filter(search.text)
+	_set_notice(UI.t("Default shortcuts restored."))
+
+func _close(next := Callable()) -> void:
+	if closing or not is_instance_valid(dialog):
+		return
+	closing = true
+	listening = ""
+	UI.fade_out(surface, func() -> void:
+		app.resized.disconnect(_resize_dialog)
+		dialog.hide()
+		dialog.queue_free()
+		dialog = null
+		rows.clear()
+		groups.clear()
+		candidates.clear()
+		if next.is_valid():
+			next.call_deferred()
+		elif is_instance_valid(previous_focus) and previous_focus.is_visible_in_tree():
+			previous_focus.grab_focus())
+
+func _dialog_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if not listening.is_empty():
+		_capture_key(event)
+	elif event.keycode == KEY_ESCAPE:
+		dialog.set_input_as_handled()
+		_close()
 
 func _capture_key(event: InputEvent) -> void:
 	if listening.is_empty() or not event is InputEventKey or not event.pressed or event.echo:
@@ -150,22 +275,25 @@ func _capture_key(event: InputEvent) -> void:
 	dialog.set_input_as_handled()
 	if event.keycode == KEY_ESCAPE:
 		listening = ""
-		notice.text = ""
+		_set_notice("")
 		return
 	if event.keycode in [KEY_META, KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_NONE]:
 		return
 	var code: int = event.get_keycode_with_modifiers()
 	for action: String in bindings:
 		if action != listening and _normalized(bindings[action]) == code:
-			notice.text = UI.t("Already assigned to %s") % UI.t(action)
+			_set_notice(UI.t("Already assigned to %s") % UI.t(action))
 			return
 	if event.keycode in [KEY_HOME, KEY_END, KEY_TAB, KEY_ENTER] or (event.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_W, KEY_A, KEY_S, KEY_D, KEY_Q, KEY_E] and code == event.keycode):
-		notice.text = UI.t("Reserved for navigation")
+		_set_notice(UI.t("Reserved for navigation"))
 		return
 	bindings[listening] = code
 	rows[listening].key.text = OS.get_keycode_string(code)
+	rows[listening].key.accessibility_name = "%s · %s" % [UI.t(listening), rows[listening].key.text]
+	restore.disabled = bindings == SHORTCUTS
+	_filter(search.text)
 	listening = ""
-	notice.text = ""
+	_set_notice("")
 	_save()
 
 func _save() -> void:
@@ -188,10 +316,13 @@ func show_cache() -> void:
 	var status: String = app.session.get("cache_status", "")
 	body.add_child(UI.wrap(UI.label("%s · %s" % [status, String.humanize_size(stored)], 13, UI.MUTED)))
 	for spec: Array in [["Rebuild this index", "rebuild"], ["Clear this index", "clear"], ["Clear all indexes", "all"]]:
-		body.add_child(UI.button(UI.t(spec[0]), func() -> void:
+		var action := UI.button(UI.t(spec[0]), func() -> void:
 			panel.hide()
 			panel.queue_free()
-			app._manage_cache(spec[1])))
+			app._manage_cache(spec[1]))
+		if spec[1] in ["clear", "all"]:
+			action.theme_type_variation = &"DangerButton"
+		body.add_child(action)
 	panel.confirmed.connect(panel.queue_free)
 	panel.canceled.connect(panel.queue_free)
 	add_child(panel)

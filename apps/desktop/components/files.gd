@@ -1,6 +1,7 @@
 extends VBoxContainer
 
 const UI = preload("res://scripts/ui.gd")
+const PreviewSplit = preload("res://components/preview_split.gd")
 signal tree_requested(id: String)
 signal preview_requested(tree: String, id: String, path: PackedByteArray)
 signal preview_invalidated
@@ -27,16 +28,17 @@ func _ready() -> void:
 	toolbar.add_child(field)
 	toolbar.add_child(UI.button(UI.t("Browse files"), func() -> void: open(field.text)))
 	add_child(toolbar)
-	var split := HSplitContainer.new()
-	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var split := PreviewSplit.new()
 	browser = Tree.new()
 	browser.hide_root = true
-	browser.custom_minimum_size.x = 205
+	browser.custom_minimum_size.x = 178
+	browser.set_column_clip_content(0, true)
 	browser.item_collapsed.connect(_directory_toggled)
 	browser.item_selected.connect(_selected)
 	split.add_child(browser)
 	var preview := UI.column(7)
 	preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	caption = UI.clip(UI.label(UI.t("Select a file to preview it."), 13, UI.MUTED))
 	preview.add_child(caption)
 	editor = CodeEdit.new()
@@ -124,8 +126,10 @@ func show_tree(data: Dictionary) -> void:
 	var restore: TreeItem
 	for entry: Dictionary in data.entries:
 		var item := browser.create_item(where)
-		var prefix: String = {"tree": "▸  ", "symlink": "↗  ", "submodule": "◇  "}.get(entry.type, "     ")
-		item.set_text(0, prefix + entry.name)
+		var icon_name: String = {"tree": "folder", "symlink": "symlink", "submodule": "submodule"}.get(entry.type, "file")
+		item.set_text(0, entry.name)
+		item.set_icon(0, UI.icon(icon_name))
+		item.set_icon_modulate(0, UI.BLUE if entry.type == "tree" else UI.MUTED)
 		item.set_tooltip_text(0, "%s\n%s" % [entry.name, entry.id])
 		entry.tree = data.id
 		item.set_metadata(0, entry)
@@ -165,6 +169,7 @@ static func render_preview(target: CodeEdit, heading: Label, name_text: String, 
 			heading.text += "   ·   " + UI.t("Text lines") + " %d" % data.lines
 		target.syntax_highlighter = _highlighter(name_text.get_extension().to_lower())
 		target.text = data.get("text", "")
+	heading.tooltip_text = heading.text
 
 func show_error(message: String) -> void:
 	caption.text = message

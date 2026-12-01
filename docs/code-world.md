@@ -1,6 +1,6 @@
 # Code World · 探索一个提交里的代码
 
-在 3D Explorer 里选中一个提交，点击 Inspector 的 **进入 Code World**。首屏是该提交的根目录。顶部“返回”可回到进入时的提交、布局和观察位置。也可以从侧栏切换到 Code World，或用默认快捷键 Ctrl+7（macOS 为 Command+7）。
+在 3D Explorer 里选中一个提交，点击详情面板下方的 **代码世界**。首屏是该提交的根目录。顶部“返回”可回到进入时的提交、布局和观察位置。也可以从侧栏切换到 Code World，或用默认快捷键 Ctrl+7（macOS 为 Command+7）。
 
 ## 从目录找到文件
 

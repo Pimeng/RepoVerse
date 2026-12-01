@@ -1,6 +1,13 @@
 extends RefCounted
 
 const ZH := {
+	"%d commits": "%d 个提交",
+	"%d commit": "%d 个提交",
+	"Explore": "探索", "People": "作者与时间", "Relationships": "关系", "Parent": "父提交",
+	"Author and committer": "作者与提交者", "Zoom out": "缩小", "Zoom in": "放大",
+	"Reading repository snapshot…": "正在读取仓库快照…", "This repository has no commits to explore.": "当前仓库尚无可浏览的提交。",
+	"Appearance": "外观", "Keyboard shortcuts": "快捷键", "Restore shortcuts": "恢复默认快捷键",
+	"No settings match your search.": "未找到匹配的设置。", "Limit interface and camera transitions.": "减少界面与相机的过渡动效。",
 	"Navigate": "导航", "Select": "选择", "Move": "移动", "Inspect": "检查", "Screen": "观察平面",
 	"1–4: switch tools. Middle-drag pans in all tools.": "按 1–4 切换工具。任何工具下都可用中键拖动平移。",
 	"Movement constraint. Hold Shift for fine movement.": "移动约束。按住 Shift 可微调。",
@@ -77,5 +84,6 @@ const ZH := {
 	"Reading commit…": "正在读取提交…", "Repository root": "仓库根目录", "Restore changes": "恢复变更可见性",
 	"Show all changes": "显示全部变更", "Toggle directory": "展开或收起目录",
 	"Showing %d of %d changed files within the inspection limit.": "在检查上限内显示 %d / %d 个变化文件。",
+	"Subject": "摘要", "No matching files": "没有匹配的文件", "No matching references": "没有匹配的引用",
 	"%d changed files": "%d 个变化文件", "%d files  +%d  −%d  ◇ %d": "%d 个文件  +%d  −%d  ◇ %d",
 }

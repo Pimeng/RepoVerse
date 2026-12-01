@@ -39,6 +39,7 @@ var basis: OptionButton
 var position_label: Label
 var caveat: Label
 var options: PopupMenu
+var camera_toggle: CheckButton
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 4)
@@ -55,13 +56,17 @@ func _ready() -> void:
 		set_process(true))
 	slider.scrub_finished.connect(func() -> void: _flush_scrub(); navigated.emit())
 	add_child(slider)
-	var bar := UI.row(5)
-	bar.add_child(_icon("↤", "Go to the start", func() -> void: _jump_cursor(0)))
-	bar.add_child(_icon("‹", "Previous event", func() -> void: _jump_cursor(cursor - 1)))
-	play_button = _icon("▶", "Play or pause", toggle_play)
+	var controls := HFlowContainer.new()
+	controls.add_theme_constant_override("h_separation", 8)
+	controls.add_theme_constant_override("v_separation", 3)
+	var bar := UI.row(3)
+	controls.add_child(bar)
+	bar.add_child(UI.icon_button("start", UI.t("Go to the start"), func() -> void: _jump_cursor(0)))
+	bar.add_child(UI.icon_button("back", UI.t("Previous event"), func() -> void: _jump_cursor(cursor - 1)))
+	play_button = UI.icon_button("play", UI.t("Play or pause"), toggle_play)
 	bar.add_child(play_button)
-	bar.add_child(_icon("›", "Next event", func() -> void: _jump_cursor(cursor + 1)))
-	reverse = _icon("⇄", "Play in reverse", _reverse)
+	bar.add_child(UI.icon_button("forward", UI.t("Next event"), func() -> void: _jump_cursor(cursor + 1)))
+	reverse = UI.icon_button("reverse", UI.t("Play in reverse"), _reverse)
 	reverse.toggle_mode = true
 	bar.add_child(reverse)
 	basis = OptionButton.new()
@@ -69,27 +74,27 @@ func _ready() -> void:
 		basis.add_item(UI.t(name))
 	basis.item_selected.connect(_switch_basis)
 	bar.add_child(basis)
+	var activity := UI.row(6)
+	activity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	controls.add_child(activity)
 	position_label = UI.clip(UI.label("", 12, UI.MUTED))
+	position_label.custom_minimum_size.x = 72
 	position_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.add_child(position_label)
+	activity.add_child(position_label)
+	if camera_toggle:
+		activity.add_child(camera_toggle)
 	var menu := MenuButton.new()
-	menu.text = "⋯"
+	menu.icon = UI.icon("more")
 	menu.tooltip_text = UI.t("Playback options")
 	options = menu.get_popup()
 	menu.about_to_popup.connect(_fill_options)
 	options.id_pressed.connect(_option)
-	bar.add_child(menu)
-	add_child(bar)
+	activity.add_child(menu)
+	add_child(controls)
 	caveat = UI.clip(UI.label("", 11, UI.QUIET))
 	add_child(caveat)
 	set_process(false)
 	_refresh()
-
-func _icon(glyph: String, hint: String, action: Callable) -> Button:
-	var button := UI.button(glyph, action)
-	button.tooltip_text = UI.t(hint)
-	button.custom_minimum_size.x = 29
-	return button
 
 func install(data: Dictionary, entries: Array, missing: int) -> void:
 	if is_same(indexes, data) and not data.is_empty():
@@ -163,7 +168,7 @@ func _emit_cursor() -> void:
 func _refresh() -> void:
 	var count := count_events()
 	play_button.disabled = count == 0
-	play_button.text = "Ⅱ" if playing else "▶"
+	play_button.icon = UI.icon("pause" if playing else "play")
 	position_label.text = "%d / %d" % [cursor, count]
 	if count > 0 and basis.selected > 0:
 		position_label.text += "  ·  " + format_time(clock)
@@ -242,14 +247,15 @@ func _update_caveat(missing := -1) -> void:
 	if missing >= 0:
 		caveat.set_meta("missing", missing)
 	var conflicts: PackedInt32Array = order.get("conflicts", PackedInt32Array())
-	var parts := PackedStringArray([UI.t("References and tags indicate snapshot targets.")])
+	var parts := PackedStringArray()
 	if not conflicts.is_empty():
 		parts.append(UI.t("%d commits precede a loaded parent by date.") % conflicts.size())
 	if caveat.get_meta("missing", 0) > 0:
 		parts.append(UI.t("%d unavailable parent IDs.") % caveat.get_meta("missing"))
 	caveat.text = "  ·  ".join(parts)
+	caveat.visible = not parts.is_empty()
 	caveat.tooltip_text = caveat.text
-	slider.tooltip_text = UI.t("Drag to seek · wheel to zoom · middle-drag to pan · double-click to fit") + "\n" + UI.t("Gold: tags · gray: merges · purple: search page · green: filter span · white: selection") + "\n" + UI.t("Calendar bars show the number of commits per interval. Topology ticks show event rank and recorded committer date.")
+	slider.tooltip_text = UI.t("Drag to seek · wheel to zoom · middle-drag to pan · double-click to fit") + "\n" + UI.t("Gold: tags · gray: merges · purple: search page · green: filter span · white: selection") + "\n" + UI.t("Calendar bars show the number of commits per interval. Topology ticks show event rank and recorded committer date.") + "\n" + UI.t("References and tags indicate snapshot targets.")
 
 func _switch_basis(index: int) -> void:
 	var old_row := current_row()

@@ -1,4 +1,4 @@
-extends HBoxContainer
+extends HFlowContainer
 ## Desktop controls for a repository's main space and named investigation spaces.
 
 const UI = preload("res://scripts/ui.gd")
@@ -30,7 +30,8 @@ var inventory: Inventory
 var inventory_dialog: ConfirmationDialog
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 5)
+	add_theme_constant_override("h_separation", 5)
+	add_theme_constant_override("v_separation", 3)
 	tool_choice = OptionButton.new()
 	for name: String in TOOL_NAMES:
 		tool_choice.add_item(UI.t(name))
@@ -47,15 +48,17 @@ func _ready() -> void:
 	status = UI.clip(UI.label("", 12, UI.MUTED))
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(status)
-	undo = _button("↶", "Undo workspace edit (Ctrl+Z)", func() -> void: model.undo())
-	redo = _button("↷", "Redo workspace edit (Ctrl+Shift+Z)", func() -> void: model.redo())
+	undo = UI.icon_button("undo", UI.t("Undo workspace edit (Ctrl+Z)"), func() -> void: model.undo())
+	redo = UI.icon_button("redo", UI.t("Redo workspace edit (Ctrl+Shift+Z)"), func() -> void: model.redo())
+	add_child(undo)
+	add_child(redo)
 	workspaces = MenuButton.new()
-	workspaces.text = UI.t("Workbench") + " ▾"
+	workspaces.text = UI.t("Workbench")
 	workspaces.about_to_popup.connect(_fill_workspaces)
 	workspaces.get_popup().id_pressed.connect(_workspace_action)
 	add_child(workspaces)
 	actions = MenuButton.new()
-	actions.text = UI.t("Arrange") + " ▾"
+	actions.text = UI.t("Arrange")
 	actions.about_to_popup.connect(_fill_actions)
 	actions.get_popup().id_pressed.connect(_action)
 	add_child(actions)
@@ -64,12 +67,6 @@ func _ready() -> void:
 	context.id_pressed.connect(_context_action)
 	_make_spread_controls()
 	refresh()
-
-func _button(label: String, hint: String, action: Callable) -> Button:
-	var button := UI.button(label, action)
-	button.tooltip_text = UI.t(hint)
-	add_child(button)
-	return button
 
 func set_tool(tool: int) -> void:
 	finish_spread(false)

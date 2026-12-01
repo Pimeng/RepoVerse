@@ -1,6 +1,7 @@
 extends VBoxContainer
 
 const UI = preload("res://scripts/ui.gd")
+const PreviewSplit = preload("res://components/preview_split.gd")
 signal compare_requested(from: String, to: String)
 signal compare_path_requested(from: String, to: String, old_path: PackedByteArray, new_path: PackedByteArray)
 signal return_requested
@@ -27,25 +28,31 @@ func _ready() -> void:
 	for field in [from_field, to_field]:
 		field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		field.text_submitted.connect(func(_value: String) -> void: submit())
+		var label := UI.label(UI.t("From" if field == from_field else "To"), 12, UI.MUTED)
+		controls.add_child(label)
+		field.add_theme_font_override("font", UI.font(true))
 		controls.add_child(field)
-	controls.add_child(UI.button(UI.t("Compare"), submit))
+	controls.add_child(UI.icon_button("compare", UI.t("Compare"), submit))
 	return_to_space = UI.button(UI.t("Return to 3D"), func() -> void: return_requested.emit())
+	return_to_space.icon = UI.icon("back")
 	controls.add_child(return_to_space)
 	add_child(controls)
-	var split := HSplitContainer.new()
-	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var split := PreviewSplit.new()
 	list = UI.list_box()
-	list.custom_minimum_size.x = 205
+	list.custom_minimum_size.x = 178
+	list.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	list.item_selected.connect(_select)
 	split.add_child(list)
 	var view := UI.column(7)
 	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var tools := UI.row()
 	status = UI.clip(UI.label(UI.t("Compare"), 12, UI.MUTED))
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tools.add_child(status)
 	toggle = UI.button(UI.t("View patch"), _toggle_patch)
-	copy_patch = UI.button(UI.t("Copy shown patch"), func() -> void: DisplayServer.clipboard_set(raw))
+	toggle.theme_type_variation = &"QuietButton"
+	copy_patch = UI.icon_button("copy", UI.t("Copy shown patch"), func() -> void: DisplayServer.clipboard_set(raw))
 	tools.add_child(toggle)
 	tools.add_child(copy_patch)
 	view.add_child(tools)
@@ -114,7 +121,7 @@ func show_diff(data: Dictionary) -> void:
 		if entry.status == "R":
 			line = "%s  %s → %s" % [entry.status, entry.get("old", ""), path]
 		if entry.binary:
-			line += "  ◇"
+			line += "  ·  " + UI.t("Binary file")
 		var index := list.item_count
 		list.add_item(line)
 		list.set_item_tooltip(index, line)
@@ -124,6 +131,7 @@ func show_diff(data: Dictionary) -> void:
 	raw = data.get("patch", "")
 	if data.get("patch_limited", false):
 		status.text += "  ·  " + UI.t("Preview exceeds 512 KiB.")
+	status.tooltip_text = status.text
 	copy_patch.disabled = raw.is_empty()
 	toggle.disabled = raw.is_empty()
 	raw_mode = false
@@ -211,6 +219,7 @@ func focus_change(index: int) -> void:
 func _select(index: int) -> void:
 	var entry: Dictionary = entries[index]
 	status.text = UI.t("Binary file") if entry.binary else "%s   +%d   −%d" % [entry.status, entry.add, entry.del]
+	status.tooltip_text = list.get_item_tooltip(index)
 	if entry.has("line"):
 		editor.set_caret_line(entry.line)
 		editor.set_line_as_first_visible(entry.line)

@@ -19,7 +19,9 @@ func _ready() -> void:
 	get_popup().id_pressed.connect(_choose)
 
 func _refresh_label() -> void:
-	text = UI.t("Focus mode") if scope < 0 else UI.t("Focus mode") + " ●"
+	text = UI.t("Focus mode")
+	icon = UI.icon("chevron_down" if scope < 0 else "check")
+	self_modulate = UI.TEXT if scope < 0 else UI.ACCENT
 	tooltip_text = UI.t("Emphasize related commits in the loaded graph")
 	if scope >= 0:
 		tooltip_text += "\n" + UI.t(NAMES[scope]) + " · " + anchor.left(12)

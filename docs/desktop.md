@@ -2,7 +2,7 @@
 
 ## 版本与依赖
 
-- RepoVerse Desktop `v0.4.0-alpha`，Windows x64 便携版。
+- RepoVerse Desktop `v0.5.1-alpha`，Windows x64 便携版。
 - Godot 4.6.3 stable 标准版和同版本的导出模板。Rust GDExtension 锁定 gdext 0.4.5，使用其 Godot 4.5 API 绑定，在 4.6.3 运行时加载。
 - 开发工具链为 Rust 1.88.0 和 PowerShell 7。Windows 源码构建需要 MSVC 链接工具。
 - 桌面用户需要 PATH 中的 Git 2.48 或更新版本。应用打开仓库时检查 Git。Windows 发布包提供 Godot 运行时与 Rust 扩展。
@@ -11,10 +11,10 @@ Godot 引擎和模板下载见 [Godot 4.6.3 发布档案](https://godotengine.or
 
 ## 安装 Windows x64 便携版
 
-从发布页下载 `RepoVerse-v0.4.0-alpha-windows-x86_64.zip` 及同名 `.sha256`。在下载目录执行以下命令，输出应为 `True`。解压到新目录后启动 `RepoVerse.exe`，保留同目录的 DLL 和第三方声明。[GitHub Releases](https://github.com/Pimeng/RepoVerse/releases)
+从本地导出目录 `target/release/desktop` 取得 `RepoVerse-v0.5.1-alpha-windows-x86_64.zip` 及同名 `.sha256`。在下载目录执行以下命令，输出应为 `True`。解压到新目录后启动 `RepoVerse.exe`，保留同目录的 DLL 和第三方声明。[GitHub Releases](https://github.com/Pimeng/RepoVerse/releases)
 
 ```powershell
-$zip = 'RepoVerse-v0.4.0-alpha-windows-x86_64.zip'
+$zip = 'RepoVerse-v0.5.1-alpha-windows-x86_64.zip'
 $expected = (Get-Content -LiteralPath "$zip.sha256" -TotalCount 1) -split '\s+', 2
 (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ieq $expected[0]
 ```
@@ -30,7 +30,7 @@ $env:REPOVERSE_GODOT = (Get-Command godot).Source
 ./scripts/desktop.ps1 -Action Smoke
 ```
 
-第一行适用于 Godot 已加入 PATH 的环境。也可把 `REPOVERSE_GODOT` 设置为下载的可执行文件路径。`Build` 将动态库复制到 `apps/desktop/extensions/debug` 或 `release`。在 Windows 上，如果没有设置 `REPOVERSE_GODOT`，脚本先查找 `target/tools` 中的版本化控制台程序，再查找 PATH 中的 `godot`。`Smoke` 默认建立隔离的真实仓库，通过 Headless 场景验证 GDExtension、2D 与 3D 选择、历史筛选、文件、Diff 和配置，并单独验证时间播放、工作区编辑与保存格式。真实图形窗口及鼠标键盘验收见 [Phase 3 GUI 报告](phase-3-ux-audit.md)。
+第一行适用于 Godot 已加入 PATH 的环境。也可把 `REPOVERSE_GODOT` 设置为下载的可执行文件路径。`Build` 将动态库复制到 `apps/desktop/extensions/debug` 或 `release`。在 Windows 上，如果没有设置 `REPOVERSE_GODOT`，脚本先查找 `target/tools` 中的版本化控制台程序，再查找 PATH 中的 `godot`。`Smoke` 默认建立隔离的真实仓库，通过 Headless 场景验证 GDExtension、2D 与 3D 选择、历史筛选、文件、Diff 和配置，并单独验证时间播放、工作区编辑与保存格式。三栏、模态窗口、缩放和探索视图的实机验收见 [Phase 5.1 审查](phase-5.1-ui-audit.md)。
 
 如果当前 Windows 图形驱动无法启动源码项目的 OpenGL 窗口，完成构建后可用 ANGLE D3D11 运行。
 
@@ -78,7 +78,7 @@ $env:REPOVERSE_GODOT = (Get-Command godot).Source
 
 ## Code World
 
-在提交详情点击 **Enter Code World** 或按 `Ctrl+7`。双击目录进入子区域，使用上一级按钮回到父目录。双击文件读取当时的纯文本或对象信息，**Diff** 在对应提交和原始路径上打开补丁。用 **Path…** 选择首父路线或显式祖先，**Versions…** 设置版本比较，**Return** 恢复进入时的提交和相机。[代码城市、演化与比较操作](code-world.md)
+在提交详情点击 **Code World** 或按 `Ctrl+7`。双击目录进入子区域，使用上一级按钮回到父目录。双击文件读取当时的纯文本或对象信息，**Diff** 在对应提交和原始路径上打开补丁。用 **Path…** 选择首父路线或显式祖先，**Versions…** 设置版本比较，顶部的返回箭头恢复进入时的提交和相机。[代码城市、演化与比较操作](code-world.md)
 
 ## 播放历史
 

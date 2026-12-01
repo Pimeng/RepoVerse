@@ -24,12 +24,14 @@ var stride := SpinBox.new()
 
 func _ready() -> void:
 	var bar := UI.row(4)
-	bar.add_child(UI.button(UI.t("Path…"), _choose_path))
-	reverse = UI.button("◀", func() -> void: direction *= -1; _sync())
+	var path_button := UI.button(UI.t("Path…"), _choose_path)
+	path_button.icon = UI.icon("branch")
+	bar.add_child(path_button)
+	reverse = UI.icon_button("reverse", UI.t("Reverse direction"), func() -> void: direction *= -1; _sync())
 	reverse.toggle_mode = true
 	reverse.tooltip_text = UI.t("Reverse direction")
 	bar.add_child(reverse)
-	play_button = UI.button("▶", toggle)
+	play_button = UI.icon_button("play", UI.t("Play or pause"), toggle)
 	play_button.tooltip_text = UI.t("Play or pause")
 	bar.add_child(play_button)
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -140,8 +142,10 @@ func pause() -> void:
 		_sync()
 
 func _sync() -> void:
-	play_button.text = "Ⅱ" if playing else "▶"
+	play_button.icon = UI.icon("pause" if playing else "play")
 	play_button.disabled = ids.size() < 2
+	reverse.disabled = ids.size() < 2
+	speed.disabled = ids.size() < 2
 	slider.editable = ids.size() > 1
 	reverse.set_pressed_no_signal(direction < 0)
 	caption.text = ("%d / %d   ·   " % [cursor + 1, ids.size()] if cursor >= 0 else "") + route_summary

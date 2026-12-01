@@ -30,7 +30,7 @@ const MAX_DETAIL_ROWS := 13000
 const MAX_CACHED_CHUNKS := 132
 const MAX_CROSSING_BATCHES := 10
 const MAX_REF_MARKERS := 256
-const BACKGROUND := Color("#0e1421")
+const BACKGROUND := UI.BG
 const NO_POINT := Vector2(-1, -1)
 
 var describe_row: Callable
@@ -79,6 +79,7 @@ var _built_ms := 0.0
 var _next_update := 0
 var _labels := {}
 var _label_font: Font
+var _label_box := UI.box(Color(UI.SURFACE, 0.96), UI.LINE_STRONG, UI.RADIUS, 0)
 var _density := 6
 var _node_size := 1.0
 var _hover := -1

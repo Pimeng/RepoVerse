@@ -11,22 +11,32 @@ var filter: LineEdit
 var jump: Button
 var mark: Button
 var kind := ""
+var no_results: Label
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	filter = UI.field(UI.t("Filter references"))
+	filter = UI.search_field(UI.t("Filter references"))
 	filter.text_changed.connect(func(_text: String) -> void: refresh())
 	add_child(filter)
 	tree = Tree.new()
 	tree.hide_root = true
 	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tree.columns = 2
+	tree.hide_folding = false
+	tree.set_column_clip_content(0, true)
+	tree.set_column_clip_content(1, true)
 	tree.set_column_expand_ratio(0, 3)
 	tree.set_column_expand_ratio(1, 1)
 	tree.item_selected.connect(_selected)
 	tree.item_activated.connect(func() -> void: _action(locate))
 	add_child(tree)
-	var actions := UI.row()
+	no_results = UI.label(UI.t("No matching references"), 14, UI.MUTED)
+	no_results.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	no_results.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	no_results.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tree.add_child(no_results)
+	no_results.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var actions := HFlowContainer.new()
 	jump = UI.button(UI.t("Locate"), func() -> void: _action(locate))
 	mark = UI.button(UI.t("Reachable history"), func() -> void: _action(highlight))
 	actions.add_child(jump)
@@ -77,6 +87,8 @@ func refresh() -> void:
 		child.set_text(1, "HEAD   " + entry.target.left(8) if entry.head else entry.object.left(8))
 		child.set_custom_color(1, UI.ACCENT if entry.head else UI.QUIET)
 		child.set_tooltip_text(0, entry.full)
+		child.set_tooltip_text(1, entry.target if entry.head else entry.object)
 		child.set_selectable(1, false)
 		child.set_metadata(0, entry.target)
+	no_results.visible = groups.is_empty()
 	_selected()

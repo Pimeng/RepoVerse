@@ -49,7 +49,7 @@ var focused_path := PackedByteArray()
 var keep_open_offscreen := false
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", UI.box(Color("#191f2cf4"), UI.LINE, UI.RADIUS, 9))
+	add_theme_stylebox_override("panel", UI.box(Color(UI.FLOAT, 0.97), UI.LINE_STRONG, UI.CARD_RADIUS, 10))
 	custom_minimum_size = Vector2(276, 0)
 	var body := UI.column(5)
 	add_child(body)
@@ -57,8 +57,7 @@ func _ready() -> void:
 	subject = UI.clip(UI.label("", 14))
 	subject.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(subject)
-	var close := UI.button("×", toggle)
-	close.tooltip_text = UI.t("Close spatial inspection")
+	var close := UI.icon_button("close", UI.t("Close spatial inspection"), toggle)
 	heading.add_child(close)
 	body.add_child(heading)
 	sections = OptionButton.new()

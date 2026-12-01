@@ -30,6 +30,9 @@ func _run() -> void:
 		return
 	app = Project.instantiate()
 	root.add_child(app)
+	if app.code_world.search.visible:
+		_fail("snapshot search opened before the welcome screen was dismissed")
+		return
 	app.query_ready.connect(func(kind: String, data: Dictionary) -> void: delivered[kind] = data)
 	app.open_repository(args[flag + 1])
 	if not await _wait(func() -> bool: return app.inspector.parents.size() == 1, "fixture tip unavailable"):

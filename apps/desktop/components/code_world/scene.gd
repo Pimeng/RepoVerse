@@ -31,6 +31,7 @@ var additive_box := false
 var marquee := Rect2()
 var animation: Tween
 var font := UI.font()
+var label_background := UI.box(Color(UI.BG, 0.92), Color(UI.LINE_STRONG, 0.7), 4, 0)
 
 func _ready() -> void:
 	stretch = true
@@ -47,7 +48,7 @@ func _ready() -> void:
 	var environment := WorldEnvironment.new()
 	environment.environment = Environment.new()
 	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.background_color = Color("#111a23")
+	environment.environment.background_color = UI.BG
 	stage.add_child(environment)
 	for i in 2:
 		var plane := MeshInstance3D.new()
@@ -321,7 +322,7 @@ func _label(item: Dictionary, used: Array[Rect2]) -> void:
 		if previous.grow(4).intersects(rect):
 			return
 	used.append(rect)
-	draw_rect(rect, Color("#132330ea"))
+	draw_style_box(label_background, rect)
 	draw_string(font, rect.position + Vector2(6, 14), title, HORIZONTAL_ALIGNMENT_LEFT, width - 10, 12, UI.TEXT)
 
 func stats() -> Dictionary:

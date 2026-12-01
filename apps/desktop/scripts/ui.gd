@@ -1,21 +1,9 @@
-extends RefCounted
+extends "res://scripts/visual_tokens.gd"
 
-const BG := Color("#11151e")
-const SURFACE := Color("#161b26")
-const RAISED := Color("#1c2330")
-const LINE := Color("#2a3345")
-const TEXT := Color("#eaf0fa")
-const MUTED := Color("#a3afc3")
-const QUIET := Color("#78869d")
-const ACCENT := Color("#ff9b83")
-const GREEN := Color("#78d6ae")
-const BLUE := Color("#83b4fb")
-const RED := Color("#ff8990")
-const RADIUS := 5
-const ICON_SIZE := 19
-const TRANSITION := 0.14
-const LANES := [Color("#ff9b83"), Color("#82b5fb"), Color("#77d7ad"), Color("#bfa0fb"),
-	Color("#edd17f"), Color("#78d0d8"), Color("#e295bd")]
+const VisualTheme = preload("res://scripts/visual_theme.gd")
+const Icons = preload("res://scripts/visual_icons.gd")
+const Motion = preload("res://scripts/visual_motion.gd")
+
 const WORDS := {
 	"Back": "后退", "Forward": "前进", "Camera": "相机", "Search": "搜索", "Filters": "筛选",
 	"Searching…": "正在搜索…", "Contains": "包含", "Hash, message or identity": "哈希、提交消息或身份",
@@ -170,86 +158,23 @@ static func t(source: String) -> String:
 		return CODE_WORDS.get(source, WORKSPACE_WORDS.ZH.get(source, WORDS.get(source, source)))
 	return source
 
-static func font(mono := false) -> Font:
-	var result := SystemFont.new()
-	result.font_names = PackedStringArray(["Cascadia Mono", "Menlo", "DejaVu Sans Mono"] if mono else
-		["Segoe UI", "Inter", "Helvetica Neue", "Noto Sans", "Microsoft YaHei UI"])
-	return result
-
-static func box(fill: Color, border := Color.TRANSPARENT, radius := RADIUS, pad := 8) -> StyleBoxFlat:
-	var result := StyleBoxFlat.new()
-	result.bg_color = fill
-	result.border_color = border
-	result.set_border_width_all(0 if border.a == 0.0 else 1)
-	result.set_corner_radius_all(radius)
-	result.content_margin_left = pad
-	result.content_margin_right = pad
-	result.content_margin_top = 4
-	result.content_margin_bottom = 4
-	return result
-
 static func make_theme() -> Theme:
-	var result := Theme.new()
-	result.default_font = font()
-	result.default_font_size = 14
-	result.set_color("font_color", "Label", TEXT)
-	for type in ["Button", "OptionButton", "MenuButton", "LineEdit"]:
-		for style in ["normal", "hover", "pressed", "focus", "disabled", "read_only"]:
-			var fill := RAISED
-			var border := LINE
-			if style == "pressed":
-				fill = Color("#303b4d")
-				border = Color("#47556b")
-			elif style == "hover":
-				fill = Color("#273143")
-				border = Color("#3c4960")
-			elif style == "focus":
-				fill = Color.TRANSPARENT
-				border = BLUE
-			elif style == "disabled" or style == "read_only":
-				fill = SURFACE
-			result.set_stylebox(style, type, box(fill, border, RADIUS, 10))
-		result.set_color("font_color", type, TEXT)
-		result.set_color("font_hover_color", type, TEXT)
-		result.set_color("font_pressed_color", type, TEXT)
-		result.set_color("font_disabled_color", type, QUIET)
-	result.set_color("font_placeholder_color", "LineEdit", QUIET)
-	result.set_color("font_selected_color", "LineEdit", TEXT)
-	result.set_color("selection_color", "LineEdit", Color("#32496b"))
-	result.set_stylebox("panel", "PanelContainer", box(SURFACE, LINE, 0, 0))
-	result.set_stylebox("panel", "PopupMenu", box(RAISED, LINE))
-	result.set_stylebox("hover", "PopupMenu", box(Color("#303b4d")))
-	result.set_color("font_color", "PopupMenu", TEXT)
-	result.set_color("font_hover_color", "PopupMenu", TEXT)
-	result.set_constant("v_separation", "PopupMenu", 9)
-	result.set_stylebox("panel", "ItemList", box(BG, LINE, RADIUS))
-	result.set_stylebox("selected", "ItemList", box(Color("#263951")))
-	result.set_stylebox("selected_focus", "ItemList", box(Color("#263951"), BLUE))
-	result.set_color("font_color", "ItemList", TEXT)
-	result.set_color("font_selected_color", "ItemList", TEXT)
-	result.set_constant("v_separation", "ItemList", 10)
-	result.set_stylebox("panel", "Tree", box(BG, LINE))
-	for style in ["selected", "selected_focus"]:
-		result.set_stylebox(style, "Tree", box(Color("#263951"), LINE))
-	result.set_color("font_color", "Tree", TEXT)
-	result.set_color("font_selected_color", "Tree", TEXT)
-	result.set_color("guide_color", "Tree", LINE)
-	result.set_constant("v_separation", "Tree", 7)
-	result.set_stylebox("normal", "CodeEdit", box(BG, LINE))
-	result.set_stylebox("focus", "CodeEdit", box(Color.TRANSPARENT, BLUE))
-	result.set_color("font_color", "CodeEdit", TEXT)
-	result.set_color("font_readonly_color", "CodeEdit", TEXT)
-	result.set_color("line_number_color", "CodeEdit", QUIET)
-	result.set_color("current_line_color", "CodeEdit", Color("#212b3b"))
-	result.set_font("font", "CodeEdit", font(true))
-	result.set_stylebox("normal", "TextEdit", box(BG, LINE))
-	result.set_stylebox("read_only", "TextEdit", box(BG, LINE))
-	result.set_color("font_readonly_color", "TextEdit", MUTED)
-	result.set_stylebox("background", "ProgressBar", box(RAISED))
-	result.set_stylebox("fill", "ProgressBar", box(ACCENT))
-	result.set_constant("separation", "HSplitContainer", 5)
-	result.set_constant("separation", "VSplitContainer", 5)
-	return result
+	return VisualTheme.build()
+
+static func install_motion(root: Control) -> void:
+	Motion.install(root)
+
+static func set_motion(reduced: bool, strength := 1.0) -> void:
+	Motion.strength = 0.0 if reduced else clampf(strength, 0, 1)
+
+static func reveal(control: Control) -> void:
+	Motion.reveal(control)
+
+static func fade_out(control: Control, finished: Callable) -> void:
+	Motion.fade_out(control, finished)
+
+static func icon(key: String, size := ICON_SIZE) -> Texture2D:
+	return Icons.glyph(key, size)
 
 static func column(separation := 10) -> VBoxContainer:
 	var result := VBoxContainer.new()
@@ -265,6 +190,8 @@ static func label(text: String, size := 14, color := TEXT) -> Label:
 	var result := Label.new()
 	result.text = text
 	result.add_theme_font_size_override("font_size", size)
+	if size >= 17:
+		result.add_theme_font_override("font", font(false, true))
 	result.add_theme_color_override("font_color", color)
 	return result
 
@@ -280,21 +207,39 @@ static func wrap(label_node: Label) -> Label:
 static func button(text: String, action: Callable, primary := false) -> Button:
 	var result := Button.new()
 	result.text = text
-	result.custom_minimum_size.y = 32
+	result.custom_minimum_size.y = BUTTON_HEIGHT
 	if primary:
-		result.add_theme_stylebox_override("normal", box(ACCENT))
-		result.add_theme_stylebox_override("hover", box(Color("#ffb6a3")))
-		result.add_theme_stylebox_override("pressed", box(Color("#db826e")))
-		for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			result.add_theme_color_override(key, BG)
+		result.theme_type_variation = &"PrimaryButton"
 	if action.is_valid():
 		result.pressed.connect(action)
+	return result
+
+static func icon_button(key: String, tooltip: String, action: Callable) -> Button:
+	var result := button("", action)
+	result.theme_type_variation = &"QuietButton"
+	result.icon = icon(key)
+	result.custom_minimum_size = Vector2(BUTTON_HEIGHT, BUTTON_HEIGHT)
+	result.tooltip_text = tooltip
+	result.accessibility_name = tooltip
+	return result
+
+static func chip(text: String, color := MUTED) -> Label:
+	var result := label(text, TYPE_META, color)
+	result.add_theme_stylebox_override("normal", box(SURFACE.lerp(color, 0.11), Color.TRANSPARENT, 4, 7, 2))
+	result.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	result.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return result
+
+static func search_field(placeholder: String) -> LineEdit:
+	var result := field(placeholder)
+	result.right_icon = icon("search", 15)
+	result.clear_button_enabled = true
 	return result
 
 static func field(placeholder: String) -> LineEdit:
 	var result := LineEdit.new()
 	result.placeholder_text = placeholder
-	result.custom_minimum_size.y = 33
+	result.custom_minimum_size.y = FIELD_HEIGHT
 	return result
 
 static func margin(control: Control, left := 16, top := 12, right := 16, bottom := 12) -> MarginContainer:
@@ -306,7 +251,7 @@ static func margin(control: Control, left := 16, top := 12, right := 16, bottom 
 
 static func panel(control: Control, color := SURFACE) -> PanelContainer:
 	var result := PanelContainer.new()
-	result.add_theme_stylebox_override("panel", box(color, LINE, 0, 0))
+	result.add_theme_stylebox_override("panel", box(color, Color.TRANSPARENT, 0, 0, 0))
 	result.add_child(control)
 	return result
 

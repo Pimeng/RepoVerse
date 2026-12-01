@@ -17,14 +17,13 @@ var recent := MenuButton.new()
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 2)
-	back_button = UI.button("‹", func() -> void: travel(-1))
-	next_button = UI.button("›", func() -> void: travel(1))
-	back_button.tooltip_text = UI.t("Back")
-	next_button.tooltip_text = UI.t("Forward")
+	back_button = UI.icon_button("back", UI.t("Back"), func() -> void: travel(-1))
+	next_button = UI.icon_button("forward", UI.t("Forward"), func() -> void: travel(1))
 	add_child(back_button)
 	add_child(next_button)
-	recent.text = "▾"
+	recent.icon = UI.icon("chevron_down")
 	recent.tooltip_text = UI.t("Exploration history")
+	recent.accessibility_name = recent.tooltip_text
 	recent.about_to_popup.connect(_menu)
 	recent.get_popup().id_pressed.connect(func(id: int) -> void:
 		if id == CAPACITY:

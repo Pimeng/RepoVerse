@@ -9,6 +9,10 @@
 | Phase 3 | `v0.4.0-alpha` | Interactive Repository | 首个公开源码基线、[开发报告](phase-3-report.md)、[性能实测](phase-3-performance.md)、[GUI 验收](phase-3-ux-audit.md)及[发布说明](releases/v0.4.0-alpha.md)。 |
 | Phase 4 | `v0.5.0-alpha` | Code World | 历史树、代码城市、演化路径和版本叠层。[阶段报告](phase-4-report.md)、[性能](phase-4-performance.md)及[实机验收](phase-4-ux-audit.md)。 |
 
+## Phase 5.1 · v0.5.1-alpha
+
+本轮的基线为 v0.5.0-alpha（92d41a93b4711da5475a6e1c3f85d36fcaae04e3）。相同的合成 Git 仓库分别在两个版本的真实窗口中渲染。Windows 便携包来自本地 `v0.5.1-alpha` 源码和现有 Rust 工作区。50 秒录屏截自最终校验包的鼠标与键盘操作。源码 Smoke、图形回归与独立解压验证均已重跑。[视觉审查和截图](phase-5.1-ui-audit.md) · [版本与验收记录](releases/v0.5.1-alpha.md)
+
 ## Git 历史边界
 
 发布整理前，根仓库与 Git 元数据目录中的 `.git/repoverse-core-initial.git` 均无提交、引用、Tag 或可恢复对象。已检查 Git 引用、日志及对象库。工作树保存了 Phase 3 的完整源码、前期报告和实现沿革。本次以该工作树作为公开 Git 历史的起点，发布提交日期记录整理时间。Phase 0 至 Phase 2.5 缺少可对应版本的完整源码提交，其版本号用于标识阶段记录。

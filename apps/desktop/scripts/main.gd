@@ -28,7 +28,6 @@ var rebuild_cache := false
 var search_button: Button
 var last_spatial_selection := ""
 var last_graph_selection := ""
-var view_transition: Tween
 var open_button: Button
 var config := Config.new()
 var graph: Graph
@@ -60,6 +59,8 @@ var left_split: HSplitContainer
 var right_split: HSplitContainer
 var repo_menu: MenuButton
 var refresh_button: Button
+var graph_bar: PanelContainer
+var graph_title_icon: TextureRect
 var graph_tools: HBoxContainer
 var more_button: Button
 var locate_button: Button
@@ -70,10 +71,14 @@ var footer_repo: Label
 var footer_task: Label
 var progress: ProgressBar
 var stop_task: Button
+var home_slot: VBoxContainer
+var empty_slot: VBoxContainer
 var welcome: CenterContainer
 var work_area: MarginContainer
 var view_stack: Control
 var sections: Array[Control] = []
+var welcome_title: Label
+var welcome_hint: Label
 var feedback: Label
 var selected_reference := ""
 var tracing := false
@@ -94,6 +99,7 @@ func _ready() -> void:
 	TranslationServer.set_locale(locale if locale in ["en", "zh_CN"] else "en")
 	_set_scale(1.0 if nonpersistent else config.read("scale", 0.0))
 	theme = UI.make_theme()
+	UI.install_motion(self)
 	preload("res://scripts/desktop_shell.gd").build(self)
 	_connect_views()
 	preferences.app = self
@@ -110,6 +116,7 @@ func _ready() -> void:
 						spatial.options[key] = appearance[key]
 			spatial.options.color_mode = clampi(spatial.options.color_mode, -1, 3)
 			spatial._apply_appearance()
+	UI.set_motion(spatial.options.reduced_motion, spatial.options.animation)
 	idle_timer = Timer.new()
 	idle_timer.wait_time = 0.28
 	idle_timer.one_shot = true
@@ -151,7 +158,7 @@ func _arg(args: PackedStringArray, key: String) -> String:
 
 func _shortcut_hints() -> void:
 	open_button.text = "%s   %s" % [UI.t("Open folder"), preferences.shortcut("Open repository")]
-	search_button.tooltip_text = preferences.shortcut("Search")
+	search_button.tooltip_text = "%s · %s" % [UI.t("Search"), preferences.shortcut("Search")]
 	journal.back_button.tooltip_text = "%s · %s" % [UI.t("Back"), preferences.shortcut("Back")]
 	journal.next_button.tooltip_text = "%s · %s" % [UI.t("Forward"), preferences.shortcut("Forward")]
 
@@ -301,6 +308,7 @@ func _connect_views() -> void:
 			journal.changed(UI.t("Camera")))
 	focus_menu.changed.connect(func() -> void: journal.changed(UI.t("Focus mode")))
 	spatial.appearance_changed.connect(func() -> void:
+		UI.set_motion(spatial.options.reduced_motion, spatial.options.animation)
 		code_world.city.set_appearance(spatial.options)
 		if not nonpersistent and config.read("appearance", {}) != spatial.options:
 			config.put("appearance", spatial.options.duplicate())
@@ -337,11 +345,13 @@ func _show_view(index: int) -> void:
 	spatial.activate(active and index == SPATIAL_VIEW)
 	if active and (session.count > 0 or index == 2):
 		_show_welcome(false)
-	graph_tools.visible = active
+	graph_bar.visible = active
 	for child in graph_tools.get_children():
-		if child != graph_info:
+		if child != graph_info and child != graph_title_icon:
 			child.visible = index == 0
 	graph_info.text = UI.t("Commit graph") if index == 0 else UI.t(VIEWS[index])
+	graph_title_icon.texture = UI.icon(left.ICONS[index])
+	graph_info.tooltip_text = UI.t("Child → parent. Dashed edges indicate unavailable parents.") if index == 0 else graph_info.text
 	locate_button.visible = index in [0, SPATIAL_VIEW]
 	focus_menu.visible = index in [0, SPATIAL_VIEW]
 	more_button.visible = index in [0, SPATIAL_VIEW] and session.get("more", false)
@@ -363,25 +373,20 @@ func _show_view(index: int) -> void:
 		history.run()
 	elif index == 3 and files.revision.is_empty() and not selected.is_empty():
 		files.open(selected)
-	if view_transition:
-		view_transition.kill()
-		sections[previous].modulate.a = 1.0
-	if sections[index].is_inside_tree() and previous != index and not spatial.options.reduced_motion and spatial.options.animation > 0:
+	if previous != index:
 		_wake()
-		sections[index].modulate.a = 0.72
-		view_transition = create_tween()
-		view_transition.tween_property(sections[index], "modulate:a", 1.0, UI.TRANSITION * spatial.options.animation)
+		UI.reveal(sections[index])
 
 func _cinema(active: bool) -> void:
 	if active and cinema_layout.is_empty():
 		cinema_layout = {"left": left.visible, "right": inspector.visible}
 		left.hide()
 		inspector.hide()
-		graph_tools.hide()
+		graph_bar.hide()
 	elif not active and not cinema_layout.is_empty():
 		left.visible = cinema_layout.left
 		inspector.visible = cinema_layout.right
-		graph_tools.visible = not session.is_empty()
+		graph_bar.visible = not session.is_empty()
 		cinema_layout = {}
 
 func _spatial_painted(stats: Dictionary) -> void:
@@ -397,13 +402,35 @@ func _spatial_painted(stats: Dictionary) -> void:
 			get_tree().quit(0)
 
 func _show_welcome(show_panel: bool) -> void:
+	# Keep each user's split offsets and sidebar visibility while the opening surface
+	# occupies the full window. An opened, unborn repository still exposes its refs.
+	var full_home := show_panel and session.is_empty()
+	var slot := home_slot if full_home else empty_slot
+	if welcome.get_parent() != slot:
+		welcome.reparent(slot, false)
+	home_slot.visible = full_home
+	left_split.visible = not full_home
+	empty_slot.visible = show_panel and not full_home
 	welcome.visible = show_panel
 	view_stack.visible = not show_panel
-	graph_tools.visible = not show_panel
+	graph_bar.visible = not show_panel
 	refresh_button.disabled = show_panel
 	search_button.disabled = show_panel
-	for button in left.buttons:
-		button.disabled = show_panel
+	for i in left.buttons.size():
+		left.buttons[i].disabled = show_panel
+		left.buttons[i].set_pressed_no_signal(not show_panel and i == view)
+
+func _welcome_state(title_text: String, description: String, detail: String, tone := UI.MUTED) -> void:
+	welcome_title.text = title_text
+	welcome_hint.text = description.simplify_path().get_file() if description.is_absolute_path() else description
+	welcome_hint.tooltip_text = description
+	feedback.text = detail
+	feedback.tooltip_text = detail
+	feedback.add_theme_color_override("font_color", tone)
+
+func _welcome_default() -> void:
+	_welcome_state(UI.t("Explore a repository"), UI.t("Browse the evolution of a local Git repository."),
+		UI.t("Choose a folder or drop it anywhere in this window."), UI.QUIET)
 
 func _choose_folder() -> void:
 	picker.popup_centered_ratio(0.63)
@@ -422,17 +449,19 @@ func open_repository(path: String) -> void:
 	opened_at = Time.get_ticks_usec()
 	pending_path = path
 	_reset_repository()
-	feedback.text = UI.t("Loading repository…")
+	_welcome_state(UI.t("Loading repository…"), path, UI.t("Reading repository snapshot…"))
+	repo_menu.text = path.simplify_path().get_file()
+	repo_menu.tooltip_text = path
 	footer_repo.text = UI.t("Loading repository…")
 	if not _track("snapshot", bridge.open(path, limit), UI.t("Loading repository…")):
-		feedback.text = UI.t("Git unavailable")
+		_problem("snapshot", UI.t("Git unavailable"))
 
 func close_repository() -> void:
 	pending_path = ""
 	repo_path = ""
 	bridge.close()
 	_reset_repository()
-	feedback.text = ""
+	_welcome_default()
 	footer_repo.text = UI.t("No active repository")
 	if not nonpersistent:
 		config.put("last", "")
@@ -464,7 +493,8 @@ func _reset_repository() -> void:
 	graph.set_snapshot({}, false)
 	spatial.set_snapshot({}, false)
 	banner.hide()
-	repo_menu.text = UI.t("Open repository") + "  ▾"
+	repo_menu.text = UI.t("Open repository")
+	repo_menu.tooltip_text = UI.t("Open a local Git repository")
 	left.set_references([])
 
 func refresh_repository() -> void:
@@ -581,8 +611,7 @@ func _on_event(event: Dictionary) -> void:
 			if rebuild_cache:
 				refresh_repository()
 			else:
-				banner.text = data.cache_status
-				banner.show()
+				_notice(data.cache_status)
 		"slice": spatial.install_slice(data)
 		"refs":
 			if data.changed:
@@ -605,7 +634,7 @@ func _show_snapshot(data: Dictionary) -> void:
 	jobs.erase("slice")
 	session = data
 	repo_path = pending_path
-	repo_menu.text = (data.name if not data.name.is_empty() else UI.t("Repository")) + "  ▾"
+	repo_menu.text = data.name if not data.name.is_empty() else UI.t("Repository")
 	repo_menu.tooltip_text = repo_path
 	var head: String = data.head_ref
 	if data.head_state == "detached":
@@ -614,7 +643,8 @@ func _show_snapshot(data: Dictionary) -> void:
 		head += "   ·   " + UI.t("No commits yet")
 	var suffix := ("   ·   " + UI.t("Shallow")) if data.shallow else ""
 	suffix += ("   ·   " + UI.t("Bare")) if data.bare else ""
-	footer_repo.text = "%s   ·   %s   ·   %s   ·   Git %s%s" % [head, data.count, data.format.to_upper(), data.git, suffix]
+	var commit_count := (UI.t("%d commit") if data.count == 1 else UI.t("%d commits")) % data.count
+	footer_repo.text = "%s   ·   %s   ·   %s   ·   Git %s%s" % [head, commit_count, data.format.to_upper(), data.git, suffix]
 	footer_repo.tooltip_text = "%s\n%d boundary parents" % [repo_path, data.missing]
 	feedback.text = ""
 	if not continued:
@@ -634,7 +664,7 @@ func _show_snapshot(data: Dictionary) -> void:
 	if not nonpersistent:
 		config.remember(repo_path)
 	if data.count == 0:
-		feedback.text = UI.t("No commits yet")
+		_welcome_state(UI.t("No commits yet"), repo_menu.text, UI.t("This repository has no commits to explore."))
 		_show_welcome(true)
 		refresh_button.disabled = false
 		for i in [2]:
@@ -677,20 +707,26 @@ func _show_snapshot(data: Dictionary) -> void:
 	if smoke_code and not continued and data.count > 0:
 		_show_view(CODE_VIEW)
 
-func _refs_moved() -> void:
-	banner.text = UI.t("References changed") + "  ·  ↻ " + UI.t("Refresh")
+func _notice(message: String, tone := UI.MUTED) -> void:
+	banner.text = message
+	banner.tooltip_text = message
+	banner.add_theme_color_override("font_color", tone)
 	banner.show()
+
+func _refs_moved() -> void:
+	_notice(UI.t("References changed") + "  ·  " + UI.t("Refresh"), UI.WARNING)
 
 func _problem(kind: String, message: String) -> void:
 	match kind:
 		"snapshot":
 			pending_location = {}
 			if session.is_empty():
-				feedback.text = message
+				_welcome_state(UI.t("Open repository"), pending_path, message, UI.QUIET if message == UI.t("Canceled") else UI.RED)
+				repo_menu.text = UI.t("Open repository")
+				repo_menu.tooltip_text = UI.t("Open a local Git repository")
 				footer_repo.text = UI.t("No active repository")
 			else:
-				banner.text = message
-				banner.show()
+				_notice(message, UI.MUTED if message == UI.t("Canceled") else UI.RED)
 			if smoke or smoke_spatial or smoke_code:
 				get_tree().quit(4)
 		"inspector": inspector.reset(message)
@@ -714,12 +750,11 @@ func _problem(kind: String, message: String) -> void:
 			diff.set_problem(message)
 		"comparison": spatial.comparison.show_error(message)
 		"workspace_availability": spatial.workbench.availability_problem(message)
-		"history": history.paging.text = message
+		"history": history.show_problem(message)
 		"spatial": spatial.layout_error(message)
 		"slice": spatial.slices.show_error(message)
 		"refs", "highlight", "cache", "related":
-			banner.text = message
-			banner.show()
+			_notice(message, UI.MUTED if message == UI.t("Canceled") else UI.RED)
 
 func _select(id: String) -> void:
 	pending_location = {}
@@ -730,8 +765,7 @@ func _select(id: String) -> void:
 		return
 	var job := bridge.select_commit(full_id)
 	if job == 0:
-		banner.text = UI.t("Commit hash or reference")
-		banner.show()
+		_notice(UI.t("Commit hash or reference"), UI.WARNING)
 		return
 	var position := bridge.locate(full_id)
 	selected = full_id
@@ -745,8 +779,7 @@ func _select(id: String) -> void:
 
 func _navigate(id: String) -> void:
 	if bridge.locate(id).y < 0:
-		banner.text = UI.t("Commit is outside the displayed graph. Search the snapshot to locate it.")
-		banner.show()
+		_notice(UI.t("Commit is outside the displayed graph. Search the snapshot to locate it."), UI.WARNING)
 		return
 	_show_welcome(false)
 	_show_view(preferred_graph)
@@ -775,8 +808,7 @@ func _history_result(id: String, navigate: bool) -> void:
 	elif row >= 1000000:
 		_select(id)
 		if navigate:
-			banner.text = UI.t("Inspector opened. This commit is beyond the one-million-row graph limit.")
-			banner.show()
+			_notice(UI.t("Inspector opened. This commit is beyond the one-million-row graph limit."), UI.MUTED)
 
 func capture_context() -> Dictionary:
 	return journal.capture()
@@ -857,14 +889,15 @@ func _refs_view(kind: String) -> void:
 func _rebuild_repo_menu() -> void:
 	var popup := repo_menu.get_popup()
 	popup.clear()
-	popup.add_item(UI.t("Open…"), 0)
+	popup.add_icon_item(UI.icon("folder"), UI.t("Open…"), 0)
 	if not session.is_empty() or not pending_path.is_empty():
 		popup.add_item(UI.t("Close repository"), 100)
 	popup.add_separator(UI.t("Recent repositories"))
 	var recent := config.recent()
 	for i in recent.size():
 		var path := recent[i]
-		popup.add_item(path.get_file() if not path.get_file().is_empty() else path, i + 1)
+		popup.add_radio_check_item(path.get_file() if not path.get_file().is_empty() else path, i + 1)
+		popup.set_item_checked(popup.item_count - 1, not session.is_empty() and path == repo_path)
 		popup.set_item_tooltip(popup.item_count - 1, path)
 	if recent.is_empty():
 		popup.add_item(UI.t("No recent repositories"), -1)

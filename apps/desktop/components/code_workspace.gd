@@ -37,21 +37,26 @@ var directory := PackedByteArray()
 var offset := 0
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 4)
-	var bar := UI.row(6)
-	bar.add_child(UI.button("‹ " + UI.t("Return"), leave))
-	bar.add_child(UI.button(UI.t("Versions…"), _versions))
-	menu.text = UI.t("Research")
+	add_theme_constant_override("separation", 0)
+	var bar := UI.row(4)
+	bar.add_child(UI.icon_button("back", UI.t("Return"), leave))
+	var switch_version := UI.button(UI.t("Versions…"), _versions)
+	switch_version.icon = UI.icon("branch")
+	switch_version.theme_type_variation = &"QuietButton"
+	bar.add_child(switch_version)
+	menu.icon = UI.icon("bookmark")
+	menu.tooltip_text = UI.t("Research")
 	menu.about_to_popup.connect(_research_menu)
 	menu.get_popup().id_pressed.connect(_recall)
 	bar.add_child(menu)
-	status = UI.clip(UI.label("", 13, UI.MUTED))
-	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status = UI.clip(UI.label("", 12, UI.MUTED))
+	status.add_theme_font_override("font", UI.font(true))
+	status.custom_minimum_size.x = 102
 	bar.add_child(status)
-	add_child(UI.margin(bar, 8, 2, 8, 0))
+	city.session_controls = bar
 	city.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(city)
-	add_child(UI.margin(player, 8, 0, 8, 4))
+	add_child(UI.panel(UI.margin(player, 12, 6, 12, 6)))
 	add_child(search)
 	versions.title = UI.t("Snapshot versions")
 	var body := UI.column()
@@ -164,6 +169,7 @@ func reset() -> void:
 	city.clear()
 	player.reset()
 	status.text = ""
+	status.tooltip_text = ""
 
 func leave() -> void:
 	if not origin.is_empty():
@@ -220,6 +226,8 @@ func load_view(id: String, from: String, path: PackedByteArray, at: int, focus :
 	var job: int = app.bridge.code_world(id, path, at) if from.is_empty() else app.bridge.code_layers(from, id, path, at)
 	if track("code_world", job):
 		status.text = UI.t("Loading…")
+		status.tooltip_text = status.text
+		status.add_theme_color_override("font_color", UI.MUTED)
 
 func install(kind: String, result: Dictionary) -> void:
 	match kind:
@@ -240,6 +248,7 @@ func install(kind: String, result: Dictionary) -> void:
 				pending_path = PackedByteArray()
 			status.text = (base_id.left(9) + " → " if comparison else "") + revision_id.left(12)
 			status.tooltip_text = (base_id + "\n" if comparison else "") + revision_id
+			status.add_theme_color_override("font_color", UI.ACCENT)
 			if not player.playing:
 				app.journal.changed(UI.t("Code World"))
 		"code_search":
@@ -261,7 +270,7 @@ func problem(kind: String, message: String) -> void:
 	if kind == "preview":
 		file_label.text = message
 	elif kind == "code_search" and search.visible:
-		search.status.text = message
+		search.show_problem(message)
 	else:
 		player.pause()
 		player.waiting = false
@@ -269,6 +278,7 @@ func problem(kind: String, message: String) -> void:
 		restore_city = {}
 		status.text = message
 		status.tooltip_text = message
+		status.add_theme_color_override("font_color", UI.RED)
 
 func _find_entry(commit: String, path: PackedByteArray) -> Dictionary:
 	for entry: Dictionary in data.get("entries", []):
@@ -340,6 +350,7 @@ func _record(commit: String, path: PackedByteArray) -> void:
 			problem("research", error_string(error))
 			return
 	status.text = UI.t("Saved to research") + " · " + entry.display
+	status.tooltip_text = status.text
 
 func _research_menu() -> void:
 	var popup := menu.get_popup()

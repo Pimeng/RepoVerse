@@ -111,6 +111,9 @@ func _smoke(repository: String) -> void:
 	if restored.read("scale", 1.0) != 1.0 or restored.read("size", Vector2i.ONE) != Vector2i.ONE or not restored.recent().is_empty():
 		_fail("invalid configuration value types did not fall back to working defaults")
 		return
+	if fixture and not await _shortcut_settings(config):
+		_fail("shortcut conflict, restore or persisted binding did not match the settings screen")
+		return
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	print("RepoVerse desktop smoke passed: native graph, selection, history, tree, preview, diff and settings")
 	if fixture:
@@ -118,6 +121,36 @@ func _smoke(repository: String) -> void:
 	app.queue_free()
 	await process_frame
 	quit(0)
+
+func _shortcut_settings(isolated: Config) -> bool:
+	# Exercise the ConfigFile write path without touching the user's desktop preferences.
+	var previous := app.config
+	var transient := app.nonpersistent
+	app.config = isolated
+	app.nonpersistent = false
+	var settings := app.preferences
+	settings.show_dialog()
+	await process_frame
+	settings.rows.Search.key.pressed.emit()
+	var key := InputEventKey.new()
+	key.pressed = true
+	key.keycode = KEY_R
+	key.ctrl_pressed = OS.get_name() != "macOS"
+	key.meta_pressed = OS.get_name() == "macOS"
+	settings.dialog.window_input.emit(key)
+	var ok := settings.listening == "Search" and settings.bindings == settings.SHORTCUTS
+	key.keycode = KEY_J
+	settings.dialog.window_input.emit(key)
+	var persisted: Dictionary = Config.new(isolated.file).read("shortcuts", {})
+	ok = ok and settings.listening.is_empty() and persisted.get("Search", 0) == key.get_keycode_with_modifiers()
+	settings.restore.pressed.emit()
+	persisted = Config.new(isolated.file).read("shortcuts", {})
+	ok = ok and settings.restore.disabled and persisted == settings.SHORTCUTS
+	settings.dialog.close_requested.emit()
+	await create_timer(0.2).timeout
+	app.nonpersistent = transient
+	app.config = previous
+	return ok and not is_instance_valid(settings.dialog)
 
 func _nested_and_selection() -> bool:
 	var parent: String = app.inspector.parents[0]
@@ -195,7 +228,8 @@ func _nested_and_selection() -> bool:
 	await app.selection_ready
 	app._show_view(1)
 	await _query("history")
-	if app.history.list.get_selected_items() != PackedInt32Array([1]):
+	var selected_item: TreeItem = app.history.list.get_next_selected(null)
+	if selected_item == null or selected_item.get_metadata(0) != parent or app.history.list.get_next_selected(selected_item) != null:
 		_fail("history did not reflect the new graph selection")
 		return false
 	return true

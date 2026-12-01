@@ -1,6 +1,6 @@
 # RepoVerse
 
-RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面端 `v0.5.0-alpha` 支持从提交进入历史代码世界，浏览真实目录与文件，沿祖先路径回放软件演化，并对照两个版本的源码和补丁。Rust 核心库和 CLI 也可独立使用。
+RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面端 `v0.5.1-alpha` 提供统一的深色工作区，可以阅读提交关系、进入历史代码城市、沿祖先路径回放，并对照两个版本的源码和补丁。Rust 核心库和 CLI 也可独立使用。
 
 ## 当前状态
 
@@ -10,15 +10,15 @@ RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面�
 | 桌面浏览与播放 | 已实现共享提交选择的 2D 拓扑、3D Explorer、固定快照搜索、历史切片和双向播放。 |
 | 研究工作区 | 已实现三维选择与移动、分组、撤销、工作台、按需拆解提交、版本比较和本地保存。 |
 | Code World | 目录区域与文件地块对应固定提交的 Git Tree，可搜索、框选、只读预览、保存研究记录，比较或播放指定版本。 |
-| Windows x64 桌面 | 提供独立便携包、校验文件及实机录屏。验收覆盖 2D、3D 和 Code World 入口。[GUI 验收](docs/phase-4-ux-audit.md) · [阶段报告](docs/phase-4-report.md) |
+| Windows x64 桌面 | 提供独立便携包、校验文件及实机录屏。验收覆盖 2D、3D 和 Code World 入口。[改版前后对照](docs/phase-5.1-ui-audit.md) · [版本说明](docs/releases/v0.5.1-alpha.md) |
 | Linux 与 macOS 桌面 | 有原生库映射和导出预设，桌面图形、安装与分发仍待实机验证。 |
 | 实验评估 | gitoxide 后端有独立的兼容性与性能测量。产品继续使用系统 Git。见 [gitoxide 评估](docs/gitoxide-evaluation.md)。 |
 
-Phase 0 至 Phase 4 的交付范围与可追溯资料见[迭代沿革](docs/history.md)和 [CHANGELOG](CHANGELOG.md)。`v0.5.0-alpha` 对应桌面产品及其发布包。当前布局、应用和 GDExtension crate 为 `0.5.0-alpha`，核心、Git 后端与 CLI crate 为 `0.1.0`。
+Phase 0 至 Phase 5.1 的交付范围与可追溯资料见[迭代沿革](docs/history.md)和 [CHANGELOG](CHANGELOG.md)。`v0.5.1-alpha` 对应桌面产品及其发布包。当前布局、应用和 GDExtension crate 为 `0.5.0-alpha`，核心、Git 后端与 CLI crate 为 `0.1.0`。
 
 ## 桌面端
 
-Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[下载 v0.5.0-alpha](https://github.com/Pimeng/RepoVerse/releases/tag/v0.5.0-alpha)
+Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[v0.5.1-alpha 本地便携包与验证](docs/releases/v0.5.1-alpha.md) · [已公开的历史版本](https://github.com/Pimeng/RepoVerse/releases)
 
 从源码构建需要 Rust 1.88.0、PowerShell 7 和 Godot 4.6.3 stable。Windows 需要 MSVC 链接工具，导出时还需安装同版本 Godot 导出模板。将 `REPOVERSE_GODOT` 指向可执行文件，或把 `godot` 加入 `PATH`。
 
@@ -33,13 +33,13 @@ Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并�
 
 在三维视图中，`1`–`4` 切换 Navigate、Select、Move 和 Inspect。通过 **Arrange** 展开、固定、分组或隔离提交，通过 **Workbench** 提取选择、标记提交、比较两个版本并保存观察位置。`Ctrl+Z` 撤销工作区编辑，`Ctrl+Shift+Z` 或 `Ctrl+Y` 重做。
 
-在提交详情点击 **Enter Code World**，或用 `Ctrl+7` 进入当前提交的代码城市。双击目录下钻，双击文件查看当时的文本。`Ctrl+F` 搜索整个版本。**Versions…** 接受目标提交和可选基准，**Path…** 设置首父路径、显式父子路线和采样间隔。**Return** 恢复进入时的提交与相机。[代码世界操作与数据契约](docs/code-world.md)
+在提交详情点击 **Code World**，或用 `Ctrl+7` 进入当前提交的代码城市。双击目录下钻，双击文件查看当时的文本。`Ctrl+F` 搜索整个版本。**Versions…** 接受目标提交和可选基准，**Path…** 设置首父路径、显式父子路线和采样间隔。顶部的返回箭头恢复进入时的提交与相机。[代码世界操作与数据契约](docs/code-world.md)
 
-![Git 自身仓库的代码城市，目录与文件按真实历史树分区](docs/screenshots/phase-4/git-code-city.png)
+![Git 自身仓库的代码城市，目录与文件按真实历史树分区](docs/screenshots/phase-5.1/git-city.png)
 
-![在三维视图展开选中的提交](docs/screenshots/phase-3/spread-preview.png)
+![工作区设置与快捷键，简体中文 150% 缩放](docs/screenshots/phase-5.1/after-zh-settings.png)
 
-![二维提交拓扑和详情面板](docs/screenshots/topology.png)
+![v0.5.1 的提交拓扑与详情分组](docs/screenshots/phase-5.1/after-topology.png)
 
 参阅[桌面构建与使用](docs/desktop.md)、[交互工具](docs/interaction-tools.md)、[研究工作区](docs/spatial-workspace.md)和[索引与缓存](docs/repository-index.md)。
 

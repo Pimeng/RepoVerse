@@ -31,6 +31,8 @@ var window := {}
 var window_key := Vector3i(-1, -1, -1)
 var font: Font
 var mono: Font
+var ref_badge := UI.box(UI.RAISED, UI.LINE, 4, 0)
+var map_frame := UI.box(UI.SURFACE, UI.LINE, 5, 0)
 var paint_pending := false
 
 func _ready() -> void:
@@ -176,10 +178,12 @@ func _draw_detail() -> void:
 			var y := _point(0, row).y
 			if row == selected or row == hovered:
 				draw_rect(Rect2(1.0, y - ROW * zoom * 0.46, size.x - 2.0, ROW * zoom * 0.92),
-					Color("#233145") if row == selected else Color("#1c2636"))
+					UI.SURFACE.lerp(UI.ACCENT, 0.11) if row == selected else UI.SURFACE)
+				if row == selected:
+					draw_rect(Rect2(0, y - ROW * zoom * 0.34, 3, ROW * zoom * 0.68), UI.ACCENT)
 			else:
 				draw_line(Vector2(0.0, y + ROW * zoom * 0.5), Vector2(size.x, y + ROW * zoom * 0.5),
-					Color("#1a2230"))
+					Color(UI.LINE, 0.36))
 		draw_line(Vector2(plot_width, 0), Vector2(plot_width, size.y), UI.LINE)
 	var polylines := {}
 	for i in range(0, edges.size(), 5):
@@ -252,7 +256,7 @@ func _draw_labels(labels: Array, left: float, detail: bool) -> void:
 			var width := minf(font.get_string_size(short, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 13.0, 155.0)
 			var badge := Rect2(tag_x, y - 10.0, width, 20.0)
 			regions.append(badge)
-			draw_style_box(UI.box(Color("#332838"), Color("#583e4b"), 4), badge)
+			draw_style_box(ref_badge, badge)
 			draw_string(font, Vector2(tag_x + 6.0, y + 4.0), short, HORIZONTAL_ALIGNMENT_LEFT, width - 8.0, 11, Color(UI.ACCENT, tint))
 			tag_x += width + 5.0
 			if tag_x > size.x - 105:
@@ -284,7 +288,7 @@ func _draw_map() -> void:
 	if not _map_visible():
 		return
 	var rect := _map_rect()
-	draw_style_box(UI.box(Color("#171f2c"), UI.LINE), rect)
+	draw_style_box(map_frame, rect)
 	var inner := rect.grow(-10.0)
 	if map_texture != null:
 		draw_texture_rect(map_texture, inner, false)

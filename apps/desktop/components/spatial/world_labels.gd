@@ -63,8 +63,7 @@ static func _draw_callout(world: Variant, anchor: Vector2, heading: String, seco
 			return
 	used.append(rect)
 	world._label_count += 1
-	var style := UI.box(Color("#151d2b"), Color("#324258"), 5, 0)
-	world.draw_style_box(style, rect)
+	world.draw_style_box(world._label_box, rect)
 	world.draw_string(world._label_font, rect.position + Vector2(8, 16), heading.left(100), HORIZONTAL_ALIGNMENT_LEFT, width - 12.0, 12, tint)
 	if not secondary.is_empty():
 		world.draw_string(world._label_font, rect.position + Vector2(8, 32), secondary.left(100), HORIZONTAL_ALIGNMENT_LEFT, width - 12.0, 11, UI.MUTED)

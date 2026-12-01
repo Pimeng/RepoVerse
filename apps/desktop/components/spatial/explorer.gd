@@ -74,12 +74,16 @@ var overlay_moving := false
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 0)
-	var toolbar := UI.row(5)
+	var toolbar := HFlowContainer.new()
+	toolbar.add_theme_constant_override("h_separation", 12)
+	toolbar.add_theme_constant_override("v_separation", 3)
+	var modes := UI.row(5)
+	toolbar.add_child(modes)
 	layout_choice = OptionButton.new()
 	for label in ["Temporal River", "Branch Tree", "Galaxy"]:
 		layout_choice.add_item(UI.t(label))
 	layout_choice.item_selected.connect(func(index: int) -> void: request_layout(index, real_spacing, spacing))
-	toolbar.add_child(layout_choice)
+	modes.add_child(layout_choice)
 	camera_choice = OptionButton.new()
 	camera_choice.add_item(UI.t("Orbit"))
 	camera_choice.add_item(UI.t("Free flight"))
@@ -87,25 +91,28 @@ func _ready() -> void:
 		follow.button_pressed = false
 		world.set_camera_mode(index == 1)
 		_update_guide())
-	toolbar.add_child(camera_choice)
-	toolbar.add_child(_tool("⌖", "Focus selected commit", focus_selected))
-	toolbar.add_child(_tool("⛶", "Fit view", fit_workspace))
-	toolbar.add_child(_tool("↻", "Reset camera", func() -> void: world.reset_camera()))
-	toolbar.add_child(UI.spring())
-	toolbar.add_child(_tool("◇", "Inspect selected commit in space", func() -> void: local.toggle(); _position_local()))
-	toolbar.add_child(_tool("≡", "History slice and activity", func() -> void: slices.open_panel()))
+	modes.add_child(camera_choice)
+	var tools := UI.row(3)
+	tools.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	toolbar.add_child(tools)
+	tools.add_child(UI.icon_button("focus", UI.t("Focus selected commit"), focus_selected))
+	tools.add_child(UI.icon_button("fit", UI.t("Fit view"), fit_workspace))
+	tools.add_child(UI.icon_button("reset", UI.t("Reset camera"), func() -> void: world.reset_camera()))
+	tools.add_child(UI.spring())
+	tools.add_child(UI.icon_button("inspect", UI.t("Inspect selected commit in space"), func() -> void: local.toggle(); _position_local()))
+	tools.add_child(UI.icon_button("filters", UI.t("History slice and activity"), func() -> void: slices.open_panel()))
 	var more := MenuButton.new()
-	more.text = "⋯"
+	more.icon = UI.icon("more")
 	more.tooltip_text = UI.t("Explorer settings")
 	settings = more.get_popup()
 	more.about_to_popup.connect(_fill_settings)
 	settings.id_pressed.connect(_action)
-	toolbar.add_child(more)
-	add_child(UI.panel(UI.margin(toolbar, 9, 5, 9, 5)))
+	tools.add_child(more)
+	add_child(UI.panel(UI.margin(toolbar, 12, 4, 12, 2)))
 	workbench = Workbench.new()
 	workbench.explorer = self
 	workbench.model = workspace
-	add_child(UI.panel(UI.margin(workbench, 9, 4, 9, 4)))
+	add_child(UI.panel(UI.margin(workbench, 12, 2, 12, 5)))
 
 	var canvas := Control.new()
 	canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -181,8 +188,8 @@ func _ready() -> void:
 	follow = CheckButton.new()
 	follow.text = UI.t("Auto camera")
 	follow.toggled.connect(func(active: bool) -> void: world.set_activity(player.current_row(), active))
-	footer.add_child(follow)
 	player = Player.new()
+	player.camera_toggle = follow
 	footer.add_child(player)
 	player.resolve_row = func(id: String) -> int: return bridge.locate(id).y
 	player.playing_changed.connect(func(active: bool) -> void: activity_changed.emit(active or overlay_moving))
@@ -200,12 +207,6 @@ func _ready() -> void:
 		slice_changed.emit(mask, hide, slice_overview))
 	_apply_appearance()
 	_update_guide()
-
-func _tool(glyph: String, hint: String, action: Callable) -> Button:
-	var button := UI.button(glyph, action)
-	button.tooltip_text = UI.t(hint)
-	button.custom_minimum_size.x = 29
-	return button
 
 func activate(active: bool) -> void:
 	enabled = active
@@ -389,7 +390,8 @@ func _update_guide() -> void:
 			2: input = "Drag commits · Shift moves precisely · Esc cancels · middle-drag pans"
 			3: input = "Click a commit to inspect · right-click for actions"
 	var color: String = ["Topology lanes", "Author identities", "Committer periods", "Layout regions"][_color_mode()]
-	guide.text = "%s  ·  %s  ·  %s" % [UI.t(arrangement), UI.t(color), UI.t(input)]
+	guide.text = UI.t(input)
+	layout_choice.tooltip_text = "%s\n%s" % [UI.t(arrangement), UI.t(color)]
 	guide.tooltip_text = "%s\n%s\n%s\n%s" % [UI.t(arrangement), UI.t(input),
 		UI.t("Color") + " · " + UI.t(color), UI.t("HEAD, branch and tag markers identify current reference targets.")]
 	guide.tooltip_text += "\n" + UI.t("Alt-click to cycle overlapping commits.")
