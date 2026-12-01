@@ -56,6 +56,7 @@ pub(crate) fn entries(
                 let mut total = 0;
                 let mut entries = Vec::new();
                 let mut output_bytes = 0;
+                let mut path_bytes = 0;
                 while let Some(row) =
                     record(&mut pipes.output, 0, RECORD_LIMIT, "code tree record bytes")?
                 {
@@ -76,11 +77,12 @@ pub(crate) fn entries(
                             "invalid code tree path or object ID".into(),
                         ));
                     }
-                    check_limit(
-                        (prefix.len() + path.len()) as u64,
-                        PATH_LIMIT,
-                        "code path bytes",
-                    )?;
+                    let full_length = (prefix.len() + path.len()) as u64;
+                    check_limit(full_length, PATH_LIMIT, "code path bytes")?;
+                    // A deep raw prefix repeats for every returned sibling, even when
+                    // ls-tree emits short names. Bound the materialized page as well.
+                    path_bytes += full_length;
+                    check_limit(path_bytes, METADATA_LIMIT, "code page path bytes")?;
                     let path = if prefix.is_empty() {
                         entry.path
                     } else {
@@ -133,7 +135,10 @@ impl GitRepository {
         let mut indices = HashMap::new();
         let mut unique = Vec::new();
         let mut input = Vec::new();
-        for id in ids {
+        for (index, id) in ids.iter().enumerate() {
+            if index % 1024 == 0 {
+                self.git.check_canceled()?;
+            }
             self.require_full_id(id)?;
             if let std::collections::hash_map::Entry::Vacant(slot) = indices.entry(id) {
                 slot.insert(unique.len());
@@ -178,10 +183,12 @@ impl GitRepository {
     pub fn code_changes(&self, from: &ObjectId, to: &ObjectId) -> Result<Vec<CodeChange>> {
         self.require_full_id(from)?;
         self.require_full_id(to)?;
+        let attributes = format!("--attr-source={to}");
         let order_file = format!("diff.orderFile={NULL_DEVICE}");
         let output = self.git.capture(
             "compare code trees",
             &[
+                attributes.as_str(),
                 "-c",
                 &order_file,
                 "-c",

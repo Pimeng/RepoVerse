@@ -224,6 +224,41 @@ fn code_deltas_reconstruct_recursive_tree_including_empty_trees_and_type_changes
 }
 
 #[test]
+fn deep_directory_page_bounds_materialized_raw_paths() {
+    let f = Fixture::new();
+    let file = blob(&f.repo, b"x");
+    let names: Vec<_> = (0..1050).map(|i| format!("f{i:04}")).collect();
+    let entries: Vec<_> = names
+        .iter()
+        .map(|n| (EntryKind::Blob, &file, n.as_bytes()))
+        .collect();
+    let district = tree(&f.repo, &entries);
+    let prefix = vec![b'd'; 65_000];
+    let root = tree(&f.repo, &[(EntryKind::Tree, &district, &prefix)]);
+    let repo = GitRepository::open(&f.repo).unwrap();
+    let entry = repo
+        .code_entries(&root, b"", false, 0, 1)
+        .unwrap()
+        .entries
+        .pop()
+        .unwrap();
+    assert_eq!(entry.path.as_slice(), prefix);
+    assert!(matches!(
+        repo.code_entries(&entry.id, entry.path.as_slice(), false, 0, 1050),
+        Err(Error::LimitExceeded {
+            resource: "code page path bytes",
+            ..
+        })
+    ));
+    let small = repo
+        .code_entries(&entry.id, entry.path.as_slice(), false, 1049, 5)
+        .unwrap();
+    assert_eq!(small.total, 1050);
+    assert_eq!(small.entries[0].path.as_slice().len(), 65_006);
+    assert_eq!(small.entries[0].size, Some(1));
+}
+
+#[test]
 fn path_slice_accepts_arbitrary_git_bytes_and_literal_pathspec_metacharacters() {
     let fixture = Fixture::new();
     let dir = &fixture.repo;
