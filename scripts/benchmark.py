@@ -120,12 +120,15 @@ def run(engine: Path, stage: Path, repo: Path, switch: Path,
         limit: int | None = None, dense: bool = False, dense_count: int | None = None,
         frame_only: bool = False, release_cycles: int | None = None,
         workspace: bool = False, driver: str | None = None, inspection: Path | None = None,
-        workspace_box: bool = False) -> dict:
+        workspace_box: bool = False, code_world: list[str] | None = None) -> dict:
     args = [str(engine), "--path", str(stage), "--resolution", "1440x900"]
     if driver:
         args += ["--rendering-driver", driver]
     args.append("--script")
-    if release_cycles:
+    if code_world is not None:
+        args += ["res://tests/code_world_gui.gd", "--", "--no-restore", "--repository", str(repo),
+                 "--switch-to", str(switch), *code_world]
+    elif release_cycles:
         args += [str(APP / "tests/session_release.gd"), "--", "--no-restore",
                  "--repository", str(repo), "--switch-to", str(switch), "--release-cycles", str(release_cycles)]
     elif dense:
@@ -157,7 +160,7 @@ def run(engine: Path, stage: Path, repo: Path, switch: Path,
     snapshots = {}
     result = None
     script_errors = False
-    rendered = spatial or dense or release_cycles or workspace
+    rendered = spatial or dense or release_cycles or workspace or code_world is not None
     gpu = GpuMemory() if rendered else None
     with subprocess.Popen(
         args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
