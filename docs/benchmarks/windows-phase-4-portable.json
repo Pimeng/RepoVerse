@@ -1,0 +1,14 @@
+{
+  "platform": "Windows x64",
+  "package": "RepoVerse-v0.5.0-alpha-windows-x86_64.zip",
+  "sha256": "5e4773057b8684fa7cdd50a2749d89e3ed83aa3cec201575132f39058e81712f",
+  "packed_bytes": 39781069,
+  "unpacked_bytes": 110153466,
+  "product_version": "0.5.0.0",
+  "isolated_extraction": true,
+  "entry_results": {
+    "Topology": "RepoVerse smoke: 4 real commits, first graph draw 0.07 ms",
+    "Spatial": "RepoVerse spatial smoke: 4 real commits, 5 submitted nodes, 0 aggregates",
+    "CodeWorld": "RepoVerse code smoke: 7 directory entries at 5f4717878fb0c004cb42f8c56884344abcc7150e"
+  }
+}

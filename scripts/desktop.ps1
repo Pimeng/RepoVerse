@@ -175,10 +175,13 @@ function Verify-WindowsPackage([string]$Repo) {
         $logs = Join-Path $DesktopOutput 'verification'
         New-Item -ItemType Directory -Force -Path $logs | Out-Null
         $log2D = Join-Path $logs 'portable-2d.log'
+        $logCode = Join-Path $logs 'portable-code.log'
         $log3D = Join-Path $logs 'portable-3d.log'
         $topology = Invoke-PortableSmoke $executable $Repo $gitDir $log2D '--smoke' '(?m)^RepoVerse smoke: .+$'
         $spatial = Invoke-PortableSmoke $executable $Repo $gitDir $log3D '--smoke-spatial' '(?m)^RepoVerse spatial smoke: .+$'
+        $city = Invoke-PortableSmoke $executable $Repo $gitDir $logCode '--smoke-code' '(?m)^RepoVerse code smoke: .+$'
         [pscustomobject]@{
+            CodeWorld = $city.Trim()
             Package = $package
             SHA256 = $hash
             PackedBytes = $packedBytes
