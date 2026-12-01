@@ -416,6 +416,81 @@ impl Index {
             .collect())
     }
 }
+impl IndexLocation {
+    /// Immutable length metadata for changed blob sides. An unavailable cache always falls back to Git.
+    pub(crate) fn blob_metrics(
+        &self,
+        repo: &GitRepository,
+        format: &str,
+        ids: &[ObjectId],
+        cancel: &Cancellation,
+    ) -> Result<Vec<Option<u64>>> {
+        let mut index = self.open();
+        let Some(db) = index.db.as_mut() else {
+            return repo.blob_sizes(ids);
+        };
+        let lookup = || -> std::result::Result<Vec<Option<u64>>, rusqlite::Error> {
+            db.connection.execute_batch("CREATE TABLE IF NOT EXISTS blob_sizes(format TEXT NOT NULL, oid BLOB NOT NULL, bytes INTEGER NOT NULL CHECK(bytes >= 0), PRIMARY KEY(format,oid)) WITHOUT ROWID")?;
+            let mut stmt = db
+                .connection
+                .prepare_cached("SELECT bytes FROM blob_sizes WHERE format=? AND oid=?")?;
+            let mut found = Vec::with_capacity(ids.len());
+            for id in ids {
+                if cancel.is_canceled() {
+                    break;
+                }
+                found.push(
+                    stmt.query_row(params![format, binary_id(id)], |row| row.get(0))
+                        .optional()?,
+                );
+            }
+            Ok(found)
+        };
+        let found = lookup();
+        cancel.check()?;
+        let Ok(mut sizes) = found else {
+            return repo.blob_sizes(ids);
+        };
+        let missing: Vec<_> = ids
+            .iter()
+            .zip(&sizes)
+            .filter(|(_, size)| size.is_none())
+            .map(|(id, _)| id.clone())
+            .collect();
+        if missing.is_empty() {
+            return Ok(sizes);
+        }
+        let fresh = repo.blob_sizes(&missing)?;
+        // Cache writes are optional; the independently verified preview checks the object's size again.
+        if let Ok(tx) = db.connection.transaction() {
+            let saved = (|| -> rusqlite::Result<()> {
+                let mut stmt =
+                    tx.prepare_cached("INSERT OR REPLACE INTO blob_sizes VALUES(?,?,?)")?;
+                for (id, size) in missing.iter().zip(&fresh) {
+                    if cancel.is_canceled() {
+                        break;
+                    }
+                    if let Some(bytes) = size {
+                        stmt.execute(params![format, binary_id(id), bytes])?;
+                    }
+                }
+                Ok(())
+            })();
+            cancel.check()?;
+            if saved.is_ok() {
+                let _ = tx.commit();
+            }
+        }
+        let mut iter = fresh.into_iter();
+        for size in &mut sizes {
+            if size.is_none() {
+                *size = iter.next().expect("missing blob result");
+            }
+        }
+        Ok(sizes)
+    }
+}
+
 #[cfg(test)]
 #[path = "../../../tests/fixtures/mod.rs"]
 mod fixtures;

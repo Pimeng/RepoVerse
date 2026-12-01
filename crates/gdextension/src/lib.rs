@@ -1,5 +1,6 @@
 //! Main-thread Godot bridge for RepoVerse's native application.
 
+mod code_world;
 mod convert;
 mod patch;
 mod spatial;
@@ -24,6 +25,7 @@ unsafe impl ExtensionLibrary for RepoVerse {}
 struct RepositoryBridge {
     hub: Option<TaskHub>,
     state: AppState,
+    last_code: Option<(ObjectId, Bytes)>,
 }
 
 #[godot_api]
@@ -34,6 +36,7 @@ impl IRefCounted for RepositoryBridge {
                 .map_err(|error| eprintln!("RepoVerse: {error}"))
                 .ok(),
             state: AppState::default(),
+            last_code: None,
         }
     }
 }
@@ -42,6 +45,7 @@ impl IRefCounted for RepositoryBridge {
 impl RepositoryBridge {
     #[func]
     fn open(&mut self, path: GString, limit: i64) -> i64 {
+        self.last_code = None;
         self.state = AppState::default();
         self.submit(Request::Open(
             PathBuf::from(path.to_string()),
@@ -56,6 +60,7 @@ impl RepositoryBridge {
 
     #[func]
     fn close(&mut self) {
+        self.last_code = None;
         if let Some(hub) = &mut self.hub {
             hub.clear();
         }
@@ -365,6 +370,9 @@ impl RepositoryBridge {
     #[func]
     fn cancel_query(&mut self, kind: GString) {
         let kind = match kind.to_string().as_str() {
+            "code_world" => TaskKind::CodeWorld,
+            "code_search" => TaskKind::CodeSearch,
+            "code_path" => TaskKind::CodePath,
             "changes" => TaskKind::Changes,
             "inspection" => TaskKind::Inspection,
             "tree" => TaskKind::Tree,
@@ -405,6 +413,9 @@ impl RepositoryBridge {
         reply.set("kind", convert::task_name(event.kind));
         match event.result {
             Ok(payload) => {
+                if let Payload::CodeWorld(frame) = &payload {
+                    self.last_code = Some((frame.snapshot.commit.clone(), frame.directory.clone()));
+                }
                 let started = std::time::Instant::now();
                 let mut data = convert::payload(&payload, hub.snapshot());
                 data.set("bridge_ms", started.elapsed().as_secs_f64() * 1000.0);
@@ -447,6 +458,117 @@ impl RepositoryBridge {
     fn resolve_id(&self, revision: GString) -> GString {
         self.resolve(&revision)
             .map_or_else(GString::new, |id| GString::from(id.as_str()))
+    }
+
+    #[func]
+    fn code_world(&mut self, revision: GString, directory: PackedByteArray, offset: i64) -> i64 {
+        let Some(to) = self.resolve(&revision) else {
+            return 0;
+        };
+        let directory = Bytes::from(directory.as_slice());
+        // Only an accepted visible version is a valid playback baseline, even if
+        // canceled work completed after the user chose another frame.
+        let from = self
+            .last_code
+            .as_ref()
+            .filter(|(id, path)| *id != to && *path == directory)
+            .map(|(id, _)| id.clone());
+        self.submit(Request::CodeWorld(
+            repoverse_application::code_world::CodeWorldQuery {
+                from,
+                to,
+                directory,
+                offset: offset.max(0) as usize,
+                comparison: false,
+            },
+        ))
+    }
+
+    #[func]
+    fn code_layers(
+        &mut self,
+        from: GString,
+        to: GString,
+        directory: PackedByteArray,
+        offset: i64,
+    ) -> i64 {
+        let (Some(from), Some(to)) = (self.resolve(&from), self.resolve(&to)) else {
+            return 0;
+        };
+        self.submit(Request::CodeWorld(
+            repoverse_application::code_world::CodeWorldQuery {
+                from: Some(from),
+                to,
+                directory: Bytes::from(directory.as_slice()),
+                offset: offset.max(0) as usize,
+                comparison: true,
+            },
+        ))
+    }
+
+    #[func]
+    fn code_search(
+        &mut self,
+        revision: GString,
+        text: GString,
+        extension: GString,
+        min_bytes: i64,
+        max_bytes: i64,
+        offset: i64,
+    ) -> i64 {
+        let Some(commit) = self.resolve(&revision) else {
+            return 0;
+        };
+        self.submit(Request::CodeSearch(
+            repoverse_application::code_world::CodeSearchQuery {
+                commit,
+                text: text.to_string(),
+                extension: extension.to_string(),
+                min: min_bytes.try_into().ok(),
+                max: max_bytes.try_into().ok(),
+                offset: offset.max(0) as usize,
+            },
+        ))
+    }
+
+    #[func]
+    fn code_locate(&mut self, revision: GString, path: PackedByteArray) -> i64 {
+        let Some(commit) = self.resolve(&revision) else {
+            return 0;
+        };
+        self.submit(Request::CodeLocate(commit, Bytes::from(path.as_slice())))
+    }
+
+    #[func]
+    fn code_path(
+        &mut self,
+        tip: GString,
+        explicit_oldest_first: PackedStringArray,
+        limit: i64,
+        stride: i64,
+    ) -> i64 {
+        let Some(tip) = self.resolve(&tip) else {
+            return 0;
+        };
+        if explicit_oldest_first.len() > 100_000 {
+            return 0;
+        }
+        let Some(explicit) = explicit_oldest_first
+            .as_slice()
+            .iter()
+            .map(|id| self.resolve(id))
+            .collect()
+        else {
+            return 0;
+        };
+        self.submit(Request::CodePath(
+            repoverse_application::code_world::CodePathQuery {
+                tip,
+                explicit,
+                limit: limit.clamp(1, 100_000) as usize,
+                stride: stride.clamp(1, 100_000) as usize,
+            },
+        ))
     }
 
     #[func]
@@ -510,6 +632,7 @@ impl RepositoryBridge {
             3 => View::Files,
             4 => View::Diff,
             5 => View::Spatial,
+            6 => View::CodeWorld,
             _ => View::Graph,
         };
     }

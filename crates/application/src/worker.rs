@@ -15,6 +15,10 @@ use repoverse_core::{
 };
 use repoverse_git::Cancellation;
 
+use crate::code_world::{
+    self, CodeCache, CodeFrame, CodePath, CodePathQuery, CodeSearch, CodeSearchQuery,
+    CodeWorldQuery,
+};
 use crate::{
     CommitComparison, RelatedCommits, RelatedDirection, SliceQuery, SliceResult, Snapshot,
     SpatialOptions, SpatialScene, Timeline,
@@ -33,6 +37,12 @@ pub type TaskId = u64;
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum TaskKind {
     Snapshot,
+    /// A paged code city, including its temporal comparison.
+    CodeWorld,
+    /// A historical file search or exact raw path lookup.
+    CodeSearch,
+    /// A verified path for software evolution playback.
+    CodePath,
     Inspector,
     Changes,
     /// Reads a bounded page from a selected commit's change hierarchy.
@@ -62,12 +72,16 @@ enum Lane {
     Inspect,
     History,
     Layout,
+    Code,
+    FileSearch,
 }
 
 impl TaskKind {
     fn lane(self) -> Lane {
         match self {
-            Self::Snapshot | Self::History | Self::Cache => Lane::History,
+            Self::Snapshot | Self::History | Self::Cache | Self::CodePath => Lane::History,
+            Self::CodeWorld => Lane::Code,
+            Self::CodeSearch => Lane::FileSearch,
             Self::Spatial | Self::Slice | Self::Highlight | Self::Related => Lane::Layout,
             _ => Lane::Inspect,
         }
@@ -77,6 +91,14 @@ impl TaskKind {
 /// Structured worker requests. Git paths and object IDs retain their original representation.
 pub enum Request {
     Open(PathBuf, usize),
+    /// Opens one exact code snapshot or compares two versions.
+    CodeWorld(CodeWorldQuery),
+    /// Finds historical files by path, extension and known size.
+    CodeSearch(CodeSearchQuery),
+    /// Locates an exact raw path and its directory page.
+    CodeLocate(ObjectId, Bytes),
+    /// Builds a sampled first-parent or explicit ancestor path.
+    CodePath(CodePathQuery),
     More(usize),
     Commit(ObjectId),
     Changes(Option<ObjectId>, ObjectId),
@@ -142,6 +164,9 @@ impl Request {
     /// Returns the cancellation slot for this query.
     pub fn kind(&self) -> TaskKind {
         match self {
+            Self::CodeWorld(_) => TaskKind::CodeWorld,
+            Self::CodeSearch(_) | Self::CodeLocate(..) => TaskKind::CodeSearch,
+            Self::CodePath(_) => TaskKind::CodePath,
             Self::Open(..) | Self::More(_) => TaskKind::Snapshot,
             Self::Commit(_) => TaskKind::Inspector,
             Self::Changes(..) => TaskKind::Changes,
@@ -171,6 +196,12 @@ pub struct Preview {
 /// Data returned on the main thread from a completed request.
 pub enum Payload {
     Snapshot(Arc<Snapshot>),
+    /// One directory page with spatial lots and exact comparison metadata.
+    CodeWorld(Box<CodeFrame>),
+    /// A page of matching historical paths and their city coordinates.
+    CodeSearch(CodeSearch),
+    /// Verified and optionally sampled ancestry in playback order.
+    CodePath(CodePath),
     Commit(Arc<Commit>),
     Diff(Arc<Diff>),
     /// Only the files and directory descriptors needed for the visible page.
@@ -242,7 +273,7 @@ pub struct TaskHub {
     snapshot: Option<Arc<Snapshot>>,
     scene: Option<Arc<SpatialScene>>,
     backlog: VecDeque<Job>,
-    caches: [Arc<Mutex<Cache>>; 3],
+    caches: [Arc<Mutex<Cache>>; 5],
     reclaimer: Reclaimer,
 }
 
@@ -257,7 +288,13 @@ impl TaskHub {
         let (reply, receive) = mpsc::channel();
         let mut senders = Vec::new();
         let mut workers = Vec::new();
-        for name in ["repoverse-inspect", "repoverse-history", "repoverse-layout"] {
+        for name in [
+            "repoverse-inspect",
+            "repoverse-history",
+            "repoverse-layout",
+            "repoverse-code",
+            "repoverse-file-search",
+        ] {
             let (send, jobs) = mpsc::sync_channel::<Job>(1);
             let worker = thread::Builder::new().name(name.into()).spawn(move || {
                 while let Ok(job) = jobs.recv() {
@@ -511,6 +548,7 @@ impl Drop for TaskHub {
 
 #[derive(Default)]
 struct Cache {
+    code: CodeCache,
     commits: VecDeque<(ObjectId, Arc<Commit>)>,
     inspection: InspectionCache,
     timeline: Option<(Weak<Snapshot>, Arc<Timeline>)>,
@@ -538,6 +576,20 @@ fn execute(job: &Job, cache: &mut Cache) -> Result<Payload> {
     progress(12);
     let result = match &job.request {
         Request::Open(..) => unreachable!(),
+        Request::CodeWorld(q) => Payload::CodeWorld(Box::new(cache.code.frame(
+            &repository,
+            q,
+            &snapshot.index,
+            cancel,
+            &progress,
+        )?)),
+        Request::CodeSearch(q) => Payload::CodeSearch(cache.code.search(&repository, q, cancel)?),
+        Request::CodeLocate(id, path) => {
+            Payload::CodeSearch(cache.code.locate(&repository, id, path, cancel)?)
+        }
+        Request::CodePath(q) => {
+            Payload::CodePath(code_world::build_path(snapshot, &repository, q, cancel)?)
+        }
         Request::More(limit) => Payload::Snapshot(Arc::new(snapshot.more(
             *limit,
             cancel.clone(),

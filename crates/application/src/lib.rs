@@ -1,5 +1,6 @@
 //! Desktop repository sessions and background queries without renderer types.
 
+pub mod code_world;
 mod comparison;
 mod index;
 mod inspection;

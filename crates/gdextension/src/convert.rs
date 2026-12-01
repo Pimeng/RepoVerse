@@ -10,6 +10,9 @@ use repoverse_core::{
 
 pub(crate) fn task_name(kind: TaskKind) -> &'static str {
     match kind {
+        TaskKind::CodeWorld => "code_world",
+        TaskKind::CodeSearch => "code_search",
+        TaskKind::CodePath => "code_path",
         TaskKind::Snapshot => "snapshot",
         TaskKind::Inspector => "inspector",
         TaskKind::Changes => "changes",
@@ -31,6 +34,9 @@ pub(crate) fn task_name(kind: TaskKind) -> &'static str {
 
 pub(crate) fn payload(payload: &Payload, session: Option<&Snapshot>) -> VarDictionary {
     match payload {
+        Payload::CodeWorld(frame) => crate::code_world::frame(frame),
+        Payload::CodeSearch(result) => crate::code_world::search(result),
+        Payload::CodePath(path) => crate::code_world::path(path),
         Payload::Snapshot(data) => snapshot(data),
         Payload::Commit(commit) => commit_data(commit, session),
         Payload::Diff(diff) => diff_data(diff),

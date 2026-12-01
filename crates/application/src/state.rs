@@ -11,6 +11,8 @@ pub enum View {
     Diff,
     /// Three-dimensional workspace using the same repository snapshot.
     Spatial,
+    /// Historical files and directories at a pinned commit.
+    CodeWorld,
 }
 
 /// Renderer-independent graph camera state.
