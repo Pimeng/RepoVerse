@@ -105,30 +105,39 @@ static func _before(a: Dictionary, b: Dictionary) -> bool:
 static func box_rows(world: Variant, box: Rect2, limit: int) -> PackedInt32Array:
 	var seen := {}
 	var candidates: Array[Dictionary] = []
+	var padded := box.grow(24.0)
 	for row: int in world._priority_rows:
-		_box_candidate(world, row, box, seen, candidates)
+		_box_candidate(world, row, padded, seen, candidates)
 	for row: int in world.edits.rows:
-		_box_candidate(world, row, box, seen, candidates)
+		_box_candidate(world, row, padded, seen, candidates)
 	if not world.edits.internal:
 		for index: int in world._detail_visible:
-			if world._detail.has(index):
-				for row: int in world._chunks[index].rows:
-					_box_candidate(world, row, box, seen, candidates)
+			if not world._detail.has(index):
+				continue
+			var chunk: Dictionary = world._chunks[index]
+			if _intersects_box(world.camera, chunk.bounds, padded):
+				for row: int in chunk.rows:
+					_box_candidate(world, row, padded, seen, candidates)
 		for index: int in world._overview_ids:
 			var row: int = world._overview_lookup[index]
 			if world._is_row_visible(row) and not _is_future(world, row):
 				var center: Vector3 = world._chunks[index].center
 				var point: Vector2 = world._project(center)
-				if point != world.NO_POINT and box.grow(24.0).has_point(point):
+				if point != world.NO_POINT and padded.has_point(point):
 					var depth: float = (world.camera.position - center).dot(world.camera.basis.z)
 					candidates.append({"row": -1, "screen": point, "depth": depth, "radius": 4.0 * world._node_size})
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.depth < b.depth)
+	# Each marker can occlude centers at most one cell away. Size cells to the
+	# actual markers so dense detail does not put dozens of small points in each bin.
+	var cell_size := 4.0
+	for item: Dictionary in candidates:
+		cell_size = maxf(cell_size, item.radius)
 	var front := {}
 	var selected := PackedInt32Array()
 	# Compare centers with nearer painted markers in neighbouring screen cells.
 	# This uses bounded detail/overlay rows and does not pick through an aggregate.
 	for item: Dictionary in candidates:
-		var cell := Vector2i(Vector2(item.screen) / 24.0)
+		var cell := Vector2i(Vector2(item.screen) / cell_size)
 		var occluded := false
 		for x in range(-1, 2):
 			for y in range(-1, 2):
@@ -150,13 +159,27 @@ static func box_rows(world: Variant, box: Rect2, limit: int) -> PackedInt32Array
 					break
 	return selected
 
-static func _box_candidate(world: Variant, row: int, box: Rect2, seen: Dictionary,
+# In front of the near plane, the projected corners bound the entire convex chunk.
+# Keep near-plane intersections for the point test. Edited rows were tested separately.
+static func _intersects_box(camera: Camera3D, bounds: AABB, padded: Rect2) -> bool:
+	var low := Vector2.INF
+	var high := -Vector2.INF
+	for i in 8:
+		var corner := bounds.get_endpoint(i)
+		if (camera.position - corner).dot(camera.basis.z) <= camera.near:
+			return true
+		var pixel := camera.unproject_position(corner)
+		low = low.min(pixel)
+		high = high.max(pixel)
+	return Rect2(low, high - low).grow(1.0).intersects(padded, true)
+
+static func _box_candidate(world: Variant, row: int, padded: Rect2, seen: Dictionary,
 		candidates: Array[Dictionary]) -> void:
 	if seen.has(row) or not world._is_row_visible(row) or _is_future(world, row):
 		return
 	seen[row] = true
 	var point: Vector2 = world.screen_position_for_row(row)
-	if point == world.NO_POINT or not box.grow(24.0).has_point(point):
+	if point == world.NO_POINT or not padded.has_point(point):
 		return
 	var depth: float = (world.camera.position - world.position_for_row(row)).dot(world.camera.basis.z)
 	var radius: float = 0.49 * clampf(world.size.y * 0.78 / maxf(1.0, depth), 4.7, 16.0) * world._node_size
