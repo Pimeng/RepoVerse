@@ -325,3 +325,38 @@ fn deepening_after_open_preserves_captured_playback_boundary_until_refresh() {
         Err(Error::InvalidInput(_))
     ));
 }
+
+#[test]
+fn exact_change_lookup_reports_truncation_instead_of_an_unchanged_path() {
+    let f = Fixture::new();
+    let blob = id(git(
+        &f.repo,
+        ["hash-object", "-w", "--stdin"],
+        Some(b"file"),
+    ));
+    let mut listing = Vec::new();
+    for i in 0..20_001 {
+        listing.extend_from_slice(format!("100644 blob {blob}\tf{i:05}\0").as_bytes());
+    }
+    let root = id(git(&f.repo, ["mktree", "-z"], Some(&listing)));
+    let rev = id(git(
+        &f.repo,
+        ["commit-tree", root.as_str(), "-m", "many additions"],
+        None,
+    ));
+    git(
+        &f.repo,
+        ["update-ref", "refs/heads/main", rev.as_str()],
+        None,
+    );
+    let mut hub = hub(&f);
+    let last = Request::InspectionFocus {
+        from: None,
+        to: rev,
+        path: Bytes::from(b"f20000".as_slice()),
+    };
+    assert!(matches!(
+        run(&mut hub, last),
+        Err(Error::LimitExceeded { limit: 20_000, .. })
+    ));
+}

@@ -151,6 +151,18 @@ fn inspection_pages_large_directories_and_keeps_the_real_parent_basis() {
     ));
 
     let chosen_path = Bytes::from(b"src/nested/file 128.txt".as_slice());
+    let unchanged = hub.submit(Request::InspectionFocus {
+        from: Some(root.clone()),
+        to: large.clone(),
+        path: Bytes::from(b"--literal path.txt".as_slice()),
+    });
+    let Payload::Inspection(empty) = result(&mut hub, unchanged).result.unwrap() else {
+        panic!("unchanged file");
+    };
+    assert_eq!(empty.file_count(), 129);
+    assert_eq!(empty.offset, None);
+    assert_eq!(empty.child_count, 0);
+    assert!(empty.children.is_empty());
     let focus = hub.submit(Request::InspectionFocus {
         from: Some(root.clone()),
         to: large.clone(),

@@ -170,14 +170,24 @@ fn page(
                 break;
             }
         }
-        let index = found.ok_or_else(|| Error::PathNotFound(directory.clone()))?;
+        if found.is_none() && summary.diff.changes.len() < summary.total {
+            let (resource, limit) = if summary.diff.changes.len() == FILE_LIMIT {
+                ("retained inspection changes", FILE_LIMIT)
+            } else {
+                ("retained inspection path bytes", PATH_BUDGET)
+            };
+            return Err(Error::LimitExceeded {
+                resource,
+                limit: limit as u64,
+            });
+        }
         return Ok(InspectionPage {
             from: key.0,
             to: key.1,
             directory,
             offset,
-            child_count: 1,
-            children: vec![InspectionEntry::File(index)],
+            child_count: usize::from(found.is_some()),
+            children: found.into_iter().map(InspectionEntry::File).collect(),
             summary,
         });
     };

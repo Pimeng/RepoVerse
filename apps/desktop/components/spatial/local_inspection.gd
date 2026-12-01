@@ -255,7 +255,7 @@ func use_page(data: Dictionary) -> void:
 		_add_page_prompt(parent, data.directory, next)
 	stats.text = UI.t("%d files  +%d  −%d  ◇ %d") % [data.count, data.added, data.deleted, data.binary]
 	stats.tooltip_text = stats.text
-	_show_hint(UI.t("No changes") if data.count == 0 else "")
+	_show_hint(UI.t("No changes") if data.count == 0 or (focus and data.entries.is_empty()) else "")
 	if data.retained < data.count:
 		_show_hint(UI.t("Showing %d of %d changed files within the inspection limit.") % [data.retained, data.count])
 	if is_instance_valid(isolated):
