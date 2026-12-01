@@ -92,6 +92,20 @@ func _run() -> void:
 	if not path.truncated or path.walked != 1 or path.stride != 3 or path.ids != PackedStringArray([tip]) or not space.player.caption.text.contains(space.player.UI.t("Limited range")):
 		_fail("limited ancestry playback failed to identify its exact sampled range")
 		return
+	space.player.path_requested.emit(PackedStringArray(), 8, 1)
+	if not await _wait(func() -> bool: return space.player.ids.size() == 2 and not space.player.waiting, "two-frame playback missing"):
+		return
+	var scrub_jobs := {}
+	space.player.snapshot_requested.connect(func(_id: String) -> void:
+		var frame := Engine.get_process_frames()
+		scrub_jobs[frame] = int(scrub_jobs.get(frame, 0)) + 1)
+	for value in [1, 0, 1]:
+		space.player.slider.value = value
+	if not await _wait(func() -> bool: return space.revision_id == tip and space.player.cursor == 1 and not space.player.waiting, "scrub lost its final commit"):
+		return
+	if scrub_jobs.size() != 1 or scrub_jobs.values()[0] != 1:
+		_fail("scrub submitted multiple snapshots for the same frame")
+		return
 	space.open_search("lib.rs")
 	if not await _wait(func() -> bool: return space.search.entries.size() == 1, "whole-tree search did not find nested file"):
 		return

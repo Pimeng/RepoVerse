@@ -6,6 +6,7 @@ signal path_requested(explicit: PackedStringArray, limit: int, stride: int)
 signal snapshot_requested(id: String)
 var ids := PackedStringArray()
 var cursor := -1
+var pending_seek := -1
 var direction := 1
 var playing := false
 var waiting := false
@@ -33,7 +34,10 @@ func _ready() -> void:
 	bar.add_child(play_button)
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.step = 1
-	slider.value_changed.connect(func(v: float) -> void: pause(); seek(int(v)))
+	slider.value_changed.connect(func(v: float) -> void:
+		pause()
+		pending_seek = int(v)
+		set_process(true))
 	bar.add_child(slider)
 	for rate in ["0.5×", "1×", "2×", "4×"]:
 		speed.add_item(rate)
@@ -129,6 +133,7 @@ func toggle() -> void:
 		_sync()
 
 func pause() -> void:
+	pending_seek = -1
 	playing = false
 	set_process(false)
 	if play_button:
@@ -143,6 +148,12 @@ func _sync() -> void:
 	slider.tooltip_text = ("%d / %d · %s" % [cursor + 1, ids.size(), ids[cursor]]) if cursor >= 0 else ""
 
 func _process(delta: float) -> void:
+	if pending_seek >= 0:
+		var target := pending_seek
+		pending_seek = -1
+		set_process(playing)
+		seek(target)
+		return
 	if waiting or not playing:
 		return
 	elapsed += delta
