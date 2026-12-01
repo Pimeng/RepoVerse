@@ -148,7 +148,7 @@ const WORDS := {
 }
 
 const CODE_WORDS := {
-	"Return to Code World": "返回代码世界", "Code World": "代码世界", "Enter Code World": "进入代码世界", "Versions…": "版本…", "Research": "研究记录",
+	"Text lines": "文本行数", "Return to Code World": "返回代码世界", "Code World": "代码世界", "Enter Code World": "进入代码世界", "Versions…": "版本…", "Research": "研究记录",
 	"Snapshot versions": "历史版本", "Historical snapshot": "历史快照", "Current directory": "当前目录",
 	"Comparison base": "比较基准", "Comparison base (optional)": "比较基准（可选）", "Target commit": "目标提交",
 	"Swap direction": "交换方向", "Return": "返回", "Saved to research": "已保存研究记录", "No saved files": "暂无文件记录",

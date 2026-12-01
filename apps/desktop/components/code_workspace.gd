@@ -88,13 +88,14 @@ func _ready() -> void:
 	city.research_requested.connect(_record)
 	city.search_requested.connect(open_search)
 	search.requested.connect(func(query: String, ext: String, lo: int, hi: int, at: int) -> void:
-		track("code_search", app.bridge.code_search(revision_id, query, ext, lo, hi, at)))
+		if can_use_displayed():
+			track("code_search", app.bridge.code_search(revision_id, query, ext, lo, hi, at)))
 	search.dismissed.connect(func() -> void: cancel("code_search"))
 	search.located.connect(func(hit: Dictionary) -> void:
-		pending_path = hit.path
-		load_view(revision_id, "", hit.directory, hit.offset))
+		load_view(revision_id, "", hit.directory, hit.offset, hit.path))
 	player.path_requested.connect(func(route: PackedStringArray, count: int, step: int) -> void:
-		track("code_path", app.bridge.code_path(revision_id, route, count, step)))
+		if can_use_displayed():
+			track("code_path", app.bridge.code_path(revision_id, route, count, step)))
 	player.snapshot_requested.connect(func(id: String) -> void: load_view(id, "", directory, 0))
 	preview.title = UI.t("File preview")
 	var contents := UI.column(6)
@@ -176,11 +177,15 @@ func _versions() -> void:
 	base.text = base_id
 	versions.popup_centered()
 
+func can_use_displayed() -> bool:
+	return active and not revision_id.is_empty() and not app.jobs.has("code_world")
+
 func open_search(query := "") -> void:
+	if not can_use_displayed():
+		return
 	player.pause()
-	if not revision_id.is_empty():
-		recall_path = PackedByteArray()
-		search.open(query)
+	recall_path = PackedByteArray()
+	search.open(query)
 
 func cancel(kind: String) -> void:
 	if app and app.jobs.has(kind):
@@ -195,10 +200,20 @@ func track(kind: String, id: int) -> bool:
 	problem(kind, UI.t("Commit hash or reference"))
 	return false
 
-func load_view(id: String, from: String, path: PackedByteArray, at: int) -> void:
+func load_view(id: String, from: String, path: PackedByteArray, at: int, focus := PackedByteArray(), observation := {}) -> void:
 	if id.is_empty():
 		return
 	cancel("code_search")
+	cancel("code_path")
+	recall_path = PackedByteArray()
+	pending_path = focus
+	restore_city = observation
+	if search.visible:
+		search.hide()
+	if preview.visible:
+		preview.hide()
+	if player.playing:
+		player.waiting = true
 	if resolving_diff:
 		cancel("inspection")
 		resolving_diff = false
@@ -234,10 +249,9 @@ func install(kind: String, result: Dictionary) -> void:
 				if result.entries.is_empty() or result.entries[0].path != path:
 					problem(kind, UI.t("File unavailable at this revision."))
 				else:
-					pending_path = path
 					var hit: Dictionary = result.entries[0]
-					load_view(result.commit, "", hit.directory, hit.offset)
-			else:
+					load_view(result.commit, "", hit.directory, hit.offset, path)
+			elif can_use_displayed() and search.visible and result.commit == revision_id:
 				search.install(result)
 		"code_path": player.install(result)
 		"preview":
@@ -265,6 +279,8 @@ func _find_entry(commit: String, path: PackedByteArray) -> Dictionary:
 	return {}
 
 func _preview(commit: String, path: PackedByteArray) -> void:
+	if not can_use_displayed():
+		return
 	player.pause()
 	var entry := _find_entry(commit, path)
 	if entry.is_empty():
@@ -278,6 +294,8 @@ func _preview(commit: String, path: PackedByteArray) -> void:
 		track("preview", app.bridge.preview(entry.root, entry.id, path))
 
 func _diff(from: String, to: String, old_path: PackedByteArray, new_path: PackedByteArray) -> void:
+	if not can_use_displayed():
+		return
 	player.pause()
 	if data.get("from", "").is_empty():
 		# The normal directory page has no change sides. Ask Git for the actual
@@ -291,6 +309,9 @@ func inspect_diff(result: Dictionary) -> void:
 	if not result.entries.is_empty():
 		var entry: Dictionary = result.entries[0]
 		open_diff(result.from, result.to, entry.get("old_bytes", PackedByteArray()), entry.get("new_bytes", PackedByteArray()))
+	else:
+		status.text = UI.t("No changes")
+		status.tooltip_text = result.from + " → " + result.to
 
 func open_diff(from: String, to: String, old_path: PackedByteArray, new_path: PackedByteArray) -> void:
 	app.pending_change = -1
@@ -298,6 +319,8 @@ func open_diff(from: String, to: String, old_path: PackedByteArray, new_path: Pa
 	app.diff.open_path(from, to, old_path, new_path)
 
 func _record(commit: String, path: PackedByteArray) -> void:
+	if not can_use_displayed():
+		return
 	var entry := _find_entry(commit, path)
 	if entry.is_empty():
 		return
@@ -328,6 +351,8 @@ func _research_menu() -> void:
 		popup.set_item_disabled(0, true)
 
 func _recall(index: int) -> void:
+	if not can_use_displayed():
+		return
 	var record: Dictionary = records[index]
 	player.pause()
 	# Locate the saved raw path even when a flat directory spans several pages.
@@ -344,6 +369,5 @@ func restore(state: Dictionary) -> void:
 		return
 	player.pause()
 	origin = state.get("origin", origin)
-	restore_city = state.get("city", {})
-	load_view(state.commit, state.get("from", ""), state.directory, state.offset)
+	load_view(state.commit, state.get("from", ""), state.directory, state.offset, PackedByteArray(), state.get("city", {}))
 

@@ -161,6 +161,8 @@ static func render_preview(target: CodeEdit, heading: Label, name_text: String, 
 	elif data.get("binary", false):
 		heading.text += "   ·   " + UI.t("Binary file")
 	else:
+		if data.has("lines"):
+			heading.text += "   ·   " + UI.t("Text lines") + " %d" % data.lines
 		target.syntax_highlighter = _highlighter(name_text.get_extension().to_lower())
 		target.text = data.get("text", "")
 

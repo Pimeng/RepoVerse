@@ -65,7 +65,14 @@ func _run() -> void:
 		_fail("Diff return did not restore Code World")
 		return
 	var src := "src".to_utf8_buffer()
+	space.player.path_requested.emit(PackedStringArray(), 8, 1)
+	var stale_path: int = app.jobs.code_path.id
 	space.load_view(first, "", src, 0)
+	app._on_event({"kind": "code_path", "id": stale_path, "ok": true,
+		"data": {"ids": PackedStringArray([first]), "walked": 1, "stride": 1, "truncated": false}})
+	if not space.player.ids.is_empty():
+		_fail("an earlier ancestry query replaced a manually requested version")
+		return
 	var obsolete: int = app.jobs.code_world.id
 	space.load_view(tip, "", PackedByteArray(), 0)
 	# Deliver a late success as the native worker could after the new request.

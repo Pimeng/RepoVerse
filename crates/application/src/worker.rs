@@ -189,8 +189,12 @@ impl Request {
 
 /// File size and optional content, after applying the preview limit.
 pub struct Preview {
+    /// Raw uncompressed blob length.
     pub size: u64,
+    /// Historical bytes, present only within the preview limit.
     pub content: Option<FileContent>,
+    /// LF-delimited lines in valid UTF-8 text without NUL, including a final unterminated line.
+    pub text_lines: Option<usize>,
 }
 
 /// Data returned on the main thread from a completed request.
@@ -732,7 +736,20 @@ fn execute(job: &Job, cache: &mut Cache) -> Result<Payload> {
             let content = (size <= 512 * 1024)
                 .then(|| repository.read_file(tree.as_str(), path.as_slice(), 512 * 1024))
                 .transpose()?;
-            Payload::Preview(Arc::new(Preview { size, content }))
+            let text_lines = content.as_ref().and_then(|file| {
+                let raw = file.content.as_slice();
+                if raw.contains(&0) {
+                    return None;
+                }
+                std::str::from_utf8(raw)
+                    .ok()
+                    .map(|text| text.lines().count())
+            });
+            Payload::Preview(Arc::new(Preview {
+                size,
+                content,
+                text_lines,
+            }))
         }
         Request::CheckRefs => Payload::RefsChanged(snapshot.refs_changed(&repository)?),
         Request::History { text, tip, offset } => {

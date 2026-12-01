@@ -313,6 +313,7 @@ fn pinned_history_survives_ref_changes_and_read_queries() {
         panic!("preview")
     };
     assert_eq!(preview.size, 7);
+    assert_eq!(preview.text_lines, Some(1));
     assert_eq!(
         preview.content.as_ref().unwrap().content.as_slice(),
         b"second\n"

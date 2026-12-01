@@ -76,9 +76,9 @@ pub(crate) fn payload(payload: &Payload, session: Option<&Snapshot>) -> VarDicti
             data.set("size", preview.size as i64);
             if let Some(content) = &preview.content {
                 let raw = content.content.as_slice();
-                let text = std::str::from_utf8(raw).is_ok() && !raw.contains(&0);
-                data.set("binary", !text);
-                if text {
+                data.set("binary", preview.text_lines.is_none());
+                if let Some(lines) = preview.text_lines {
+                    data.set("lines", lines as i64);
                     data.set("text", GString::from(&plain(raw, true)));
                 }
             } else {
@@ -589,24 +589,4 @@ pub(crate) fn bytes(bytes: &Bytes) -> GString {
     GString::from(&plain(bytes.as_slice(), false))
 }
 
-pub(crate) fn plain(raw: &[u8], multiline: bool) -> String {
-    let mut out = String::with_capacity(raw.len());
-    for chunk in raw.utf8_chunks() {
-        for ch in chunk.valid().chars() {
-            if matches!(ch, '\n' | '\r' | '\t') && multiline {
-                out.push(ch);
-            } else if ch.is_control()
-                || matches!(ch, '\u{061c}' | '\u{200e}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
-            {
-                out.extend(ch.escape_default());
-            } else {
-                out.push(ch);
-            }
-        }
-        for byte in chunk.invalid() {
-            use std::fmt::Write;
-            let _ = write!(out, "\\x{byte:02x}");
-        }
-    }
-    out
-}
+pub(crate) use repoverse_application::display_text as plain;
