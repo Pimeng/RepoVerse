@@ -1,6 +1,6 @@
 # RepoVerse
 
-RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面端 `v0.4.0-alpha` 可以在固定快照内搜索、回放和整理提交，从三维视图展开提交变化、比较版本，并把研究现场保存为本地工作区。Rust 核心库和 CLI 也可独立使用。
+RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面端 `v0.5.0-alpha` 支持从提交进入历史代码世界，浏览真实目录与文件，沿祖先路径回放软件演化，并对照两个版本的源码和补丁。Rust 核心库和 CLI 也可独立使用。
 
 ## 当前状态
 
@@ -9,15 +9,16 @@ RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面�
 | Git Core 与 CLI | 已实现引用、提交 DAG、历史树、对象预览及快照 Diff。支持普通仓库、bare 仓库、linked worktree、shallow clone 和 SHA-256 仓库。 |
 | 桌面浏览与播放 | 已实现共享提交选择的 2D 拓扑、3D Explorer、固定快照搜索、历史切片和双向播放。 |
 | 研究工作区 | 已实现三维选择与移动、分组、撤销、工作台、按需拆解提交、版本比较和本地保存。 |
-| Windows x64 桌面 | Phase 3 报告记录了便携包、独立启动和实际图形窗口的 2D、3D 及鼠标键盘验收。见 [GUI 验收](docs/phase-3-ux-audit.md)和[阶段报告](docs/phase-3-report.md)。 |
+| Code World | 目录区域与文件地块对应固定提交的 Git Tree，可搜索、框选、只读预览、保存研究记录，比较或播放指定版本。 |
+| Windows x64 桌面 | 提供独立便携包、校验文件及实机录屏。验收覆盖 2D、3D 和 Code World 入口。[GUI 验收](docs/phase-4-ux-audit.md) · [阶段报告](docs/phase-4-report.md) |
 | Linux 与 macOS 桌面 | 有原生库映射和导出预设，桌面图形、安装与分发仍待实机验证。 |
 | 实验评估 | gitoxide 后端有独立的兼容性与性能测量。产品继续使用系统 Git。见 [gitoxide 评估](docs/gitoxide-evaluation.md)。 |
 
-Phase 0 至 Phase 3 的交付范围与可追溯资料见[迭代沿革](docs/history.md)和 [CHANGELOG](CHANGELOG.md)。`v0.4.0-alpha` 对应桌面产品及其发布包。当前布局、应用和 GDExtension crate 为 `0.4.0-alpha`，核心、Git 后端与 CLI crate 为 `0.1.0`。
+Phase 0 至 Phase 4 的交付范围与可追溯资料见[迭代沿革](docs/history.md)和 [CHANGELOG](CHANGELOG.md)。`v0.5.0-alpha` 对应桌面产品及其发布包。当前布局、应用和 GDExtension crate 为 `0.5.0-alpha`，核心、Git 后端与 CLI crate 为 `0.1.0`。
 
 ## 桌面端
 
-Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[GitHub Releases](https://github.com/Pimeng/RepoVerse/releases)
+Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[下载 v0.5.0-alpha](https://github.com/Pimeng/RepoVerse/releases/tag/v0.5.0-alpha)
 
 从源码构建需要 Rust 1.88.0、PowerShell 7 和 Godot 4.6.3 stable。Windows 需要 MSVC 链接工具，导出时还需安装同版本 Godot 导出模板。将 `REPOVERSE_GODOT` 指向可执行文件，或把 `godot` 加入 `PATH`。
 
@@ -31,6 +32,10 @@ Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并�
 用 `Ctrl+O` 或拖入本地仓库目录开始。`Ctrl+F` 打开快照搜索，可按哈希、消息、作者、提交者、引用、日期和合并条件筛选。双击结果定位，`Ctrl+1` 与 `Ctrl+6` 切换二维和三维。双击节点靠近，Alt 加单击可在重叠目标之间切换。`Alt+Left` 与 `Alt+Right` 返回或前进。时间轴可切换拓扑顺序、作者或提交者日期，滚轮放大局部范围，中键拖动窗口。
 
 在三维视图中，`1`–`4` 切换 Navigate、Select、Move 和 Inspect。通过 **Arrange** 展开、固定、分组或隔离提交，通过 **Workbench** 提取选择、标记提交、比较两个版本并保存观察位置。`Ctrl+Z` 撤销工作区编辑，`Ctrl+Shift+Z` 或 `Ctrl+Y` 重做。
+
+在提交详情点击 **Enter Code World**，或用 `Ctrl+7` 进入当前提交的代码城市。双击目录下钻，双击文件查看当时的文本。`Ctrl+F` 搜索整个版本。**Versions…** 接受目标提交和可选基准，**Path…** 设置首父路径、显式父子路线和采样间隔。**Return** 恢复进入时的提交与相机。[代码世界操作与数据契约](docs/code-world.md)
+
+![Git 自身仓库的代码城市，目录与文件按真实历史树分区](docs/screenshots/phase-4/git-code-city.png)
 
 ![在三维视图展开选中的提交](docs/screenshots/phase-3/spread-preview.png)
 
@@ -87,13 +92,15 @@ repoverse diff . 'HEAD~1' HEAD --no-patch --format json
 
 ## 性能与限制
 
-Phase 3 的 Windows 11、RTX 5060 Ti、ANGLE D3D11 图形压力测试在专用 1440×900 视口中核对了 100,000 个独立提交节点、99,999 条父边、零标签及零聚合。同步开启时帧时间 P50 / P95 / P99 为 8.17 / 9.85 / 10.60 ms。相同压力场景的密集框选 P95 为约 1.11 秒。常规视口按空间块预算近景细节，远景使用聚合。实测和复现步骤见 [Phase 3 性能报告](docs/phase-3-performance.md)。
+Phase 3 的 Windows 11、RTX 5060 Ti、ANGLE D3D11 图形压力测试在专用 1440×900 视口中核对了 100,000 个独立提交节点、99,999 条父边、零标签及零聚合。同步开启时帧时间 P50 / P95 / P99 为 8.17 / 9.85 / 10.60 ms。Phase 4 加入分块预筛选后，相同框选区域仍选中 8,280 个提交，P95 从 1.11 秒降至 187 ms。常规视口按空间块预算近景细节，远景使用聚合。实测和复现步骤见 [Phase 3 基线](docs/phase-3-performance.md)和 [Phase 4 复测](docs/phase-4-performance.md)。
+
+Code World 按目录分页，每页最多 1,024 个地块。十万文件夹具的完整树与批量大小读取 P50 / P95 / P99 为 311 / 475 / 601 ms。真实显示数量、图形帧时间、搜索和版本切换分别记录在[代码世界性能报告](docs/phase-4-performance.md)。
 
 单个图形窗口最多容纳 100 万会话行，超出窗口的命中仍可用完整 ID 查询详情。工作区最多选择或加入 10,000 个提交，万对象编辑及撤销可产生约 0.15–0.23 秒的 P95 长帧。提交拆解、预览、Diff 和比较各有资源上限。仓库读取在本地离线完成，桌面预览展示纯文本或对象信息。桌面分发与实际图形验证目前以 Windows x64 为准。[已知边界](docs/phase-3-report.md#已知边界)
 
 ## 路线图
 
-近期工作侧重独立代码审查、平台验证与桌面交互性能。代码结构探索与演化分析属于后续 Phase 4。VR 为长期可选方向。见[路线图](docs/roadmap.md)。
+下一步关注跨平台图形验收、大目录搜索和编辑长帧。语义依赖分析保留为后续实验。见[路线图](docs/roadmap.md)。
 
 ## 开发
 

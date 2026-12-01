@@ -6,7 +6,8 @@
 | Phase 1 | `v0.2.0-alpha` | Desktop Repository Browser | [开发报告和截图](phase-1-report.md)、[Windows 2D 性能](performance.md)及[原始数据](benchmarks/windows.json)。 |
 | Phase 2 | `v0.3.0-alpha` | Spatial Repository Exploration | [开发与图形验收](phase-2-report.md)、[性能实测](phase-2-performance.md)、本地便携包和阶段性 Godot 项目副本。 |
 | Phase 2.5 | `v0.3.1-alpha` | Experience & Performance Update | [开发报告](phase-2.5-report.md)、[性能实测](phase-2.5-performance.md)、[GUI 验收](phase-2.5-ux-audit.md)、本地便携包和阶段性 Godot 项目副本。 |
-| Phase 3 | `v0.4.0-alpha` | Interactive Repository | 当前完整源码、[开发报告](phase-3-report.md)、[性能实测](phase-3-performance.md)、[GUI 验收](phase-3-ux-audit.md)及[发布说明](releases/v0.4.0-alpha.md)。 |
+| Phase 3 | `v0.4.0-alpha` | Interactive Repository | 首个公开源码基线、[开发报告](phase-3-report.md)、[性能实测](phase-3-performance.md)、[GUI 验收](phase-3-ux-audit.md)及[发布说明](releases/v0.4.0-alpha.md)。 |
+| Phase 4 | `v0.5.0-alpha` | Code World | 历史树、代码城市、演化路径和版本叠层。[阶段报告](phase-4-report.md)、[性能](phase-4-performance.md)及[实机验收](phase-4-ux-audit.md)。 |
 
 ## Git 历史边界
 
@@ -23,4 +24,11 @@
 
 两个副本的 `project.godot` 文件 SHA-256 分别为 `d07984d1a204e0a77f6bcf85cfd2392318013d1df1deda0bf6483fc965132e45`（Phase 2）和 `54a933af4d9f1c5256f1deca2acbc44ac2ff0f404409530468c6c72c450e803d`（Phase 2.5）。这些校验值仅标识各副本的项目配置文件。
 
-Phase 1 报告记录了便携包大小和 SHA-256，整理时未找到该 ZIP。Phase 2 和 Phase 2.5 的本地 Windows ZIP 仍在 `target/release/desktop`，实测 SHA-256 与各自报告一致。当前预发布使用 Phase 3 的完整源码和对应便携包。
+Phase 1 报告记录了便携包大小和 SHA-256，整理时未找到该 ZIP。Phase 2 和 Phase 2.5 的本地 Windows ZIP 仍在 `target/release/desktop`，实测 SHA-256 与各自报告一致。`v0.4.0-alpha` 使用 Phase 3 的完整源码和对应便携包。
+
+
+## Phase 4 开发记录
+
+以 `b5a1c9feada6118210405e9839590cdbaabb9945` 为父基线。桌面拆分见 `3dab7d9`，路径布局见 `840949b`，快照与批量 Git 查询见 `74677b4`，后台切换及播放见 `5b9544a`，渲染与历史叠层见 `b67b375`，桌面入口、播放和研究记录见 `e62b0b9`。性能原始数据按测量对象注明基线与范围。RepoVerse 的基线文件树用于自举验收，演化回归另有四提交夹具与公开项目历史。
+
+本阶段的完整源码以带注释的 `v0.5.0-alpha` 标签定位。Windows x64 便携包在独立临时目录通过了二维、三维提交与代码城市验收。ZIP、校验文件与 70 秒实际操作录屏由 [GitHub 预发布](https://github.com/Pimeng/RepoVerse/releases/tag/v0.5.0-alpha) 提供。[发布说明](releases/v0.5.0-alpha.md) · [便携包验收记录](benchmarks/windows-phase-4-portable.json)

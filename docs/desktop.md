@@ -76,6 +76,10 @@ $env:REPOVERSE_GODOT = (Get-Command godot).Source
 
 图形工具栏的专注模式可以强调单个提交、从引用可达的历史、祖先、后代或选中提交所在的空间块。在菜单中选择退出并返回即可恢复进入前的观察位置。设置菜单可调整快捷键，查看本地仓库索引的占用、清理缓存或重建。详见[交互设计](interaction-design.md)和[索引说明](repository-index.md)。
 
+## Code World
+
+在提交详情点击 **Enter Code World** 或按 `Ctrl+7`。双击目录进入子区域，使用上一级按钮回到父目录。双击文件读取当时的纯文本或对象信息，**Diff** 在对应提交和原始路径上打开补丁。用 **Path…** 选择首父路线或显式祖先，**Versions…** 设置版本比较，**Return** 恢复进入时的提交和相机。[代码城市、演化与比较操作](code-world.md)
+
 ## 播放历史
 
 - 时间轴上的游标表示已出现的事件数。拖动游标、跳到开头、单步前后移动或切换倒放均保留当前 Inspector 选择。
@@ -92,6 +96,6 @@ $env:REPOVERSE_GODOT = (Get-Command godot).Source
 ./scripts/desktop.ps1 -Action Verify -Repository (Resolve-Path .).Path
 ```
 
-Windows 输出位于 `target/release/desktop`。脚本把 `RepoVerse.exe`、原生 DLL 和第三方声明压缩成 ZIP，并生成同名 `.sha256`。Verify 会校验 SHA-256、归档结构及 EXE 文件版本，把产物解压到临时目录并用受限 PATH 打开同一测试仓库的 2D 与 3D 入口。运行 Verify 需指定至少有一个提交的本地仓库，建议选用隔离夹具。
+Windows 输出位于 `target/release/desktop`。脚本把 `RepoVerse.exe`、原生 DLL 和第三方声明压缩成 ZIP，并生成同名 `.sha256`。Verify 会校验 SHA-256、归档结构及 EXE 文件版本，把产物解压到临时目录并用受限 PATH 打开同一测试仓库的 2D 拓扑、3D 提交与 Code World 入口。运行 Verify 需指定至少有一个提交的本地仓库，建议选用隔离夹具。
 
 Linux x86_64 导出预设为 `-Preset Linux`，程序和 `librepoverse_gdextension.so` 同目录分发。macOS 使用 `-Preset macOS`，需要 Xcode 命令行工具和 Rust 的两个 Darwin 目标。脚本用 `lipo` 合并两种架构的 GDExtension。Linux 和 macOS 预设仍待对应系统进行 GUI 和便携分发验收。签名与公证属于后续分发流程。

@@ -1,6 +1,15 @@
 # 更新记录
 
-版本对应项目的迭代里程碑。当前发布以完整的 Phase 3 源码为基准。早期版本的报告、实测和局部项目副本见[迭代沿革](docs/history.md)。
+版本对应项目的迭代里程碑。Phase 4 在首个公开源码基线上按功能提交。早期版本的报告、实测和局部项目副本见[迭代沿革](docs/history.md)。
+
+## v0.5.0-alpha · Phase 4 · Code World
+
+- 新增独立的历史代码快照与 Code City 工作区。可从提交进入真实目录、选择和筛选文件、读取原始版本、保存带路径的研究记录，再返回原观察位置。
+- 支持经父边验证的演化路径、采样、双向播放和快速跳转。Temporal Layers 支持并排、覆盖、只看变化、按目录计数、交换方向和按原始路径打开 Git 补丁。
+- 目录读取和对象大小查询按批次运行。宽目录分页绘制，搜索覆盖整个版本，已知元数据与已绘制地块分别计数。
+- 拆分桌面外壳与 3D 分块裁剪，密集框选 P95 从 1,114 ms 降至 187 ms。保留历史版本、缓存边界和大对象限制的回归证据。
+
+[阶段报告](docs/phase-4-report.md) · [性能实测](docs/phase-4-performance.md) · [GUI 验收](docs/phase-4-ux-audit.md) · [技术债务](docs/phase-4-technical-debt.md) · [发布说明](docs/releases/v0.5.0-alpha.md)
 
 ## v0.4.0-alpha · Phase 3 · Interactive Repository
 
