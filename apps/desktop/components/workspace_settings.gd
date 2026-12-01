@@ -6,7 +6,8 @@ const SHORTCUTS := {"Open repository": KEY_MASK_CMD_OR_CTRL | KEY_O, "Search": K
 	"Toggle navigation": KEY_F6, "Toggle inspector": KEY_F7, "Play or pause": KEY_SPACE,
 	"Topology": KEY_MASK_CMD_OR_CTRL | KEY_1, "History": KEY_MASK_CMD_OR_CTRL | KEY_2,
 	"References": KEY_MASK_CMD_OR_CTRL | KEY_3, "Files": KEY_MASK_CMD_OR_CTRL | KEY_4,
-	"Diff": KEY_MASK_CMD_OR_CTRL | KEY_5, "3D Explorer": KEY_MASK_CMD_OR_CTRL | KEY_6}
+	"Diff": KEY_MASK_CMD_OR_CTRL | KEY_5, "3D Explorer": KEY_MASK_CMD_OR_CTRL | KEY_6,
+	"Code World": KEY_MASK_CMD_OR_CTRL | KEY_7}
 var app
 var bindings := SHORTCUTS.duplicate()
 var rows := {}
@@ -55,6 +56,9 @@ func handle(event: InputEventKey) -> bool:
 			"Toggle navigation": app.left.visible = not app.left.visible
 			"Toggle inspector": app.inspector.visible = not app.inspector.visible
 			"Play or pause":
+				if app.view == app.CODE_VIEW:
+					app.code_world.player.toggle()
+					return true
 				if app.view != app.SPATIAL_VIEW or app.spatial.world.camera.captured:
 					return false
 				app.spatial.player.toggle_play()

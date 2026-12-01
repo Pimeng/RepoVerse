@@ -2,12 +2,15 @@ extends PanelContainer
 
 const UI = preload("res://scripts/ui.gd")
 signal locate_commit(id: String)
+signal code_requested(id: String)
 signal browse_files(id: String)
 signal compare_requested(from: String, to: String)
 signal changed_file_requested(from: String, to: String, index: int)
 signal changes_requested(from: String, to: String)
 signal trace_requested(id: String)
 
+var stack: VBoxContainer
+var code_details: VBoxContainer
 var content: VBoxContainer
 var changes: ItemList
 var stats: Label
@@ -33,7 +36,13 @@ func _ready() -> void:
 	body.add_child(scroll)
 	content = UI.column(9)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(content)
+	stack = UI.column(0)
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(stack)
+	stack.add_child(content)
+	code_details = UI.column(9)
+	code_details.hide()
+	stack.add_child(code_details)
 	reset()
 
 func reset(message := "") -> void:
@@ -76,6 +85,7 @@ func show_commit(data: Dictionary) -> void:
 	actions.add_child(UI.button(UI.t("Copy hash"), func() -> void: DisplayServer.clipboard_set(commit_id)))
 	actions.add_child(UI.button(UI.t("Browse files"), func() -> void: browse_files.emit(commit_id)))
 	content.add_child(actions)
+	content.add_child(UI.button(UI.t("Enter Code World"), func() -> void: code_requested.emit(commit_id)))
 	var refs: PackedStringArray = data.get("refs", PackedStringArray())
 	if not refs.is_empty():
 		content.add_child(UI.wrap(UI.label("   ".join(refs), 12, UI.ACCENT)))
@@ -160,3 +170,40 @@ func show_changes(data: Dictionary) -> void:
 func changes_error(text: String) -> void:
 	if is_instance_valid(stats):
 		stats.text = text
+
+func show_code(active: bool) -> void:
+	content.visible = not active
+	code_details.visible = active
+	if not active:
+		UI.clear(code_details)
+
+func code_selection(data: Dictionary, item: Dictionary) -> void:
+	UI.clear(code_details)
+	if data.is_empty():
+		return
+	var old: bool = item.get("old", false)
+	var entry: Dictionary = item.get("entry", {})
+	var id: String = data.get("from", "") if old else data.commit
+	var name_text: String = item.get("label", UI.t("Historical snapshot"))
+	code_details.add_child(UI.wrap(UI.label(name_text, 19)))
+	if not item.is_empty():
+		var kind: String = item.kind
+		var bytes: int = entry.get("old_size" if old else "size", -1)
+		_code_field(UI.t("Entry kind"), kind)
+		_code_field(UI.t("Size"), String.humanize_size(bytes) if bytes >= 0 else UI.t("Unknown"))
+		_code_field(UI.t("Path"), entry.get("old_path_label" if old else "path_label", entry.path_label))
+		_code_field(UI.t("Object ID"), entry.get("old_id" if old else "id", ""))
+	else:
+		_code_field(UI.t("Current directory"), "%d %s · %d %s" % [data.file_count, UI.t("files"), data.directory_count, UI.t("directories")])
+		if data.get("comparison", false):
+			_code_field(UI.t("Changed files in subtree"), str(data.changed_files))
+	_code_field(UI.t("Commit"), id)
+	_code_field(UI.t("Root tree"), data.old_root if old else data.root)
+	if data.get("comparison", false):
+		_code_field(UI.t("Comparison base"), data.from)
+
+func _code_field(label: String, value: String) -> void:
+	code_details.add_child(UI.label(label, 12, UI.MUTED))
+	var text := UI.wrap(UI.label(value, 14))
+	text.tooltip_text = value
+	code_details.add_child(text)

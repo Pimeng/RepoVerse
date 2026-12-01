@@ -114,6 +114,7 @@ func capture() -> Dictionary:
 		"layout": explorer.layout_choice.selected, "spacing": explorer.spacing, "real": explorer.real_spacing,
 		"timeline": timeline if player.count_events() else {}, "slice": slice.capture(), "search": app.history.capture(),
 		"highlight": app.selected_reference, "trace": app.tracing, "focus": app.capture_focus(),
+		"code": app.code_world.capture() if app.view == app.CODE_VIEW else {},
 		"compare": parent, "diff_from": app.diff.from_field.text, "diff_to": app.diff.to_field.text}
 
 func restore(state: Dictionary) -> void:
@@ -127,6 +128,8 @@ func restore(state: Dictionary) -> void:
 	app.history.restore(state.search)
 	app._select(state.selection)
 	app._show_view(state.view)
+	if state.view == app.CODE_VIEW:
+		app.code_world.restore(state.get("code", {}))
 	app.graph.offset = Vector2(state.graph.x, state.graph.y)
 	app.graph.zoom = state.graph.z
 	app.graph._changed()

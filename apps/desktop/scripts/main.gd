@@ -11,7 +11,9 @@ const Diff = preload("res://components/diff.gd")
 const Spatial = preload("res://components/spatial/explorer.gd")
 const INITIAL_LIMIT := 100000
 const SPATIAL_VIEW := 5
-const VIEWS := ["Topology", "History", "References", "Files", "Diff", "3D Explorer"]
+const CODE_VIEW := 6
+const CodeWorkspace = preload("res://components/code_workspace.gd")
+const VIEWS := ["Topology", "History", "References", "Files", "Diff", "3D Explorer", "Code World"]
 
 signal repository_ready(data: Dictionary)
 signal selection_ready(data: Dictionary)
@@ -35,6 +37,8 @@ var history: History
 var refs: References
 var files: Files
 var diff: Diff
+var code_world: CodeWorkspace
+var diff_origin := SPATIAL_VIEW
 var spatial: Spatial
 var session := {}
 var selected := ""
@@ -47,6 +51,7 @@ var opened_at := 0
 var nonpersistent := false
 var smoke := false
 var smoke_spatial := false
+var smoke_code := false
 var reload_camera := false
 var pending_change := -1
 var picker: FileDialog
@@ -79,10 +84,11 @@ var spatial_active := false
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	nonpersistent = "--no-restore" in args or "--smoke" in args or "--smoke-spatial" in args
+	nonpersistent = "--no-restore" in args or "--smoke" in args or "--smoke-spatial" in args or "--smoke-code" in args
 	smoke = "--smoke" in args
 	smoke_spatial = "--smoke-spatial" in args
-	if smoke_spatial:
+	smoke_code = "--smoke-code" in args
+	if smoke_spatial or smoke_code:
 		get_tree().create_timer(35.0).timeout.connect(func() -> void: get_tree().quit(5))
 	var locale: String = config.read("language", "en") if not nonpersistent else "en"
 	TranslationServer.set_locale(locale if locale in ["en", "zh_CN"] else "en")
@@ -130,6 +136,8 @@ func _ready() -> void:
 	if supplied.is_empty():
 		supplied = _arg(args, "--smoke-spatial")
 	if supplied.is_empty():
+		supplied = _arg(args, "--smoke-code")
+	if supplied.is_empty():
 		supplied = _arg(args, "--open")
 	if supplied.is_empty() and not nonpersistent:
 		supplied = config.read("last", "")
@@ -166,6 +174,12 @@ func _connect_views() -> void:
 		if smoke:
 			print("RepoVerse smoke: %d real commits, first graph draw %.2f ms" % [session.count, duration / 1000.0])
 			get_tree().quit(0))
+	inspector.code_requested.connect(func(id: String) -> void:
+		if view == CODE_VIEW:
+			code_world.player.pause()
+			code_world.load_view(id, "", PackedByteArray(), 0)
+		else:
+			_show_view(CODE_VIEW))
 	inspector.locate_commit.connect(_navigate)
 	inspector.trace_requested.connect(_trace)
 	inspector.browse_files.connect(func(id: String) -> void: _show_view(3); files.open(id))
@@ -216,7 +230,7 @@ func _connect_views() -> void:
 		pending_change = -1
 		if not _track("diff", bridge.compare_path(from, to, old_path, new_path), UI.t("Loading…")):
 			diff.set_problem(UI.t("Commit hash or reference")))
-	diff.return_requested.connect(func() -> void: _show_view(SPATIAL_VIEW))
+	diff.return_requested.connect(func() -> void: _show_view(diff_origin))
 	spatial.bridge = bridge
 	spatial.layout_requested.connect(func(kind: int, real: bool, spacing: float) -> void:
 		journal.changed(UI.t("Layout"))
@@ -287,12 +301,22 @@ func _connect_views() -> void:
 			journal.changed(UI.t("Camera")))
 	focus_menu.changed.connect(func() -> void: journal.changed(UI.t("Focus mode")))
 	spatial.appearance_changed.connect(func() -> void:
+		code_world.city.set_appearance(spatial.options)
 		if not nonpersistent and config.read("appearance", {}) != spatial.options:
 			config.put("appearance", spatial.options.duplicate())
 			config.save())
 
 func _show_view(index: int) -> void:
 	var previous := view
+	var code_origin := {}
+	if index == CODE_VIEW and previous != index and not session.is_empty() and previous != 4 and not journal.restoring:
+		code_origin = capture_context()
+		journal.record(UI.t("Current position"))
+	if previous == CODE_VIEW and previous != index:
+		code_world.deactivate()
+	if index == 4 and previous != 4:
+		diff_origin = CODE_VIEW if previous == CODE_VIEW else SPATIAL_VIEW
+		diff.return_to_space.text = UI.t("Return to Code World") if diff_origin == CODE_VIEW else UI.t("Return to 3D")
 	if index != previous:
 		pending_location = {}
 	if previous == SPATIAL_VIEW and previous != index:
@@ -302,6 +326,7 @@ func _show_view(index: int) -> void:
 	if index != SPATIAL_VIEW:
 		spatial_active = false
 	view = index
+	inspector.show_code(index == CODE_VIEW)
 	if index == 0 or index == SPATIAL_VIEW:
 		preferred_graph = index
 	bridge.set_view(index)
@@ -332,7 +357,9 @@ func _show_view(index: int) -> void:
 				var row := bridge.locate(selected)
 				if row.y >= 0 and not Rect2(Vector2.ZERO, graph.size).has_point(graph._point(row.x, row.y)):
 					graph.locate(row)
-	if index == 1:
+	if index == CODE_VIEW and previous != index:
+		code_world.enter(code_origin, selected)
+	elif index == 1:
 		history.run()
 	elif index == 3 and files.revision.is_empty() and not selected.is_empty():
 		files.open(selected)
@@ -412,6 +439,7 @@ func close_repository() -> void:
 		config.save()
 
 func _reset_repository() -> void:
+	code_world.reset()
 	spatial.workbench.close_inventory()
 	journal.reset()
 	pending_location = {}
@@ -513,9 +541,21 @@ func _on_event(event: Dictionary) -> void:
 				selection_ready.emit(data)
 		"changes":
 			inspector.show_changes(data)
-		"inspection": spatial.local.use_page(data)
+		"inspection":
+			if code_world.resolving_diff:
+				code_world.inspect_diff(data)
+			else:
+				spatial.local.use_page(data)
 		"tree": files.show_tree(data)
-		"preview": files.show_preview(data)
+		"preview":
+			if code_world.active and code_world.preview.visible:
+				code_world.install(kind, data)
+			else:
+				files.show_preview(data)
+		"code_world", "code_search", "code_path":
+			code_world.install(kind, data)
+			if smoke_code and kind == "code_world":
+				_code_painted(data)
 		"diff":
 			diff.show_diff(data)
 			if pending_change >= 0:
@@ -549,6 +589,14 @@ func _on_event(event: Dictionary) -> void:
 				_refs_moved()
 	query_ready.emit(kind, data)
 
+func _code_painted(data: Dictionary) -> void:
+	await RenderingServer.frame_post_draw
+	if data.commit != selected or (data.total > 0 and code_world.city.scene.blocks.items.is_empty()):
+		get_tree().quit(6)
+		return
+	print("RepoVerse code smoke: %d directory entries at %s" % [data.total, data.commit])
+	get_tree().quit(0)
+
 func _show_snapshot(data: Dictionary) -> void:
 	var continued := not session.is_empty()
 	var location := pending_location
@@ -570,6 +618,7 @@ func _show_snapshot(data: Dictionary) -> void:
 	footer_repo.tooltip_text = "%s\n%d boundary parents" % [repo_path, data.missing]
 	feedback.text = ""
 	if not continued:
+		code_world.bind_repository(data)
 		var entries: Array = data.refs.duplicate()
 		if data.head_state == "detached":
 			entries.push_front({"name": "HEAD", "full": "HEAD", "target": data.head,
@@ -590,7 +639,7 @@ func _show_snapshot(data: Dictionary) -> void:
 		refresh_button.disabled = false
 		for i in [2]:
 			left.buttons[i].disabled = false
-		if smoke or smoke_spatial:
+		if smoke or smoke_spatial or smoke_code:
 			get_tree().quit(3)
 	else:
 		_show_welcome(false)
@@ -625,6 +674,8 @@ func _show_snapshot(data: Dictionary) -> void:
 	if not continued:
 		journal.record(UI.t("Open repository"))
 	repository_ready.emit(data)
+	if smoke_code and not continued and data.count > 0:
+		_show_view(CODE_VIEW)
 
 func _refs_moved() -> void:
 	banner.text = UI.t("References changed") + "  ·  ↻ " + UI.t("Refresh")
@@ -640,13 +691,24 @@ func _problem(kind: String, message: String) -> void:
 			else:
 				banner.text = message
 				banner.show()
-			if smoke or smoke_spatial:
+			if smoke or smoke_spatial or smoke_code:
 				get_tree().quit(4)
 		"inspector": inspector.reset(message)
 		"changes":
 			inspector.changes_error(message)
-		"inspection": spatial.local.show_error(message)
-		"preview", "tree": files.show_error(message)
+		"inspection":
+			if code_world.resolving_diff:
+				code_world.resolving_diff = false
+				code_world.problem(kind, message)
+			else:
+				spatial.local.show_error(message)
+		"preview":
+			if code_world.active and code_world.preview.visible:
+				code_world.problem(kind, message)
+			else:
+				files.show_error(message)
+		"tree": files.show_error(message)
+		"code_world", "code_search", "code_path": code_world.problem(kind, message)
 		"diff":
 			pending_change = -1
 			diff.set_problem(message)
@@ -761,6 +823,9 @@ func _trace(id: String, navigate := true) -> void:
 		_navigate(id)
 
 func _search() -> void:
+	if view == CODE_VIEW:
+		code_world.open_search()
+		return
 	if session.is_empty():
 		return
 	_show_view(1)

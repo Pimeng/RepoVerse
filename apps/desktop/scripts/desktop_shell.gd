@@ -119,6 +119,9 @@ static func build(app: Control) -> void:
 	app.spatial = Spatial.new()
 	app.spatial.persist_workspace = not app.nonpersistent
 	app._add_view(app.spatial, false)
+	app.code_world = preload("res://components/code_workspace.gd").new()
+	app.code_world.app = app
+	app._add_view(app.code_world, false)
 
 	var status := UI.row(12)
 	app.footer_repo = UI.clip(UI.label(UI.t("No active repository"), 12, UI.MUTED))

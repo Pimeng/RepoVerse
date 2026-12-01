@@ -1,7 +1,7 @@
 extends PanelContainer
 
 const UI = preload("res://scripts/ui.gd")
-const GLYPHS := ["⌘", "≡", "⑂", "▤", "±", "◇"]
+const GLYPHS := ["⌘", "≡", "⑂", "▤", "±", "◇", "▦"]
 
 signal view_requested(index: int)
 signal references_requested(kind: String)
@@ -18,7 +18,7 @@ func build(view_names: Array) -> void:
 	headings.append(UI.label(UI.t("Workspace"), 12, UI.QUIET))
 	nav.add_child(headings.back())
 	buttons.resize(names.size())
-	for index in [0, 5, 1, 2, 3, 4]:
+	for index in [0, 5, 6, 1, 2, 3, 4]:
 		var entry := UI.button("", view_requested.emit.bind(index))
 		entry.add_theme_stylebox_override("normal", UI.box(Color.TRANSPARENT, Color.TRANSPARENT, 5, 10))
 		entry.tooltip_text = UI.t(names[index])

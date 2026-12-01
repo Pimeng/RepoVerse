@@ -150,23 +150,28 @@ func show_tree(data: Dictionary) -> void:
 		restore_path.clear()
 
 func show_preview(data: Dictionary) -> void:
-	caption.text = "%s   ·   %s" % [filename, String.humanize_size(data.size)]
-	if file_kind == "symlink":
-		caption.text += "   ·   " + UI.t("Symbolic link")
+	render_preview(editor, caption, filename, file_kind, data)
+
+static func render_preview(target: CodeEdit, heading: Label, name_text: String, kind: String, data: Dictionary) -> void:
+	heading.text = "%s   ·   %s" % [name_text, String.humanize_size(data.size)]
+	if kind == "symlink":
+		heading.text += "   ·   " + UI.t("Symbolic link")
 	if data.get("limited", false):
-		caption.text += "   ·   " + UI.t("Preview exceeds 512 KiB.")
+		heading.text += "   ·   " + UI.t("Preview exceeds 512 KiB.")
 	elif data.get("binary", false):
-		caption.text += "   ·   " + UI.t("Binary file")
+		heading.text += "   ·   " + UI.t("Binary file")
 	else:
-		editor.syntax_highlighter = _highlighter(filename.get_extension().to_lower())
-		editor.text = data.get("text", "")
+		target.syntax_highlighter = _highlighter(name_text.get_extension().to_lower())
+		target.text = data.get("text", "")
 
 func show_error(message: String) -> void:
 	caption.text = message
 	caption.tooltip_text = message
 
-func _highlighter(extension: String) -> CodeHighlighter:
+static func _highlighter(extension: String) -> CodeHighlighter:
 	var code := CodeHighlighter.new()
+	code.function_color = UI.BLUE
+	code.member_variable_color = UI.TEXT
 	code.number_color = Color("#d8c294")
 	code.symbol_color = UI.MUTED
 	var words := ""

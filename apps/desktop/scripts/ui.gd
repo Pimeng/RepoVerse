@@ -147,11 +147,27 @@ const WORDS := {
 	"Path counts cover a bounded set of changed paths.": "路径统计覆盖的变更路径数量有上限。"
 }
 
+const CODE_WORDS := {
+	"Return to Code World": "返回代码世界", "Code World": "代码世界", "Enter Code World": "进入代码世界", "Versions…": "版本…", "Research": "研究记录",
+	"Snapshot versions": "历史版本", "Historical snapshot": "历史快照", "Current directory": "当前目录",
+	"Comparison base": "比较基准", "Comparison base (optional)": "比较基准（可选）", "Target commit": "目标提交",
+	"Swap direction": "交换方向", "Return": "返回", "Saved to research": "已保存研究记录", "No saved files": "暂无文件记录",
+	"Choose an ancestry path to start playback.": "选择祖先路径以开始播放。", "Evolution path": "演化路径", "Path…": "路径…",
+	"Reverse direction": "反向播放", "Stride": "采样间隔", "Snapshots": "快照", "Limited range": "已达到范围上限",
+	"Commit limit": "提交上限", "File preview": "文件预览", "Changed files in subtree": "子树内变化文件",
+	"Leave blank for first-parent history. For an explicit route, enter consecutive parent and child revisions, oldest first.": "留空时沿首父路径回溯。指定路径时，每行输入一个版本，从最早的祖先开始，相邻版本必须是父子关系。",
+	"Find files in snapshot": "在快照中查找文件", "Path contains": "路径包含", "Extension": "扩展名",
+	"Min bytes": "最少字节", "Max bytes": "最多字节", "Enter a nonnegative byte count.": "请输入非负字节数。",
+	"Maximum is below minimum.": "最大值小于最小值。", "Research records could not be read.": "无法读取研究记录。",
+	"File unavailable at this revision.": "此版本中的文件不可用。", "Entry kind": "条目类型", "Unknown": "未知",
+	"Size": "大小", "Path": "路径", "Object ID": "对象 ID", "Root tree": "根树", "files": "个文件", "directories": "个目录"
+}
+
 const WORKSPACE_WORDS = preload("res://scripts/workspace_words.gd")
 
 static func t(source: String) -> String:
 	if TranslationServer.get_locale().begins_with("zh"):
-		return WORKSPACE_WORDS.ZH.get(source, WORDS.get(source, source))
+		return CODE_WORDS.get(source, WORKSPACE_WORDS.ZH.get(source, WORDS.get(source, source)))
 	return source
 
 static func font(mono := false) -> Font:
