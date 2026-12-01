@@ -68,7 +68,8 @@ var _calendar: Dictionary = {}
 var _cycle_point := NO_POINT
 var _cycle_hit := {}
 var _label_count := 0
-var _coarse: Array[Dictionary] = []
+const LodIndex = preload("res://components/spatial/lod_index.gd")
+var lod_index := LodIndex.new()
 var _representatives := PackedInt32Array()
 var _pending := PackedInt32Array()
 var _dirty := false
@@ -164,7 +165,7 @@ func set_layout(data: Dictionary, preserve_camera := false) -> void:
 	_cycle_hit.clear()
 	_cycle_point = NO_POINT
 	_chunks = data.get("chunks", [])
-	_index_blocks()
+	lod_index.index_chunks(_chunks)
 	_bounds = data.get("bounds", AABB())
 	_flags = data.get("markers", PackedByteArray())
 	_ref_rows = data.get("references", PackedInt32Array())
@@ -591,12 +592,12 @@ func _update_lod() -> void:
 	var forward := -camera.transform.basis.z
 	var nearby: Array[Vector2] = []
 	var groups := PackedInt32Array()
-	for index in _visible_blocks(frustum, focal):
+	for index in lod_index.visible_blocks(camera, frustum, focal):
 		var chunk: Dictionary = _chunks[index]
 		var bounds: AABB = chunk.bounds
 		var depth := maxf(1.0, camera.position.distance_to(bounds.get_center()))
 		var margin := maxf(1.0, depth * 14.0 / maxf(1.0, focal))
-		if not _in_frustum(bounds, frustum, margin):
+		if not LodIndex.in_frustum(bounds, frustum, margin):
 			continue
 		var extent := bounds.size
 		var projected := Vector3(extent.x * sqrt(maxf(0.0, 1.0 - forward.x * forward.x)),
@@ -636,44 +637,18 @@ func _update_lod() -> void:
 	groups.sort()
 	_build_overview(groups)
 
-# Rust emits spatially adjacent leaf chunks consecutively. Cull whole runs
-# before evaluating their individual screen-space LOD or crossing-edge budget.
-func _index_blocks() -> void:
-	_coarse.clear()
-	for start in range(0, _chunks.size(), 32):
-		var end := mini(start + 32, _chunks.size())
-		var bounds: AABB = _chunks[start].bounds
-		var edges: AABB = _chunks[start].get("edge_bounds", bounds)
-		for i in range(start + 1, end):
-			bounds = bounds.merge(_chunks[i].bounds)
-			edges = edges.merge(_chunks[i].get("edge_bounds", _chunks[i].bounds))
-		_coarse.append({"start": start, "end": end, "bounds": bounds, "edges": edges})
-
-func _visible_blocks(planes: Array[Plane], focal: float, crossing := false) -> PackedInt32Array:
-	var result := PackedInt32Array()
-	for block in _coarse:
-		var bounds: AABB = block.edges if crossing else block.bounds
-		var depth := camera.position.distance_to(bounds.get_center()) + bounds.size.length() * 0.5
-		var margin := 2.0 if crossing else maxf(1.0, depth * 14.0 / maxf(1.0, focal))
-		if crossing and (bounds.position - camera.pivot).max(camera.pivot - bounds.end).max(Vector3.ZERO).length() >= camera.distance * 1.7:
-			continue
-		if _in_frustum(bounds, planes, margin):
-			for i in range(block.start, block.end):
-				result.append(i)
-	return result
-
 func _update_crossing(detail: Dictionary, planes: Array[Plane], focal: float) -> void:
 	# Source nodes can be behind the camera when a real long edge crosses
 	# the foreground. Reserve a small separate budget for those edge batches.
 	var choices: Array[Vector2] = []
 	if camera.distance < _bounds.size.length() * 0.55:
-		for index in _visible_blocks(planes, focal, true):
+		for index in lod_index.visible_blocks(camera, planes, focal, true):
 			var chunk: Dictionary = _chunks[index]
 			if detail.has(index) or chunk.edge_rows.is_empty() or not chunk.has("edge_bounds"):
 				continue
 			var bounds: AABB = chunk.edge_bounds
 			var gap := (bounds.position - camera.pivot).max(camera.pivot - bounds.end).max(Vector3.ZERO).length()
-			if gap < camera.distance * 1.7 and bounds.size.length() * focal > camera.distance * 22.0 and _in_frustum(bounds, planes, 2.0):
+			if gap < camera.distance * 1.7 and bounds.size.length() * focal > camera.distance * 22.0 and LodIndex.in_frustum(bounds, planes, 2.0):
 				choices.append(Vector2(gap, index))
 	choices.sort_custom(func(a: Vector2, b: Vector2) -> bool:
 		return a.x < b.x or is_equal_approx(a.x, b.x) and a.y < b.y)
@@ -688,15 +663,6 @@ func _update_crossing(detail: Dictionary, planes: Array[Plane], focal: float) ->
 		if not _crossing_wanted.has(index) and not detail.has(index):
 			_remove_batch(_crossing[index])
 			_crossing.erase(index)
-
-func _in_frustum(bounds: AABB, planes: Array[Plane], margin: float) -> bool:
-	var center := bounds.get_center()
-	var half := bounds.size * 0.5
-	for plane in planes:
-		var radius := plane.normal.abs().dot(half)
-		if plane.distance_to(center) > radius + margin:
-			return false
-	return true
 
 func _load_pending() -> void:
 	var start := Time.get_ticks_usec()

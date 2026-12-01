@@ -87,7 +87,7 @@ func _run() -> void:
 		record["small_count"] = app.session.count
 		app.close_repository()
 		var closed_at := Time.get_ticks_usec()
-		for target_ms: int in [300, 2000, 8000]:
+		for target_ms: int in [300, 2000, 8000, 30000]:
 			var remaining := float(closed_at + target_ms * 1000 - Time.get_ticks_usec()) / 1000000.0
 			if remaining > 0:
 				await create_timer(remaining).timeout
