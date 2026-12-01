@@ -7,6 +7,7 @@ use std::{
 
 use repoverse_core::{CommitGraph, ObjectId};
 
+pub mod city;
 pub mod spatial;
 
 /// A row and lane in the laid-out graph.
