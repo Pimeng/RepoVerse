@@ -1,6 +1,6 @@
 # 数据模型与 JSON
 
-桌面产品版本、CLI JSON 的 `schema_version`、应用索引格式与工作区保存格式分别演进。当前桌面产品为 `v0.5.0-alpha`。对象 ID 和原始 Git 路径字节用于跨查询定位，行号用于当前会话的拓扑、布局、搜索与播放。持久工作区通过完整对象 ID 将记录投影到新会话。索引格式见[仓库索引](repository-index.md)，保存格式见[本地空间工作区](#本地空间工作区)。
+桌面产品版本、CLI JSON 的 `schema_version`、应用索引格式与工作区保存格式分别演进。当前桌面产品为 `v0.6.0-alpha`。对象 ID 和原始 Git 路径字节用于跨查询定位，行号用于当前会话的拓扑、布局、搜索与播放。持久工作区通过完整对象 ID 将记录投影到新会话。索引格式见[仓库索引](repository-index.md)，保存格式见[本地空间工作区](#本地空间工作区)。
 
 所有 JSON 命令输出一行 UTF-8 JSON，封装格式为 `{"schema_version":1,"data":...}`。无结果的集合输出空数组。可选字段使用 JSON `null`，命令失败通过 stderr 和退出码表示。
 
@@ -69,7 +69,7 @@ CLI 沿用 `schema_version: 1`。桌面 GDExtension 使用原生 Godot 数据容
 
 ### 本地空间工作区
 
-工作区保存位于 Godot 用户数据目录下的 `spatial-workspaces/<sha256(repository)>.json`。外层 JSON 有整数 `schema_version`（目前为 `1`）、保存时的 `repository` 身份以及 `workspace`。`repository` 由快照的 `git_directory_key` 原始字节的 Base64、换行和对象格式组成。`git_directory_key` 来自 Git 返回的绝对 Git 目录。`workspace` 使用 Godot 4.6 的原生值 JSON 编码，可保留整型、向量、颜色和原始字节数组。解析时禁用带对象的转换。该文件服务于桌面端的现场恢复，独立于 CLI 的 JSON 契约。
+工作区保存位于 Godot 用户数据目录下的 `spatial-workspaces/<sha256(repository)>.json`。外层 JSON 有整数 `schema_version`、保存时的 `repository` 身份以及 `workspace`。读取支持 `1` 与 `2`，写入使用 `2`。`repository` 由快照的 `git_directory_key` 原始字节的 Base64、换行和对象格式组成。`git_directory_key` 来自 Git 返回的绝对 Git 目录。`workspace` 使用 Godot 4.6 的原生值 JSON 编码，可保留整型、向量、颜色和原始字节数组。解析时禁用带对象的转换。版本 `2` 加入 `research` 字段，保存书签、笔记和分析参数。该文件服务于桌面端的现场恢复，独立于 CLI 和研究交换文件的 JSON 契约。
 
 解码后的 `workspace` 包含 `active`、`layout` 和 `spaces`。`spaces` 使用用户提供的名称作为键，空名表示主仓库空间。`layout` 是当前的布局配置作用域。内部每个空间包含以下状态。
 
@@ -117,3 +117,17 @@ CLI 沿用 `schema_version: 1`。桌面 GDExtension 使用原生 Godot 数据容
 **查找与播放。** 搜索返回 `commit`、`root`、`offset`、`total`、`more` 与命中列表，每项的 `directory` 和 `offset` 可直接定位到城市页。`full_tree` 为真时，`file_count` 和 `directory_count` 计算整棵树。精确查找未建立整树索引时只检查父目录，此时两项计数仅涵盖该级直接子条目。播放结果 `ids` 按从旧到新排列，`walked` 是采样前路径内的提交数，`stride` 为步长，`truncated` 表示因长度限制截短了首父路径。路径保留两端，采样间隔两端之间的差异仍由真实 Git 树计算。预览回复对可显示的文本包含 `lines`，按 LF 分隔的逻辑行数计。二进制和超限时该字段缺席。
 
 **本地研究。** `user://code-research/<sha256(repository)>.json` 沿用版本 1 本地保存封装与 48 MiB 上限。`repository` 身份与空间工作区相同。解码后的 `workspace.records[]` 项含 `type = historical_entry`、Git 条目种类 `kind`、完整 `commit` 与 `object`、字节数组 `path` 及显示名 `display`。记录提交时按版本与原始路径去重。打开时重新核对该提交的对应路径，不能访问时保留已有记录。[工作区操作](code-world.md) · [布局定义](code-world-layout.md)
+
+### 历史分析
+
+| 桥接请求 | 结果与范围 |
+| --- | --- |
+| `file_lifecycle(commit, path)` | `file_lifecycle`。指定快照的文件轨迹，`events` 按首父从新到旧。`selected` 保留锚点路径与对象信息。 |
+| `lifecycle_preview(commit, blob, path)` | `lifecycle_preview`。单个历史版本的按需预览，负载与 Files 的 `preview` 相同，取消槽独立。 |
+| `repository_analytics(commit, directory, offset, limit, days, start, end)` | `repository_analytics`。目录页条目按原始字节排序。`days` 为 0 表示全部范围，正数表示锚点之前的 UTC 天数，−1 表示用含端点的自定义 Unix 时间。每页最多 1,024 项。 |
+
+共同的 `coverage` 记录 `tree`、`format`、`snapshot_time`、`start` 与 `end`、`traversal = first_parent`、`time_field = committer`、`merges`、`renames` 和 `copies`。`newest` 和 `oldest` 为完整对象 ID，`scanned` 与 `scanned_changes` 是被消费的比较和变化数。`boundary` 可为 `root`、`shallow`、`missing`、`commit_limit`、`change_limit` 或 `event_limit`。只有真实根可与空树比较。`renames_limited` 报告 Git 相似度检测限制，`complete` 同时考虑边界和检测限制。`cache_hits`、`git_batches`、`cache_bytes` 与 `reused` 描述缓存和批量 Diff 活动。
+
+生命周期事件包含完整 `commit` 和 `parent`、`subject`、`time`、`author`、`committer` 及两侧邮箱。`kind` 可为 `created`、`modified`、`renamed`、`copied`、`deleted`、`recreated`、`type_changed` 或 `discontinuous`。`episode` 从当前片段的 0 开始。`old_path`、`new_path` 保存原始字节，`old_blob`、`new_blob` 保存两侧对象全长 ID。`added`、`deleted`、`old_size`、`new_size` 和 `similarity` 在未知或不可用时为 `null`。
+
+分析页的 `entries` 提供 `path`、`directory`、`changes`、`recent`、`added`、`deleted`、`authors`、`bytes`、`created`、`files`、`average`、角色身份列表和 `commits`。可用零值用 0 表示，未知用 `null`。目录指标汇总当前快照中的文件，唯一身份从文件身份集合求并集。`contributors` 与 `committers` 分别按原始姓名和邮箱聚合，列表各返回至多 300 人，`author_count` 和 `committer_count` 传递原始总量。角色记录带有已观察的提交与路径总数、原始路径和提交的有限样本。研究交换数据见[格式说明](research-exchange.md)。

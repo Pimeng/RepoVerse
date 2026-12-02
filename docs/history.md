@@ -8,10 +8,18 @@
 | Phase 2.5 | `v0.3.1-alpha` | Experience & Performance Update | [开发报告](phase-2.5-report.md)、[性能实测](phase-2.5-performance.md)、[GUI 验收](phase-2.5-ux-audit.md)、本地便携包和阶段性 Godot 项目副本。 |
 | Phase 3 | `v0.4.0-alpha` | Interactive Repository | 首个公开源码基线、[开发报告](phase-3-report.md)、[性能实测](phase-3-performance.md)、[GUI 验收](phase-3-ux-audit.md)及[发布说明](releases/v0.4.0-alpha.md)。 |
 | Phase 4 | `v0.5.0-alpha` | Code World | 历史树、代码城市、演化路径和版本叠层。[阶段报告](phase-4-report.md)、[性能](phase-4-performance.md)及[实机验收](phase-4-ux-audit.md)。 |
+| Phase 5.1 | `v0.5.1-alpha` | Desktop Visual System | [视觉审查](phase-5.1-ui-audit.md)及[预发布](https://github.com/Pimeng/RepoVerse/releases/tag/v0.5.1-alpha)。 |
+| Phase 5.2 | `v0.6.0-alpha` | Exploration & Knowledge | [阶段报告](phase-5.2-report.md)、[性能](phase-5.2-performance.md)及[实机验收](phase-5.2-ux-audit.md)。 |
 
 ## Phase 5.1 · v0.5.1-alpha
 
 本轮的基线为 v0.5.0-alpha（92d41a93b4711da5475a6e1c3f85d36fcaae04e3）。相同的合成 Git 仓库分别在两个版本的真实窗口中渲染。Windows 便携包来自本地 `v0.5.1-alpha` 源码和现有 Rust 工作区。50 秒录屏截自最终校验包的鼠标与键盘操作。源码 Smoke、图形回归与独立解压验证均已重跑。[视觉审查和截图](phase-5.1-ui-audit.md) · [版本与验收记录](releases/v0.5.1-alpha.md)
+
+公开标签保留了原提交 `975cba430dc1cf81a96de074fc37a9bc85dc5e46`，`main` 快进合并。Linux、Windows、macOS 的 Rust CI 和 Windows Godot Smoke 均通过。发布前在独立解压目录重新验证了 ZIP，GitHub 附件的 SHA-256 与本地校验文件一致。[标签 CI](https://github.com/Pimeng/RepoVerse/actions/runs/46850745521) · [GitHub 预发布](https://github.com/Pimeng/RepoVerse/releases/tag/v0.5.1-alpha)
+
+## Phase 5.2 · v0.6.0-alpha
+
+本轮从已发布的 `v0.5.1-alpha` 继续开发。变更分为批量 Git 查询、文件追踪与仓库聚合、桌面交互、研究记录和发布验证。夹具来源、测量环境和覆盖边界见阶段资料。[阶段报告](phase-5.2-report.md) · [性能](phase-5.2-performance.md) · [图形验收](phase-5.2-ux-audit.md)
 
 ## Git 历史边界
 

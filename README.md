@@ -1,6 +1,6 @@
 # RepoVerse
 
-RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面端 `v0.5.1-alpha` 提供统一的深色工作区，可以阅读提交关系、进入历史代码城市、沿祖先路径回放，并对照两个版本的源码和补丁。Rust 核心库和 CLI 也可独立使用。
+RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面端 `v0.6.0-alpha` 支持查看一个文件的生命周期、按历史变更和贡献者活动着色代码城市，以及保存和交换可恢复的研究记录。Rust 核心库和 CLI 也可独立使用。
 
 ## 当前状态
 
@@ -8,17 +8,17 @@ RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面�
 | --- | --- |
 | Git Core 与 CLI | 已实现引用、提交 DAG、历史树、对象预览及快照 Diff。支持普通仓库、bare 仓库、linked worktree、shallow clone 和 SHA-256 仓库。 |
 | 桌面浏览与播放 | 已实现共享提交选择的 2D 拓扑、3D Explorer、固定快照搜索、历史切片和双向播放。 |
-| 研究工作区 | 已实现三维选择与移动、分组、撤销、工作台、按需拆解提交、版本比较和本地保存。 |
-| Code World | 目录区域与文件地块对应固定提交的 Git Tree，可搜索、框选、只读预览、保存研究记录，比较或播放指定版本。 |
-| Windows x64 桌面 | 提供独立便携包、校验文件及实机录屏。验收覆盖 2D、3D 和 Code World 入口。[改版前后对照](docs/phase-5.1-ui-audit.md) · [版本说明](docs/releases/v0.5.1-alpha.md) |
+| 研究工作区 | 三维工作台、可恢复的书签、关联笔记和已保存分析共用本地工作区。研究记录可预览后导出和导入。 |
+| Code World | 目录和文件对应固定提交的 Git 树。支持历史搜索、原始路径对比、文件生命周期和可切换的变更及贡献者指标。 |
+| Windows x64 桌面 | 便携包、SHA-256 校验文件和操作录屏通过 GitHub 预发布提供。[开发与验证](docs/phase-5.2-report.md) |
 | Linux 与 macOS 桌面 | 有原生库映射和导出预设，桌面图形、安装与分发仍待实机验证。 |
 | 实验评估 | gitoxide 后端有独立的兼容性与性能测量。产品继续使用系统 Git。见 [gitoxide 评估](docs/gitoxide-evaluation.md)。 |
 
-Phase 0 至 Phase 5.1 的交付范围与可追溯资料见[迭代沿革](docs/history.md)和 [CHANGELOG](CHANGELOG.md)。`v0.5.1-alpha` 对应桌面产品及其发布包。当前布局、应用和 GDExtension crate 为 `0.5.0-alpha`，核心、Git 后端与 CLI crate 为 `0.1.0`。
+Phase 0 至 Phase 5.2 的交付范围与可追溯资料见[迭代沿革](docs/history.md)和 [CHANGELOG](CHANGELOG.md)。产品和便携包使用独立的桌面版本号。
 
 ## 桌面端
 
-Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[v0.5.1-alpha 本地便携包与验证](docs/releases/v0.5.1-alpha.md) · [已公开的历史版本](https://github.com/Pimeng/RepoVerse/releases)
+Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[GitHub 预发布](https://github.com/Pimeng/RepoVerse/releases)
 
 从源码构建需要 Rust 1.88.0、PowerShell 7 和 Godot 4.6.3 stable。Windows 需要 MSVC 链接工具，导出时还需安装同版本 Godot 导出模板。将 `REPOVERSE_GODOT` 指向可执行文件，或把 `godot` 加入 `PATH`。
 
@@ -34,6 +34,10 @@ Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并�
 在三维视图中，`1`–`4` 切换 Navigate、Select、Move 和 Inspect。通过 **Arrange** 展开、固定、分组或隔离提交，通过 **Workbench** 提取选择、标记提交、比较两个版本并保存观察位置。`Ctrl+Z` 撤销工作区编辑，`Ctrl+Shift+Z` 或 `Ctrl+Y` 重做。
 
 在提交详情点击 **Code World**，或用 `Ctrl+7` 进入当前提交的代码城市。双击目录下钻，双击文件查看当时的文本。`Ctrl+F` 搜索整个版本。**Versions…** 接受目标提交和可选基准，**Path…** 设置首父路径、显式父子路线和采样间隔。顶部的返回箭头恢复进入时的提交与相机。[代码世界操作与数据契约](docs/code-world.md)
+
+在代码城市、文件树、版本比较或代码搜索中选中文件可打开生命周期。用时间窗口和事件类型筛选路径变化，从任一事件打开历史源码、Diff 或提交。代码城市的分析面板可切换修改次数、最近变更、增删行、作者数量和快照大小，并按目录下钻。在历史视图可单独打开贡献者活动。[文件生命周期](docs/file-lifecycle.md) · [仓库分析](docs/repository-analytics.md)
+
+通过仓库菜单进入研究记录库，可保存当前观察位置，关联提交和历史文件，保存分析参数，或导入导出 `.repoview`。选择本地仓库后，可预览交换文件引用的对象状态。[探索记录库](docs/exploration-library.md) · [研究交换](docs/research-exchange.md)
 
 ![Git 自身仓库的代码城市，目录与文件按真实历史树分区](docs/screenshots/phase-5.1/git-city.png)
 
