@@ -209,7 +209,7 @@ impl Scan<'_> {
 fn batch_key(scope: &AnalysisScope, git_version: &str, edges: &[HistoryComparison]) -> [u8; 32] {
     let mut digest = Sha256::new();
     for field in [
-        b"repoverse-first-parent-raw-numstat-v1".as_slice(),
+        b"repoverse-first-parent-raw-numstat-v2".as_slice(),
         scope.git_dir.as_slice(),
         scope.object_format.as_bytes(),
         scope.commit.as_str().as_bytes(),

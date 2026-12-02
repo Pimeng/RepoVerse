@@ -164,6 +164,31 @@ fn lifecycle_follows_git_renames_and_separates_deleted_episodes_and_duplicate_bl
 }
 
 #[test]
+fn git_copy_links_a_source_without_merging_lifecycles() {
+    let f = Fixture::new();
+    let source = b"one\ntwo\nthree\nfour\nfive\n";
+    fs::write(f.repo.join("source"), source).unwrap();
+    let root = commit(&f, "source", 1700000000, "one@fixture");
+    fs::write(f.repo.join("copy"), source).unwrap();
+    fs::write(
+        f.repo.join("source"),
+        [source.as_slice(), b"six\n"].concat(),
+    )
+    .unwrap();
+    let tip = commit(&f, "copy and change source", 1700000010, "two@fixture");
+    let mut hub = hub(&f, &f.repo);
+    let copy = lifecycle(&mut hub, &tip, b"copy");
+    assert_eq!(copy.events.len(), 1);
+    let event = &copy.events[0];
+    assert_eq!(event.kind, LifecycleKind::Copied);
+    assert_eq!(event.similarity, Some(100));
+    assert_eq!(event.parent.as_ref(), Some(&root));
+    assert_eq!(event.old.as_ref().unwrap().path.as_slice(), b"source");
+    assert_eq!(event.new.as_ref().unwrap().path.as_slice(), b"copy");
+    assert_eq!(lifecycle(&mut hub, &tip, b"source").events.len(), 2);
+}
+
+#[test]
 fn metrics_use_selected_commit_time_and_deduplicate_people_across_directories() {
     let f = Fixture::new();
     fs::create_dir_all(f.repo.join("src/sub")).unwrap();

@@ -52,6 +52,7 @@ fn coverage(scope: &AnalysisScope, coverage: &AnalysisCoverage) -> VarDictionary
     data.set("traversal", "first_parent");
     data.set("merges", true);
     data.set("renames", scope.renames);
+    data.set("copies", scope.renames);
     data.set("renames_limited", coverage.rename_detection_limited);
     data.set("scanned", coverage.scanned as i64);
     data.set("scanned_changes", coverage.scanned_changes as i64);
@@ -108,6 +109,7 @@ fn lifecycle_event(event: &LifecycleEvent) -> VarDictionary {
             LifecycleKind::Discontinuous => "discontinuous",
             LifecycleKind::Modified => "modified",
             LifecycleKind::Renamed => "renamed",
+            LifecycleKind::Copied => "copied",
             LifecycleKind::Deleted => "deleted",
             LifecycleKind::TypeChanged => "type_changed",
         },
@@ -115,6 +117,7 @@ fn lifecycle_event(event: &LifecycleEvent) -> VarDictionary {
     row.set("episode", event.episode as i64);
     row.set("added", number(event.added));
     row.set("deleted", number(event.deleted));
+    row.set("similarity", optional(event.similarity.map(i64::from)));
     write_side(&mut row, "old", event.old.as_ref());
     write_side(&mut row, "new", event.new.as_ref());
     row

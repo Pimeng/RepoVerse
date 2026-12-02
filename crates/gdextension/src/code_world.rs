@@ -109,6 +109,7 @@ pub(crate) fn frame(frame: &CodeFrame) -> VarDictionary {
                     Some(ChangeKind::Modified) => "modified",
                     Some(ChangeKind::TypeChanged) => "type_changed",
                     Some(ChangeKind::Renamed) => "renamed",
+                    Some(ChangeKind::Copied) => "copied",
                 },
             );
             row.set("changes", item.changes as i64);

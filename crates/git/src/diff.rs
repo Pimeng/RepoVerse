@@ -121,7 +121,7 @@ pub(crate) fn parse_summary_fields<'a>(
         });
     }
 
-    // Both formats use original path bytes, including both names for renames.
+    // Both formats use original path bytes, including both names for renames and copies.
     // Borrow the paths from the raw records while matching the numstat records.
     let index = changes
         .iter()
@@ -169,16 +169,20 @@ pub(crate) fn parse_raw<'a>(
         b"D" => (ChangeKind::Deleted, None, old_path),
         b"M" => (ChangeKind::Modified, None, old_path),
         b"T" => (ChangeKind::TypeChanged, None, old_path),
-        [b'R', score @ ..] => {
+        [relation @ (b'R' | b'C'), score @ ..] => {
             let score = text(score)?
                 .parse::<u8>()
                 .ok()
                 .filter(|&score| score <= 100)
-                .ok_or_else(|| Error::InvalidData("invalid rename similarity".into()))?;
+                .ok_or_else(|| Error::InvalidData("invalid path similarity".into()))?;
             (
-                ChangeKind::Renamed,
+                if *relation == b'R' {
+                    ChangeKind::Renamed
+                } else {
+                    ChangeKind::Copied
+                },
                 Some(score),
-                required(fields.next(), "rename destination")?,
+                required(fields.next(), "rename or copy destination")?,
             )
         }
         _ => return Err(Error::InvalidData("unknown raw diff status".into())),
@@ -213,7 +217,10 @@ fn path_key(change: &FileChange) -> Result<PathKey<'_>> {
     let old = change.old.as_ref().map(|side| side.path.as_slice());
     let new = change.new.as_ref().map(|side| side.path.as_slice());
     let path = required(new.or(old), "change path")?;
-    Ok((old.filter(|_| change.kind == ChangeKind::Renamed), path))
+    Ok((
+        old.filter(|_| matches!(change.kind, ChangeKind::Renamed | ChangeKind::Copied)),
+        path,
+    ))
 }
 
 struct Stats {

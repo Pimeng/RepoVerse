@@ -205,9 +205,10 @@ impl Data {
                     history.birth = match change.kind {
                         ChangeKind::Added if time <= end => Birth::Added(time),
                         ChangeKind::Added => Birth::Unknown,
-                        ChangeKind::Renamed | ChangeKind::TypeChanged | ChangeKind::Deleted => {
-                            Birth::Unknown
-                        }
+                        ChangeKind::Renamed
+                        | ChangeKind::Copied
+                        | ChangeKind::TypeChanged
+                        | ChangeKind::Deleted => Birth::Unknown,
                         ChangeKind::Modified => Birth::Unresolved,
                     };
                 }
@@ -500,7 +501,11 @@ struct Person {
 impl Person {
     fn record(&mut self, change: &FileChange) {
         self.lines.record(change);
-        for side in change.old.iter().chain(change.new.iter()) {
+        let old = change
+            .old
+            .as_ref()
+            .filter(|_| change.kind != ChangeKind::Copied);
+        for side in old.into_iter().chain(change.new.iter()) {
             if self.files.insert(side.path.clone()) && self.paths.len() < EXAMPLES {
                 self.paths.push(side.path.clone());
             }

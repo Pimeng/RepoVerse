@@ -183,6 +183,8 @@ pub enum ChangeKind {
     Deleted,
     Modified,
     Renamed,
+    /// Git identified the new path as a possible copy of a previous path.
+    Copied,
     TypeChanged,
 }
 

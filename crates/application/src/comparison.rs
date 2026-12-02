@@ -104,7 +104,7 @@ pub(crate) fn compare_commits(
             cancel.check()?;
         }
         match change.kind {
-            ChangeKind::Added => stats.added += 1,
+            ChangeKind::Added | ChangeKind::Copied => stats.added += 1,
             ChangeKind::Deleted => stats.deleted += 1,
             ChangeKind::Modified => stats.modified += 1,
             ChangeKind::Renamed => stats.renamed += 1,

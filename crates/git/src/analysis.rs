@@ -87,8 +87,9 @@ impl GitRepository {
     /// cannot silently become a comparison against the empty tree. Attributes are read
     /// from the selected `attribute_source` commit. The command uses a private metadata
     /// view of the same object store so worktree files and local Git configuration do
-    /// not affect the result. A rename policy requests Git similarity detection and
-    /// never infers copies. Binary line counts remain unknown when Git reports a dash.
+    /// not affect the result. A rename policy requests bounded Git similarity detection
+    /// for renames and copies from eligible changed sources. Binary line counts remain
+    /// unknown when Git reports a dash.
     pub fn history_changes(
         &self,
         attribute_source: &ObjectId,
@@ -146,7 +147,7 @@ impl GitRepository {
         let attributes = format!("--attr-source={attribute_source}");
         let order_file = format!("diff.orderFile={NULL_DEVICE}");
         let rename_policy = if renames {
-            "--find-renames=50%"
+            "--find-copies=50%"
         } else {
             "--no-renames"
         };

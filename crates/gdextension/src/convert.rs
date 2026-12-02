@@ -564,6 +564,7 @@ pub(crate) fn change_data(change: &FileChange, line: Option<usize>) -> VarDictio
             ChangeKind::Deleted => "D",
             ChangeKind::Modified => "M",
             ChangeKind::Renamed => "R",
+            ChangeKind::Copied => "C",
             ChangeKind::TypeChanged => "T",
         },
     );

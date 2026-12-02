@@ -43,6 +43,8 @@ pub enum LifecycleKind {
     Modified,
     /// Git detected a rename across this edge.
     Renamed,
+    /// Git associates the addition with a possible source in the prior tree.
+    Copied,
     /// The old version was removed on this edge.
     Deleted,
     /// Git reports a different tree entry type at the same path.
@@ -73,6 +75,8 @@ pub struct LifecycleEvent {
     pub added: Option<u64>,
     /// Deleted lines from Git numstat, absent for binary or unknown data.
     pub deleted: Option<u64>,
+    /// Git's similarity percentage for an explicitly detected rename or copy.
+    pub similarity: Option<u8>,
     /// Episode number, starting at zero for the selected version.
     pub episode: usize,
 }
@@ -185,6 +189,12 @@ impl Trace {
                 self.beginning = Some(self.events.len());
                 LifecycleKind::Created
             }
+            ChangeKind::Copied => {
+                // Copy detection relates versions without making the source path
+                // an earlier occupant of the selected destination path.
+                self.live = false;
+                LifecycleKind::Copied
+            }
             ChangeKind::Deleted => LifecycleKind::Deleted,
             ChangeKind::Modified => LifecycleKind::Modified,
             ChangeKind::TypeChanged => LifecycleKind::TypeChanged,
@@ -207,6 +217,7 @@ impl Trace {
             new: change.new.map(side),
             added: change.additions,
             deleted: change.deletions,
+            similarity: change.similarity,
             episode: self.episode,
         });
     }

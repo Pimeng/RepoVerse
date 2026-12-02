@@ -54,6 +54,7 @@ fn batched_edges_preserve_merge_base_raw_renames_and_committed_binary_attributes
     let data = blob(dir, b"first\nsecond\n");
     let text = blob(dir, b"text\n");
     let updated = blob(dir, b"new text\n");
+    let branch_file = blob(dir, b"independent branch entry\n");
     let attrs = blob(dir, b"forced.bin -diff\n");
     let root_tree = tree(
         dir,
@@ -79,7 +80,7 @@ fn batched_edges_preserve_merge_base_raw_renames_and_committed_binary_attributes
             (&data, old_path),
             (&data, same),
             (&updated, b"forced.bin"),
-            (&text, b"side.txt"),
+            (&branch_file, b"side.txt"),
             (&attrs, b".gitattributes"),
         ],
     );
@@ -89,7 +90,7 @@ fn batched_edges_preserve_merge_base_raw_renames_and_committed_binary_attributes
             (&data, new_path),
             (&data, same),
             (&updated, b"forced.bin"),
-            (&text, b"side.txt"),
+            (&branch_file, b"side.txt"),
             (&attrs, b".gitattributes"),
         ],
     );
