@@ -438,13 +438,18 @@ impl IndexLocation {
         (Sha256::digest(&raw)[..] == hash).then_some(raw)
     }
 
-    pub(crate) fn save_analysis(&self, key: &[u8; 32], raw: &[u8]) {
+    pub(crate) fn save_analysis(&self, key: &[u8; 32], raw: &[u8], cancel: &Cancellation) {
         const MAX_CACHED_BATCH: usize = 4 * 1024 * 1024;
-        if raw.len() > MAX_CACHED_BATCH {
+        if raw.len() > MAX_CACHED_BATCH || cancel.is_canceled() {
             return;
         }
         let index = self.open();
         let Some(db) = index.db.as_ref() else { return };
+        // Check again under the lease so a canceled scan cannot write an old
+        // batch after another worker successfully clears the database.
+        if cancel.is_canceled() {
+            return;
+        }
         let _ = db.connection.execute_batch(
             "CREATE TABLE IF NOT EXISTS analysis_batches(
                 key BLOB PRIMARY KEY, raw BLOB NOT NULL, checksum BLOB NOT NULL

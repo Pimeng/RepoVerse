@@ -200,7 +200,7 @@ impl Scan<'_> {
         self.cancel.check()?;
         coverage.rename_detection_limited |= batch.rename_detection_limited;
         if !batch.rename_detection_limited {
-            index.save_analysis(&key, &batch.raw);
+            index.save_analysis(&key, &batch.raw, self.cancel);
         }
         Ok(batch.comparisons)
     }
