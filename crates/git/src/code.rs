@@ -12,7 +12,7 @@ use crate::{
 const MAX_ENTRIES: u64 = 1_000_000;
 const PATH_LIMIT: u64 = 64 * 1024;
 
-fn valid_path(path: &[u8]) -> bool {
+pub(crate) fn valid_path(path: &[u8]) -> bool {
     !path.contains(&0)
         && path
             .split(|&b| b == b'/')
@@ -240,6 +240,27 @@ impl GitRepository {
     /// Returns a newest-first sequence along recorded first-parent ancestry. The start
     /// commit is included, and shallow history stops at its locally available boundary.
     pub fn first_parent_path(&self, start: &ObjectId, limit: usize) -> Result<Vec<ObjectId>> {
+        self.walk_first_parent(start, limit, false)
+    }
+
+    /// Returns the exact newest-first first-parent path subject to the commit limit.
+    ///
+    /// This walk stops at the first shallow or unavailable parent. The last readable
+    /// commit's raw parent list distinguishes a missing ancestor from a true root.
+    pub fn analysis_first_parent_path(
+        &self,
+        start: &ObjectId,
+        limit: usize,
+    ) -> Result<Vec<ObjectId>> {
+        self.walk_first_parent(start, limit, true)
+    }
+
+    fn walk_first_parent(
+        &self,
+        start: &ObjectId,
+        limit: usize,
+        allow_missing: bool,
+    ) -> Result<Vec<ObjectId>> {
         self.require_full_id(start)?;
         check_limit(limit as u64, MAX_ENTRIES, "code playback commits")?;
         if limit == 0 {
@@ -249,11 +270,16 @@ impl GitRepository {
         }
         let count = format!("--max-count={limit}");
         let width = start.as_str().len();
+        let mut args = vec!["rev-list", "--first-parent", &count];
+        if allow_missing {
+            args.push("--missing=allow-any");
+        }
+        args.extend([start.as_str(), "--"]);
         let ids = self
             .git
             .run(
                 "read first-parent path",
-                &["rev-list", "--first-parent", &count, start.as_str(), "--"],
+                &args,
                 Input::None,
                 &[],
                 move |mut pipes| {

@@ -2,6 +2,7 @@ use std::{
     collections::BTreeMap,
     fs,
     path::{self, Path},
+    sync::{Arc, OnceLock},
 };
 
 use repoverse_core::{
@@ -11,7 +12,9 @@ use repoverse_core::{
 };
 
 use crate::{
-    Cancellation, SnapshotHistory, batch, diff, history,
+    Cancellation, SnapshotHistory,
+    analysis::ObjectView,
+    batch, diff, history,
     process::{Git, METADATA_LIMIT, RECORD_LIMIT, oid, one_line, os_path, text},
     tree,
 };
@@ -23,8 +26,9 @@ pub struct GitRepository {
     pub(crate) git_dir: Bytes,
     pub(crate) common_dir: Bytes,
     pub(crate) work_tree: Option<Bytes>,
+    pub(crate) analysis_view: Arc<OnceLock<ObjectView>>,
     is_bare: bool,
-    object_format: String,
+    pub(crate) object_format: String,
 }
 
 impl GitRepository {
@@ -93,6 +97,7 @@ impl GitRepository {
             git_dir: Bytes::from(git_dir),
             common_dir: Bytes::from(common_dir),
             work_tree,
+            analysis_view: Arc::default(),
             is_bare,
             object_format,
         })

@@ -1,4 +1,4 @@
-use std::{collections::HashMap, ffi::OsStr};
+use std::{collections::HashMap, ffi::OsStr, iter::Peekable};
 
 use repoverse_core::{
     Bytes, ChangeKind, CodeChange, Diff, DiffOptions, DiffSide, EntryKind, Error, FileChange,
@@ -96,11 +96,20 @@ pub(crate) fn compare(
 
 fn parse_summary(bytes: &[u8]) -> Result<Vec<FileChange>> {
     let mut fields = nul_fields(bytes)?.peekable();
+    let changes = parse_summary_fields(&mut fields)?;
+    if fields.next().is_some() {
+        return Err(Error::InvalidData("unexpected diff summary record".into()));
+    }
+    Ok(changes)
+}
+
+pub(crate) fn parse_summary_fields<'a>(
+    fields: &mut Peekable<impl Iterator<Item = &'a [u8]>>,
+) -> Result<Vec<FileChange>> {
     let mut changes = Vec::new();
-    while fields.peek().is_some_and(|line| line.starts_with(b":")) {
-        let raw = required(fields.next(), "raw diff record")?;
+    while let Some(raw) = fields.next_if(|line| line.starts_with(b":")) {
         check_limit(changes.len() as u64 + 1, 1_000_000, "diff entries")?;
-        let change = parse_raw(raw, &mut fields)?;
+        let change = parse_raw(raw, fields)?;
         changes.push(FileChange {
             kind: change.kind,
             old: change.old,
@@ -122,8 +131,8 @@ fn parse_summary(bytes: &[u8]) -> Result<Vec<FileChange>> {
     let mut stats = (0..changes.len())
         .map(|_| None)
         .collect::<Vec<Option<Stats>>>();
-    while let Some(line) = fields.next() {
-        let (key, counts) = parse_stat(line, &mut fields)?;
+    while let Some(line) = fields.next_if(|line| line.contains(&b'\t')) {
+        let (key, counts) = parse_stat(line, fields)?;
         let &index = index
             .get(&key)
             .ok_or_else(|| Error::InvalidData("numstat has no matching change".into()))?;

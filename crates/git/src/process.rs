@@ -53,6 +53,7 @@ impl Cancellation {
 enum Location {
     Discover(PathBuf),
     GitDir(PathBuf),
+    ObjectView { git_dir: PathBuf, objects: PathBuf },
 }
 
 #[derive(Clone)]
@@ -76,6 +77,7 @@ pub(crate) struct Pipes {
 pub(crate) struct Output<T> {
     pub value: T,
     pub code: i32,
+    pub stderr: Vec<u8>,
 }
 
 impl Git {
@@ -104,6 +106,11 @@ impl Git {
 
     pub fn pin(mut self, path: PathBuf) -> Self {
         self.location = Location::GitDir(path);
+        self
+    }
+
+    pub fn object_view(mut self, git_dir: PathBuf, objects: PathBuf) -> Self {
+        self.location = Location::ObjectView { git_dir, objects };
         self
     }
 
@@ -155,6 +162,12 @@ impl Git {
             }
             Location::GitDir(path) => {
                 command.arg("--git-dir").arg(path);
+            }
+            Location::ObjectView { git_dir, objects } => {
+                command
+                    .arg("--git-dir")
+                    .arg(git_dir)
+                    .env("GIT_OBJECT_DIRECTORY", objects);
             }
         }
         command
@@ -262,6 +275,7 @@ impl Git {
         Ok(Output {
             value,
             code: code.unwrap_or(0),
+            stderr,
         })
     }
 }

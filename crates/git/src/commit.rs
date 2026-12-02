@@ -23,20 +23,26 @@ pub(crate) fn summary(id: ObjectId, raw: &[u8]) -> Result<(GraphNode, CommitSumm
             unix_seconds = signature(value)?.1.unix_seconds;
         }
     }
-    let subject = message
-        .split(|byte| *byte == b'\n')
-        .next()
-        .unwrap_or_default();
     Ok((
         node,
         CommitSummary {
-            subject: clipped(subject, 240),
+            subject: subject(message),
             author,
             author_email,
             author_unix_seconds,
             unix_seconds,
         },
     ))
+}
+
+pub(crate) fn subject(message: &[u8]) -> Bytes {
+    clipped(
+        message
+            .split(|&byte| byte == b'\n')
+            .next()
+            .unwrap_or_default(),
+        240,
+    )
 }
 
 fn clipped(bytes: &[u8], limit: usize) -> Bytes {
