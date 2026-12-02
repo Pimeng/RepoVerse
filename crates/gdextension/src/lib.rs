@@ -2,6 +2,7 @@
 
 mod code_world;
 mod convert;
+mod historical;
 mod patch;
 mod spatial;
 mod workspace_geometry;
@@ -9,6 +10,7 @@ mod workspace_geometry;
 use std::path::PathBuf;
 
 use godot::prelude::*;
+use repoverse_application::analysis::{AnalysisRange, AnalyticsQuery, LifecycleQuery};
 use repoverse_application::{
     AppState, Payload, RelatedDirection, Request, TaskHub, TaskKind, View, Viewport,
 };
@@ -280,6 +282,60 @@ impl RepositoryBridge {
     }
 
     #[func]
+    fn file_lifecycle(&mut self, commit: GString, path: PackedByteArray) -> i64 {
+        let Some(commit) = self.resolve(&commit) else {
+            return 0;
+        };
+        self.submit(Request::FileLifecycle(LifecycleQuery {
+            commit,
+            path: Bytes::from(path.as_slice()),
+        }))
+    }
+
+    #[func]
+    fn lifecycle_preview(&mut self, commit: GString, blob: GString, path: PackedByteArray) -> i64 {
+        let (Some(tree), Some(id)) = (self.resolve(&commit), self.resolve(&blob)) else {
+            return 0;
+        };
+        self.submit(Request::LifecyclePreview {
+            tree,
+            id,
+            path: Bytes::from(path.as_slice()),
+        })
+    }
+
+    #[func]
+    #[allow(clippy::too_many_arguments)] // GDScript supplies one exact scope and page in one request.
+    fn repository_analytics(
+        &mut self,
+        commit: GString,
+        directory: PackedByteArray,
+        offset: i64,
+        limit: i64,
+        days: i64,
+        start: i64,
+        end: i64,
+    ) -> i64 {
+        let Some(commit) = self.resolve(&commit) else {
+            return 0;
+        };
+        let range = match days {
+            -1 => AnalysisRange::Custom { start, end },
+            0 => AnalysisRange::All,
+            1..=365_000 => AnalysisRange::Days(days as u32),
+            _ => return 0,
+        };
+        self.submit(Request::RepositoryAnalytics(AnalyticsQuery {
+            commit,
+            directory: Bytes::from(directory.as_slice()),
+            offset: offset.max(0) as usize,
+            limit: limit.clamp(1, repoverse_application::code_world::CITY_PAGE_SIZE as i64)
+                as usize,
+            range,
+        }))
+    }
+
+    #[func]
     fn history(&mut self, text: GString, tip: GString, offset: i64) -> i64 {
         let Some(tip) = self.optional_revision(&tip) else {
             return 0;
@@ -373,6 +429,9 @@ impl RepositoryBridge {
             "code_world" => TaskKind::CodeWorld,
             "code_search" => TaskKind::CodeSearch,
             "code_path" => TaskKind::CodePath,
+            "file_lifecycle" => TaskKind::FileLifecycle,
+            "lifecycle_preview" => TaskKind::LifecyclePreview,
+            "repository_analytics" => TaskKind::RepositoryAnalytics,
             "changes" => TaskKind::Changes,
             "inspection" => TaskKind::Inspection,
             "tree" => TaskKind::Tree,

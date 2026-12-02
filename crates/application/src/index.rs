@@ -417,6 +417,46 @@ impl Index {
     }
 }
 impl IndexLocation {
+    pub(crate) fn analysis_bytes(&self) -> u64 {
+        self.file
+            .as_ref()
+            .and_then(|file| fs::metadata(file).ok())
+            .map_or(0, |meta| meta.len())
+    }
+
+    pub(crate) fn read_analysis(&self, key: &[u8; 32]) -> Option<Vec<u8>> {
+        let index = self.open();
+        let db = index.db.as_ref()?;
+        let (raw, hash): (Vec<u8>, Vec<u8>) = db
+            .connection
+            .query_row(
+                "SELECT raw, checksum FROM analysis_batches WHERE key=?",
+                [key.as_slice()],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .ok()?;
+        (Sha256::digest(&raw)[..] == hash).then_some(raw)
+    }
+
+    pub(crate) fn save_analysis(&self, key: &[u8; 32], raw: &[u8]) {
+        const MAX_CACHED_BATCH: usize = 4 * 1024 * 1024;
+        if raw.len() > MAX_CACHED_BATCH {
+            return;
+        }
+        let index = self.open();
+        let Some(db) = index.db.as_ref() else { return };
+        let _ = db.connection.execute_batch(
+            "CREATE TABLE IF NOT EXISTS analysis_batches(
+                key BLOB PRIMARY KEY, raw BLOB NOT NULL, checksum BLOB NOT NULL
+            ) WITHOUT ROWID",
+        );
+        let hash = Sha256::digest(raw);
+        let _ = db.connection.execute(
+            "INSERT OR REPLACE INTO analysis_batches VALUES(?,?,?)",
+            params![key.as_slice(), raw, &hash[..]],
+        );
+    }
+
     /// Immutable length metadata for changed blob sides. An unavailable cache always falls back to Git.
     pub(crate) fn blob_metrics(
         &self,

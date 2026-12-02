@@ -13,6 +13,9 @@ pub(crate) fn task_name(kind: TaskKind) -> &'static str {
         TaskKind::CodeWorld => "code_world",
         TaskKind::CodeSearch => "code_search",
         TaskKind::CodePath => "code_path",
+        TaskKind::FileLifecycle => "file_lifecycle",
+        TaskKind::LifecyclePreview => "lifecycle_preview",
+        TaskKind::RepositoryAnalytics => "repository_analytics",
         TaskKind::Snapshot => "snapshot",
         TaskKind::Inspector => "inspector",
         TaskKind::Changes => "changes",
@@ -37,6 +40,8 @@ pub(crate) fn payload(payload: &Payload, session: Option<&Snapshot>) -> VarDicti
         Payload::CodeWorld(frame) => crate::code_world::frame(frame),
         Payload::CodeSearch(result) => crate::code_world::search(result),
         Payload::CodePath(path) => crate::code_world::path(path),
+        Payload::FileLifecycle(result) => crate::historical::lifecycle(result),
+        Payload::RepositoryAnalytics(page) => crate::historical::analytics(page),
         Payload::Snapshot(data) => snapshot(data),
         Payload::Commit(commit) => commit_data(commit, session),
         Payload::Diff(diff) => diff_data(diff),
@@ -202,6 +207,14 @@ fn snapshot(snapshot: &Snapshot) -> VarDictionary {
     data.set(
         "git_directory_key",
         PackedByteArray::from(snapshot.info.git_dir.as_slice()),
+    );
+    data.set(
+        "research_roots",
+        std::iter::once(&snapshot.info.git_dir)
+            .chain(std::iter::once(&snapshot.info.common_dir))
+            .chain(snapshot.info.work_tree.iter())
+            .map(|path| PackedByteArray::from(path.as_slice()))
+            .collect::<Array<PackedByteArray>>(),
     );
     data.set(
         "path",

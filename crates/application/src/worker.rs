@@ -22,6 +22,9 @@ use crate::code_world::{
 use crate::{
     CommitComparison, RelatedCommits, RelatedDirection, SliceQuery, SliceResult, Snapshot,
     SpatialOptions, SpatialScene, Timeline,
+    analysis::{
+        self, AnalyticsCache, AnalyticsPage, AnalyticsQuery, Lifecycle, LifecycleQuery, Scan,
+    },
     comparison::compare_commits,
     index::IndexStatus,
     inspection::{InspectionCache, InspectionKey, InspectionPage, validate_path},
@@ -43,6 +46,12 @@ pub enum TaskKind {
     CodeSearch,
     /// A verified path for software evolution playback.
     CodePath,
+    /// First-parent history of one exact file.
+    FileLifecycle,
+    /// Independently browsable version of a lifecycle event.
+    LifecyclePreview,
+    /// Directory and contributor analytics for a pinned version.
+    RepositoryAnalytics,
     Inspector,
     Changes,
     /// Reads a bounded page from a selected commit's change hierarchy.
@@ -74,6 +83,7 @@ enum Lane {
     Layout,
     Code,
     FileSearch,
+    Analysis,
 }
 
 impl TaskKind {
@@ -82,6 +92,7 @@ impl TaskKind {
             Self::Snapshot | Self::History | Self::Cache | Self::CodePath => Lane::History,
             Self::CodeWorld => Lane::Code,
             Self::CodeSearch => Lane::FileSearch,
+            Self::FileLifecycle | Self::RepositoryAnalytics => Lane::Analysis,
             Self::Spatial | Self::Slice | Self::Highlight | Self::Related => Lane::Layout,
             _ => Lane::Inspect,
         }
@@ -99,6 +110,19 @@ pub enum Request {
     CodeLocate(ObjectId, Bytes),
     /// Builds a sampled first-parent or explicit ancestor path.
     CodePath(CodePathQuery),
+    /// Follows one path through first-parent history with Git rename detection.
+    FileLifecycle(LifecycleQuery),
+    /// Reads one event's bounded source preview without replacing the Files preview.
+    LifecyclePreview {
+        /// Full commit ID for this side of the event.
+        tree: ObjectId,
+        /// Full object ID of the historical blob or symlink.
+        id: ObjectId,
+        /// Raw path at the selected revision.
+        path: Bytes,
+    },
+    /// Projects a bounded set of analytics for an exact Code World snapshot.
+    RepositoryAnalytics(AnalyticsQuery),
     More(usize),
     Commit(ObjectId),
     Changes(Option<ObjectId>, ObjectId),
@@ -167,6 +191,9 @@ impl Request {
             Self::CodeWorld(_) => TaskKind::CodeWorld,
             Self::CodeSearch(_) | Self::CodeLocate(..) => TaskKind::CodeSearch,
             Self::CodePath(_) => TaskKind::CodePath,
+            Self::FileLifecycle(_) => TaskKind::FileLifecycle,
+            Self::LifecyclePreview { .. } => TaskKind::LifecyclePreview,
+            Self::RepositoryAnalytics(_) => TaskKind::RepositoryAnalytics,
             Self::Open(..) | Self::More(_) => TaskKind::Snapshot,
             Self::Commit(_) => TaskKind::Inspector,
             Self::Changes(..) => TaskKind::Changes,
@@ -206,6 +233,10 @@ pub enum Payload {
     CodeSearch(CodeSearch),
     /// Verified and optionally sampled ancestry in playback order.
     CodePath(CodePath),
+    /// Actual file changes, including their full raw sides.
+    FileLifecycle(Box<Lifecycle>),
+    /// Directory and contributor aggregates with explicit history coverage.
+    RepositoryAnalytics(Box<AnalyticsPage>),
     Commit(Arc<Commit>),
     Diff(Arc<Diff>),
     /// Only the files and directory descriptors needed for the visible page.
@@ -277,7 +308,7 @@ pub struct TaskHub {
     snapshot: Option<Arc<Snapshot>>,
     scene: Option<Arc<SpatialScene>>,
     backlog: VecDeque<Job>,
-    caches: [Arc<Mutex<Cache>>; 5],
+    caches: [Arc<Mutex<Cache>>; 6],
     reclaimer: Reclaimer,
 }
 
@@ -298,6 +329,7 @@ impl TaskHub {
             "repoverse-layout",
             "repoverse-code",
             "repoverse-file-search",
+            "repoverse-analysis",
         ] {
             let (send, jobs) = mpsc::sync_channel::<Job>(1);
             let worker = thread::Builder::new().name(name.into()).spawn(move || {
@@ -346,6 +378,12 @@ impl TaskHub {
     pub fn submit(&mut self, request: Request) -> TaskId {
         if matches!(request, Request::Open(..)) {
             self.clear();
+        }
+        if matches!(request, Request::ClearIndex(_)) {
+            self.cancel_kind(TaskKind::FileLifecycle);
+            self.cancel_kind(TaskKind::RepositoryAnalytics);
+            self.reclaimer
+                .retire(std::mem::take(&mut self.caches[Lane::Analysis as usize]));
         }
         let kind = request.kind();
         self.cancel_kind(kind);
@@ -553,6 +591,7 @@ impl Drop for TaskHub {
 #[derive(Default)]
 struct Cache {
     code: CodeCache,
+    analytics: AnalyticsCache,
     commits: VecDeque<(ObjectId, Arc<Commit>)>,
     inspection: InspectionCache,
     timeline: Option<(Weak<Snapshot>, Arc<Timeline>)>,
@@ -593,6 +632,26 @@ fn execute(job: &Job, cache: &mut Cache) -> Result<Payload> {
         }
         Request::CodePath(q) => {
             Payload::CodePath(code_world::build_path(snapshot, &repository, q, cancel)?)
+        }
+        Request::FileLifecycle(q) => Payload::FileLifecycle(Box::new(analysis::trace(
+            &Scan {
+                snapshot,
+                repo: &repository,
+                cancel,
+                progress: &progress,
+            },
+            q,
+        )?)),
+        Request::RepositoryAnalytics(q) => {
+            Payload::RepositoryAnalytics(Box::new(cache.analytics.page(
+                &Scan {
+                    snapshot,
+                    repo: &repository,
+                    cancel,
+                    progress: &progress,
+                },
+                q,
+            )?))
         }
         Request::More(limit) => Payload::Snapshot(Arc::new(snapshot.more(
             *limit,
@@ -730,12 +789,17 @@ fn execute(job: &Job, cache: &mut Cache) -> Result<Payload> {
             let available = repository.check_commit_objects(ids)?;
             Payload::WorkspaceAvailability(ids.iter().cloned().zip(available).collect())
         }
-        Request::Preview { tree, id, path } => {
+        Request::Preview { tree, id, path } | Request::LifecyclePreview { tree, id, path } => {
             let size = repository.blob_size(id)?;
             progress(45);
             let content = (size <= 512 * 1024)
                 .then(|| repository.read_file(tree.as_str(), path.as_slice(), 512 * 1024))
                 .transpose()?;
+            if content.as_ref().is_some_and(|file| file.id != *id) {
+                return Err(Error::InvalidInput(
+                    "preview object does not match the historical path".into(),
+                ));
+            }
             let text_lines = content.as_ref().and_then(|file| {
                 let raw = file.content.as_slice();
                 if raw.contains(&0) {
