@@ -178,14 +178,27 @@ func open(tip: String, raw_path: PackedByteArray, restore := {}) -> void:
 	pending_event = restore.get("event", "")
 	pending_cursor = restore.get("cursor", -1)
 	busy = true
-	follow_source = false
+	follow_source = restore.get("source", false)
 	preview_pending = {}
 	editor.hide()
 	preview_caption.hide()
 	list.clear()
 	filter.select(0)
 	time_range.select(0)
-	date_fields.hide()
+	var event_filter: String = restore.get("filter", "")
+	for i in range(filter.item_count):
+		if filter.get_item_metadata(i) == event_filter:
+			filter.select(i)
+			break
+	var days: int = restore.get("days", 0)
+	for i in range(time_range.item_count):
+		if time_range.get_item_metadata(i) == days:
+			time_range.select(i)
+			break
+	date_fields.visible = days == -1
+	if date_fields.visible:
+		from_date.text = Time.get_datetime_string_from_unix_time(restore.get("start", 0)) + "Z"
+		through_date.text = Time.get_datetime_string_from_unix_time(restore.get("end", 0)) + "Z"
 	heading.text = Palette.display_path(path)
 	heading.tooltip_text = heading.text + "\n" + commit
 	scope.text = Text.t("First-parent route · Committer time (UTC) · Merges compared to first parent")
@@ -229,7 +242,15 @@ func reset() -> void:
 func capture() -> Dictionary:
 	if not visible or commit.is_empty():
 		return {}
-	return {"commit": commit, "path": path, "cursor": _source_index(), "event": _event().get("commit", "")}
+	var days: int = time_range.get_item_metadata(time_range.selected)
+	var dates: Array[int] = []
+	if days == -1:
+		dates = Text.parse_range(from_date, through_date)
+	if days == -1 and dates.is_empty():
+		days = 0
+	return {"commit": commit, "path": path, "cursor": _source_index(), "event": _event().get("commit", ""),
+		"filter": filter.get_item_metadata(filter.selected), "days": days, "source": follow_source,
+		"start": dates[0] if not dates.is_empty() else 0, "end": dates[1] if not dates.is_empty() else 0}
 
 func restore(state: Dictionary) -> void:
 	if not state.is_empty():
@@ -362,6 +383,8 @@ func _refresh_event() -> void:
 			event.get("author", "")]
 		detail.tooltip_text = detail.text + "\n" + Text.t("Episode %d") % int(event.get("episode", 0)) + "\n" + \
 			"%s %s\n%s %s" % [UI.t("Author"), event.get("author_email", ""), UI.t("Committer"), event.get("committer_email", "")]
+		if event.get("similarity") is int:
+			detail.tooltip_text += "\n" + Text.t("Git similarity %d%%") % int(event.similarity)
 	_sync()
 
 func _sync() -> void:

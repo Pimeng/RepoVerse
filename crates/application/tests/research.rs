@@ -26,7 +26,8 @@ fn document() -> Value {
                         "rate": 2.0, "future": 1}
                 },
                 "code": {"commit": A, "offset": 200, "directory": "ZGly", "selected": "ZGlyL/9u"},
-                "lifecycle": {"commit": A, "event": B, "path": "ZGlyL/9u", "cursor": 4}
+                "lifecycle": {"commit": A, "event": B, "path": "ZGlyL/9u", "cursor": 4,
+                    "filter": "renamed", "days": -1, "start": -50, "end": 100, "source": true}
             }
         }],
         "notes": [{
@@ -86,6 +87,12 @@ fn round_trip_research_bookmarks_workbench_and_raw_paths() {
     );
     assert_eq!(result["workbenches"][0]["members"][B], 8);
     assert_eq!(
+        result["bookmarks"][0]["state"]["lifecycle"]["filter"],
+        "renamed"
+    );
+    assert_eq!(result["bookmarks"][0]["state"]["lifecycle"]["start"], -50);
+    assert_eq!(result["bookmarks"][0]["state"]["lifecycle"]["source"], true);
+    assert_eq!(
         result["workbenches"][0]["offsets"]["river"][A],
         json!([-12.0, 0.0, 13.5])
     );
@@ -124,6 +131,8 @@ fn rejects_bad_version_data_size_ranges_and_untrusted_exchange_fields() {
         ),
         ("/analyses/0/id", json!("view-1")),
         ("/analyses/0/state/start", json!(101)),
+        ("/bookmarks/0/state/lifecycle/filter", json!("unsupported")),
+        ("/bookmarks/0/state/lifecycle/start", json!(101)),
         ("/workbenches/0/members", json!({A: 5, B: 5})),
     ] {
         let previous = std::mem::replace(source.pointer_mut(pointer).unwrap(), bad);

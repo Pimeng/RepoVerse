@@ -29,6 +29,7 @@ const ZH := {
 	"Locate commit": "定位提交", "Locate in Code World": "在代码世界中定位",
 	"No matching events": "没有符合条件的事件", "No readable version on this event": "此事件无可读取的文件版本",
 	"Event %d of %d · %s": "第 %d / %d 个事件 · %s", "Episode %d": "第 %d 段连续历史",
+	"Git similarity %d%%": "Git 相似度 %d%%",
 	"First event": "最早事件", "Last event": "最新事件", "Previous event": "上一个事件", "Next event": "下一个事件",
 	"Loading file history…": "正在读取文件历史…", "Analyzing history…": "正在分析历史…",
 	"Apply range": "应用范围", "Use both UTC endpoints in ascending order.": "请输入先后顺序正确的两个 UTC 时间端点。",

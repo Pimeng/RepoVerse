@@ -54,6 +54,17 @@ func _run() -> void:
 		and lifecycle.events[1].old_path == prior and lifecycle.events[1].new_path == raw
 		and lifecycle.events[2].kind == "created", "rename lost Git's paths or creation boundary"):
 		return
+	var scrub_commits := [0]
+	var count_seek := func() -> void: scrub_commits[0] += 1
+	lifecycle.changed.connect(count_seek)
+	lifecycle.slider.value = 0
+	lifecycle.slider.value = 1
+	lifecycle.slider.value = 0
+	if not await _wait(func() -> bool: return lifecycle.cursor == 2, "scrub did not reach the final input"):
+		return
+	lifecycle.changed.disconnect(count_seek)
+	if not _check(scrub_commits[0] == 1, "multiple inputs in one frame committed multiple positions"):
+		return
 	lifecycle._seek(1)
 	lifecycle._show_source()
 	if not await _wait(func() -> bool: return lifecycle.editor.text.contains("pub fn celsius"), "source snapshot did not arrive"):
@@ -78,6 +89,21 @@ func _run() -> void:
 		return
 	app.diff.return_requested.emit()
 	if not _check(lifecycle.visible and lifecycle.cursor == 0, "return lost marked comparison target"):
+		return
+	var rename_event: Dictionary = lifecycle.events[1]
+	var at := Time.get_datetime_string_from_unix_time(rename_event.time) + "Z"
+	lifecycle.filter.select(3)
+	lifecycle.time_range.select(4)
+	lifecycle.from_date.text = at
+	lifecycle.through_date.text = at
+	lifecycle._filter()
+	var bookmarked := lifecycle.capture()
+	lifecycle.close()
+	lifecycle.restore(bookmarked)
+	if not await _wait(func() -> bool: return lifecycle.visible_events.size() == 1, "lifecycle filter did not restore"):
+		return
+	if not _check(lifecycle._event().commit == rename_event.commit and lifecycle.capture().filter == "renamed"
+		and lifecycle.capture().days == -1, "bookmark lost its event or historical bounds"):
 		return
 	var camera := city.city.scene.camera.capture_state()
 	var position: Vector3 = city.data.entries[0].position

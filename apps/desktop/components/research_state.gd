@@ -143,7 +143,9 @@ static func capture(app: Control) -> Dictionary:
 		var lifecycle: Dictionary = app.historical_tools.lifecycle.capture()
 		if not lifecycle.get("commit", "").is_empty() and not lifecycle.get("path", PackedByteArray()).is_empty():
 			result.lifecycle = {"commit": lifecycle.commit, "path": _path(lifecycle.path),
-				"cursor": maxi(0, lifecycle.get("cursor", 0)), "event": lifecycle.get("event", "")}
+				"cursor": maxi(0, lifecycle.get("cursor", 0)), "event": lifecycle.get("event", ""),
+				"filter": lifecycle.filter, "days": lifecycle.days, "start": lifecycle.start,
+				"end": lifecycle.end, "source": lifecycle.source}
 		var analytics := analysis(app.historical_tools.analytics.capture())
 		if not analytics.is_empty():
 			result.analysis = analytics

@@ -339,6 +339,16 @@ struct Lifecycle {
     event: String,
     #[serde(default)]
     cursor: u32,
+    #[serde(default)]
+    filter: String,
+    #[serde(default)]
+    days: i16,
+    #[serde(default)]
+    start: i64,
+    #[serde(default)]
+    end: i64,
+    #[serde(default)]
+    source: bool,
 }
 
 #[derive(Serialize, Deserialize)]

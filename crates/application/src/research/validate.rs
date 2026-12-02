@@ -178,6 +178,23 @@ impl Validator {
                 MAX_EVENT as usize,
                 "lifecycle position",
             )?;
+            if !matches!(
+                lifecycle.filter.as_str(),
+                "" | "created"
+                    | "modified"
+                    | "renamed"
+                    | "deleted"
+                    | "recreated"
+                    | "type_changed"
+                    | "copied"
+                    | "discontinuous"
+            ) || !matches!(lifecycle.days, -1 | 0 | 30 | 90 | 365)
+            {
+                return Err(invalid("invalid lifecycle filter"));
+            }
+            if lifecycle.days == -1 {
+                time_range(Some(lifecycle.start), Some(lifecycle.end))?;
+            }
         }
         if let Some(analysis) = &place.analysis {
             self.analysis(analysis)?;
