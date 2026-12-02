@@ -120,12 +120,15 @@ def run(engine: Path, stage: Path, repo: Path, switch: Path,
         limit: int | None = None, dense: bool = False, dense_count: int | None = None,
         frame_only: bool = False, release_cycles: int | None = None,
         workspace: bool = False, driver: str | None = None, inspection: Path | None = None,
-        workspace_box: bool = False, code_world: list[str] | None = None) -> dict:
+        workspace_box: bool = False, code_world: list[str] | None = None,
+        analysis: list[str] | None = None, env: dict[str, str] | None = None) -> dict:
     args = [str(engine), "--path", str(stage), "--resolution", "1440x900"]
     if driver:
         args += ["--rendering-driver", driver]
     args.append("--script")
-    if code_world is not None:
+    if analysis is not None:
+        args += ["res://tests/analysis_performance.gd", "--", "--no-restore", "--repository", str(repo), *analysis]
+    elif code_world is not None:
         args += ["res://tests/code_world_gui.gd", "--", "--no-restore", "--repository", str(repo),
                  "--switch-to", str(switch), *code_world]
     elif release_cycles:
@@ -160,11 +163,11 @@ def run(engine: Path, stage: Path, repo: Path, switch: Path,
     snapshots = {}
     result = None
     script_errors = False
-    rendered = spatial or dense or release_cycles or workspace or code_world is not None
+    rendered = spatial or dense or release_cycles or workspace or code_world is not None or analysis is not None
     gpu = GpuMemory() if rendered else None
     with subprocess.Popen(
         args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-        encoding="utf-8", errors="replace", cwd=ROOT,
+        encoding="utf-8", errors="replace", cwd=ROOT, env=env,
     ) as process:
         # The Windows console executable forwards output from the Godot GUI
         # child. Find the child PID printed by Godot instead of sampling the wrapper.
