@@ -40,10 +40,14 @@ var _spaces := {"": _empty_space()}
 var _histories := {}
 var _hidden_groups := {}
 var _store: RefCounted
+var _research := {}
+var _repository_error := OK
 
 
 func _init(storage := "user://spatial-workspaces") -> void:
-	_store = Store.new(storage)
+	# The next write of a legacy workspace protects its new research records
+	# from older applications that only understand the version 1 envelope.
+	_store = Store.new(storage, Store.SPATIAL_VERSION)
 
 
 static func _empty_space() -> Dictionary:
@@ -630,7 +634,39 @@ func set_observation(state: Dictionary) -> void:
 func save_repository(state: Dictionary = {}) -> Error:
 	if not state.is_empty():
 		set_observation(state)
-	return _store.save({"spaces": _spaces, "active": active_name, "layout": layout})
+	return _store.save({"spaces": _spaces, "active": active_name, "layout": layout, "research": _research})
+
+
+func research_state() -> Dictionary:
+	return {"data": _research.duplicate(true), "error": _repository_error}
+
+
+func named_workbench(name: String) -> Dictionary:
+	return _spaces.get(name, {}).duplicate(true) if not name.is_empty() else {}
+
+
+## Records and imported workbenches share one replacement of the local workspace file.
+func save_research_state(data: Dictionary, imported: Dictionary, persist: bool) -> Error:
+	if _repository_error != OK:
+		return _repository_error
+	if _spaces.size() - 1 + imported.size() > MAX_WORKSPACES:
+		return ERR_PARAMETER_RANGE_ERROR
+	var previous := _spaces
+	var staged := previous.duplicate()
+	for name: String in imported:
+		if name.is_empty() or _name(name) != name or staged.has(name):
+			return ERR_ALREADY_EXISTS
+		staged[name] = _restore_space(imported[name], false)
+	var prior_research := _research
+	_research = data.duplicate(true)
+	_spaces = staged
+	var error := save_repository() if persist else OK
+	if error != OK:
+		_research = prior_research
+		_spaces = previous
+	elif not imported.is_empty():
+		changed.emit([], true)
+	return error
 
 
 func load_repository(identity: String, preserve_on_error := false) -> Error:
@@ -639,6 +675,8 @@ func load_repository(identity: String, preserve_on_error := false) -> Error:
 		return result.error
 	_spaces = {"": _empty_space()}
 	_histories.clear()
+	_research = {}
+	_repository_error = result.error
 	active_name = ""
 	layout = "river"
 	if not result.data.is_empty():
@@ -649,6 +687,8 @@ func load_repository(identity: String, preserve_on_error := false) -> Error:
 
 
 func _restore(data: Dictionary) -> void:
+	if data.get("research") is Dictionary:
+		_research = data.research
 	if data.get("spaces") is Dictionary:
 		for key: Variant in data.spaces:
 			var name := _name(key)

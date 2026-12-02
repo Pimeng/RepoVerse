@@ -2,9 +2,11 @@ extends Window
 ## Search all raw paths in a commit; display strings are never used as lookup keys.
 
 const UI = preload("res://scripts/ui.gd")
+const AnalysisText = preload("res://components/analysis_ui.gd")
 signal requested(text: String, extension: String, minimum: int, maximum: int, offset: int)
 signal located(hit: Dictionary)
 signal dismissed
+signal lifecycle_requested(commit: String, path: PackedByteArray)
 
 var query: LineEdit
 var extension: LineEdit
@@ -18,6 +20,8 @@ var offset := 0
 var entries: Array = []
 var notice: Label
 var locate_button: Button
+var lifecycle: Button
+var snapshot := ""
 
 func _init() -> void:
 	# Plain Window nodes start visible; the search surface belongs to its explicit command.
@@ -52,7 +56,9 @@ func _ready() -> void:
 		field.text_submitted.connect(func(_s: String) -> void: run(0))
 	list = UI.list_box()
 	list.item_activated.connect(choose)
-	list.item_selected.connect(func(_i: int) -> void: locate_button.disabled = false)
+	list.item_selected.connect(func(_i: int) -> void:
+		locate_button.disabled = false
+		lifecycle.disabled = false)
 	var results := Control.new()
 	results.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(results)
@@ -75,6 +81,9 @@ func _ready() -> void:
 	locate_button = UI.button(UI.t("Locate"), func() -> void:
 		if not list.get_selected_items().is_empty(): choose(list.get_selected_items()[0]))
 	tools.add_child(locate_button)
+	lifecycle = UI.icon_button("history", AnalysisText.t("File lifecycle"), _open_lifecycle)
+	lifecycle.disabled = true
+	tools.add_child(lifecycle)
 	body.add_child(tools)
 	close_requested.connect(close)
 	window_input.connect(func(event: InputEvent) -> void:
@@ -110,6 +119,7 @@ func run(at: int) -> void:
 	back.disabled = true
 	next.disabled = true
 	locate_button.disabled = true
+	lifecycle.disabled = true
 	status.text = ""
 	notice.text = UI.t("Searching…")
 	notice.show()
@@ -117,6 +127,7 @@ func run(at: int) -> void:
 	requested.emit(query.text, extension.text, lo, hi, offset)
 
 func install(data: Dictionary) -> void:
+	snapshot = data.commit
 	entries = data.entries
 	offset = data.offset
 	list.clear()
@@ -144,4 +155,11 @@ func choose(index: int) -> void:
 	var hit: Dictionary = entries[index]
 	close()
 	located.emit(hit)
+
+func _open_lifecycle() -> void:
+	var selection := list.get_selected_items()
+	if not selection.is_empty() and selection[0] < entries.size():
+		var hit: Dictionary = entries[selection[0]]
+		close()
+		lifecycle_requested.emit(snapshot, hit.path)
 

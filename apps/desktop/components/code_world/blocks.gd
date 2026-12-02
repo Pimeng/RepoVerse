@@ -32,6 +32,28 @@ func _flat(box: AABB) -> AABB:
 	var small := Vector3(box.size.x * 0.025, 0.015, box.size.z * 0.025)
 	return AABB(Vector3(box.get_center().x - small.x * 0.5, box.position.y, box.get_center().z - small.z * 0.5), small)
 
+static func tint(base: Color, key: String, analysis: Dictionary, selected: bool, dim: bool) -> Color:
+	var color := base
+	if not analysis.is_empty():
+		color = analysis.pending_color if analysis.pending else analysis.colors.get(key, analysis.unknown_color)
+	if selected:
+		return color.lerp(Color.WHITE, 0.62)
+	return color.darkened(0.72) if dim else color
+
+func recolor(analysis: Dictionary, selection: Dictionary, dim: bool) -> void:
+	var no_analysis := {}
+	for cell: Dictionary in cells.values():
+		var batch: MultiMesh = cell.node.multimesh
+		var slots: Array = cell.slots
+		for i in slots.size():
+			var item: Dictionary = slots[i]
+			var color := tint(item.base_tint, item.analysis_key, no_analysis if item.old else analysis,
+				selection.has(item.identity), dim)
+			if item.current_tint != color:
+				item.current_tint = color
+				item.tint = color
+				batch.set_instance_color(i, color)
+
 func apply(records: Array[Dictionary], animate: bool) -> void:
 	animation.clear()
 	var groups := {}

@@ -2,11 +2,13 @@ extends VBoxContainer
 
 const UI = preload("res://scripts/ui.gd")
 const Player = preload("res://components/spatial/player.gd")
+const AnalysisText = preload("res://components/analysis_ui.gd")
 signal query(text: String, tip: String, offset: int, criteria: Dictionary)
 signal invalidated
 signal commit_picked(id: String)
 signal commit_activated(id: String)
 signal workspace_requested(ids: Array)
+signal contributors_requested(commit: String)
 
 var search: LineEdit
 var reference: OptionButton
@@ -45,6 +47,8 @@ func _ready() -> void:
 			UI.reveal(extra))
 	filter_button.toggle_mode = true
 	filters.add_child(filter_button)
+	filters.add_child(UI.icon_button("list", AnalysisText.t("Contributor activity"), func() -> void:
+		contributors_requested.emit(selected)))
 	add_child(filters)
 	extra = GridContainer.new()
 	extra.columns = 2

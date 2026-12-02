@@ -1,10 +1,12 @@
 extends VBoxContainer
 
 const UI = preload("res://scripts/ui.gd")
+const AnalysisText = preload("res://components/analysis_ui.gd")
 const PreviewSplit = preload("res://components/preview_split.gd")
 signal compare_requested(from: String, to: String)
 signal compare_path_requested(from: String, to: String, old_path: PackedByteArray, new_path: PackedByteArray)
 signal return_requested
+signal lifecycle_requested(revision: String, path: PackedByteArray)
 
 var from_field: LineEdit
 var to_field: LineEdit
@@ -19,6 +21,10 @@ var entries: Array = []
 var focused_old := PackedByteArray()
 var focused_new := PackedByteArray()
 var return_to_space: Button
+var lifecycle: Button
+var pair_focus := false
+var resolved_from := ""
+var resolved_to := ""
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
@@ -55,6 +61,8 @@ func _ready() -> void:
 	copy_patch = UI.icon_button("copy", UI.t("Copy shown patch"), func() -> void: DisplayServer.clipboard_set(raw))
 	tools.add_child(toggle)
 	tools.add_child(copy_patch)
+	lifecycle = UI.icon_button("history", AnalysisText.t("File lifecycle"), _open_lifecycle)
+	tools.add_child(lifecycle)
 	view.add_child(tools)
 	editor = CodeEdit.new()
 	editor.editable = false
@@ -84,12 +92,13 @@ func open(from: String, to: String) -> void:
 	from_field.placeholder_text = UI.t("Empty tree") if from.is_empty() else UI.t("From")
 	submit()
 
-func open_path(from: String, to: String, old_path: PackedByteArray, new_path: PackedByteArray) -> void:
+func open_path(from: String, to: String, old_path: PackedByteArray, new_path: PackedByteArray, allow_unpaired := false) -> void:
 	from_field.text = from
 	to_field.text = to
 	from_field.placeholder_text = UI.t("Empty tree") if from.is_empty() else UI.t("From")
 	focused_old = old_path
 	focused_new = new_path
+	pair_focus = allow_unpaired
 	return_to_space.show()
 	set_problem(UI.t("Loading…"))
 	compare_path_requested.emit(from, to, old_path, new_path)
@@ -111,8 +120,11 @@ func set_problem(text: String) -> void:
 	entries = []
 	copy_patch.disabled = true
 	toggle.disabled = true
+	lifecycle.disabled = true
 
 func show_diff(data: Dictionary) -> void:
+	resolved_from = data.get("from", from_field.text)
+	resolved_to = data.get("to", to_field.text)
 	entries = data.changes
 	list.clear()
 	for entry: Dictionary in entries:
@@ -143,6 +155,7 @@ func show_diff(data: Dictionary) -> void:
 func _clear_path() -> void:
 	focused_old = PackedByteArray()
 	focused_new = PackedByteArray()
+	pair_focus = false
 	return_to_space.hide()
 
 func _focus_path() -> void:
@@ -153,6 +166,11 @@ func _focus_path() -> void:
 			if entry.has("line") or raw.is_empty():
 				return
 			break
+	if pair_focus and not raw.is_empty():
+		for i in entries.size():
+			if entries[i].get("new_bytes") == focused_new or entries[i].get("old_bytes") == focused_old:
+				focus_change(i)
+				return
 	editor.text = ""
 	status.text = UI.t("The requested path is outside the diff preview.")
 	status.tooltip_text = status.text
@@ -218,8 +236,23 @@ func focus_change(index: int) -> void:
 
 func _select(index: int) -> void:
 	var entry: Dictionary = entries[index]
+	var before: PackedByteArray = entry.get("old_bytes", PackedByteArray())
+	var after: PackedByteArray = entry.get("new_bytes", PackedByteArray())
+	lifecycle.disabled = after.is_empty() and (before.is_empty() or resolved_from.is_empty())
 	status.text = UI.t("Binary file") if entry.binary else "%s   +%d   −%d" % [entry.status, entry.add, entry.del]
 	status.tooltip_text = list.get_item_tooltip(index)
 	if entry.has("line"):
 		editor.set_caret_line(entry.line)
 		editor.set_line_as_first_visible(entry.line)
+
+func _open_lifecycle() -> void:
+	var selected := list.get_selected_items()
+	if selected.is_empty():
+		return
+	var entry: Dictionary = entries[selected[0]]
+	var after: PackedByteArray = entry.get("new_bytes", PackedByteArray())
+	var before: PackedByteArray = entry.get("old_bytes", PackedByteArray())
+	if not after.is_empty():
+		lifecycle_requested.emit(resolved_to, after)
+	elif not before.is_empty() and not resolved_from.is_empty():
+		lifecycle_requested.emit(resolved_from, before)

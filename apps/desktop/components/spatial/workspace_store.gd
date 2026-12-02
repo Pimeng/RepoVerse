@@ -2,16 +2,19 @@ extends RefCounted
 ## Local research data is keyed by repository identity, outside the Git directory.
 
 const VERSION := 1
+const SPATIAL_VERSION := 2
 const MAX_BYTES := 48 * 1024 * 1024
 
 var _directory: String
+var _version: int
 var _identity := ""
 var _path := ""
 var _future_version := false
 
 
-func _init(directory: String) -> void:
+func _init(directory: String, version := VERSION) -> void:
 	_directory = directory
+	_version = version
 
 
 func load(identity: String) -> Dictionary:
@@ -29,7 +32,7 @@ func load(identity: String) -> Dictionary:
 	if not file is Dictionary or file.get("repository") != identity:
 		return {"error": ERR_FILE_CORRUPT, "data": {}}
 	var version: Variant = file.get("schema_version")
-	if not (version is float or version is int) or version != VERSION:
+	if not (version is float or version is int) or (version != VERSION and version != _version):
 		_future_version = true
 		return {"error": ERR_FILE_UNRECOGNIZED, "data": {}}
 	# Native JSON round-trips numeric types, vectors and raw path bytes. The
@@ -49,7 +52,7 @@ func save(data: Dictionary) -> Error:
 	var error := DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	if error != OK:
 		return error
-	var bytes := JSON.stringify({"schema_version": VERSION, "repository": _identity,
+	var bytes := JSON.stringify({"schema_version": _version, "repository": _identity,
 		"workspace": JSON.from_native(data, false)}, "", false).to_utf8_buffer()
 	if bytes.size() > MAX_BYTES:
 		return ERR_PARAMETER_RANGE_ERROR

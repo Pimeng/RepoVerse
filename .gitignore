@@ -27,6 +27,7 @@ RepoVerse-*.zip
 # Local desktop data and transient diagnostics
 desktop.cfg
 spatial-workspaces/
+*.repoview
 *.sqlite
 *.sqlite-*
 *.sqlite3

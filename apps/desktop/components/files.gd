@@ -2,9 +2,11 @@ extends VBoxContainer
 
 const UI = preload("res://scripts/ui.gd")
 const PreviewSplit = preload("res://components/preview_split.gd")
+const AnalysisText = preload("res://components/analysis_ui.gd")
 signal tree_requested(id: String)
 signal preview_requested(tree: String, id: String, path: PackedByteArray)
 signal preview_invalidated
+signal lifecycle_requested(revision: String, path: PackedByteArray)
 
 var field: LineEdit
 var browser: Tree
@@ -17,6 +19,7 @@ var root_item: TreeItem
 var awaiting: TreeItem
 var selected_path: Array[PackedByteArray] = []
 var restore_path: Array[PackedByteArray] = []
+var lifecycle: Button
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
@@ -39,8 +42,14 @@ func _ready() -> void:
 	var preview := UI.column(7)
 	preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var file_tools := UI.row()
 	caption = UI.clip(UI.label(UI.t("Select a file to preview it."), 13, UI.MUTED))
-	preview.add_child(caption)
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	file_tools.add_child(caption)
+	lifecycle = UI.icon_button("history", AnalysisText.t("File lifecycle"), _open_lifecycle)
+	lifecycle.disabled = true
+	file_tools.add_child(lifecycle)
+	preview.add_child(file_tools)
 	editor = CodeEdit.new()
 	editor.editable = false
 	editor.gutters_draw_line_numbers = true
@@ -58,6 +67,7 @@ func reset() -> void:
 	field.clear()
 	browser.clear()
 	editor.text = ""
+	lifecycle.disabled = true
 	caption.text = UI.t("Choose a commit to browse files.")
 
 func open(id: String) -> void:
@@ -65,6 +75,7 @@ func open(id: String) -> void:
 	if id.is_empty():
 		return
 	browser.clear()
+	lifecycle.disabled = true
 	restore_path = selected_path.duplicate()
 	selected_path.clear()
 	revision = id
@@ -91,6 +102,7 @@ func _directory_toggled(item: TreeItem) -> void:
 func _selected() -> void:
 	var item := browser.get_selected()
 	var entry: Variant = item.get_metadata(0) if item != null else null
+	lifecycle.disabled = not entry is Dictionary or entry.type in ["tree", "submodule"]
 	if not entry is Dictionary or entry.type == "tree":
 		return
 	selected_path.clear()
@@ -107,6 +119,16 @@ func _selected() -> void:
 		return
 	caption.text = "%s  ·  %s" % [filename, UI.t("Loading…")]
 	preview_requested.emit(entry.tree, entry.id, entry.path)
+
+func _open_lifecycle() -> void:
+	if lifecycle.disabled or selected_path.is_empty():
+		return
+	var raw_path := PackedByteArray()
+	for part: PackedByteArray in selected_path:
+		if not raw_path.is_empty():
+			raw_path.append(47)
+		raw_path.append_array(part)
+	lifecycle_requested.emit(revision, raw_path)
 
 func show_tree(data: Dictionary) -> void:
 	if awaiting == null:

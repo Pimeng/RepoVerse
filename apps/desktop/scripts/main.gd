@@ -22,6 +22,8 @@ signal first_graph_paint(duration_us: int)
 
 var bridge := RepositoryBridge.new()
 var journal := preload("res://components/exploration_history.gd").new()
+var research := preload("res://components/research_library.gd").new()
+var historical_tools := preload("res://components/historical_tools.gd").new()
 var preferences := preload("res://components/workspace_settings.gd").new()
 var pending_location := {}
 var rebuild_cache := false
@@ -102,6 +104,10 @@ func _ready() -> void:
 	UI.install_motion(self)
 	preload("res://scripts/desktop_shell.gd").build(self)
 	_connect_views()
+	research.app = self
+	add_child(research)
+	historical_tools.app = self
+	add_child(historical_tools)
 	preferences.app = self
 	add_child(preferences)
 	preferences.load_config()
@@ -237,7 +243,8 @@ func _connect_views() -> void:
 		pending_change = -1
 		if not _track("diff", bridge.compare_path(from, to, old_path, new_path), UI.t("Loading…")):
 			diff.set_problem(UI.t("Commit hash or reference")))
-	diff.return_requested.connect(func() -> void: _show_view(diff_origin))
+	diff.return_requested.connect(func() -> void:
+		if not historical_tools.return_to_lifecycle(): _show_view(diff_origin))
 	spatial.bridge = bridge
 	spatial.layout_requested.connect(func(kind: int, real: bool, spacing: float) -> void:
 		journal.changed(UI.t("Layout"))
@@ -468,7 +475,9 @@ func close_repository() -> void:
 		config.save()
 
 func _reset_repository() -> void:
+	research.reset()
 	code_world.reset()
+	historical_tools.reset()
 	spatial.workbench.close_inventory()
 	journal.reset()
 	pending_location = {}
@@ -577,6 +586,7 @@ func _on_event(event: Dictionary) -> void:
 			else:
 				spatial.local.use_page(data)
 		"tree": files.show_tree(data)
+		"file_lifecycle", "lifecycle_preview", "repository_analytics": historical_tools.install(kind, data)
 		"preview":
 			if code_world.active and code_world.preview.visible:
 				code_world.install(kind, data)
@@ -593,7 +603,9 @@ func _on_event(event: Dictionary) -> void:
 				pending_change = -1
 		"comparison": spatial.comparison.install(data)
 		"related": spatial.install_related(data)
-		"workspace_availability": spatial.workbench.install_availability(data)
+		"workspace_availability":
+			if not research.install_availability(data, event.id):
+				spatial.workbench.install_availability(data)
 		"history":
 			history.show_results(data)
 			var rows := PackedInt32Array()
@@ -659,6 +671,8 @@ func _show_snapshot(data: Dictionary) -> void:
 	history.set_scope(data.get("covered", data.count), data.get("complete", not data.more))
 	graph.set_snapshot(data, continued)
 	spatial.set_snapshot(data, continued)
+	if not continued:
+		research.bind_repository(data)
 	if continued and not selected.is_empty():
 		graph.select_row(bridge.locate(selected).y)
 	if not nonpersistent:
@@ -744,12 +758,15 @@ func _problem(kind: String, message: String) -> void:
 			else:
 				files.show_error(message)
 		"tree": files.show_error(message)
+		"file_lifecycle", "lifecycle_preview", "repository_analytics": historical_tools.problem(kind, message)
 		"code_world", "code_search", "code_path": code_world.problem(kind, message)
 		"diff":
 			pending_change = -1
 			diff.set_problem(message)
 		"comparison": spatial.comparison.show_error(message)
-		"workspace_availability": spatial.workbench.availability_problem(message)
+		"workspace_availability":
+			if not research.availability_problem(message):
+				spatial.workbench.availability_problem(message)
 		"history": history.show_problem(message)
 		"spatial": spatial.layout_error(message)
 		"slice": spatial.slices.show_error(message)
@@ -892,6 +909,7 @@ func _rebuild_repo_menu() -> void:
 	popup.add_icon_item(UI.icon("folder"), UI.t("Open…"), 0)
 	if not session.is_empty() or not pending_path.is_empty():
 		popup.add_item(UI.t("Close repository"), 100)
+	popup.add_icon_item(UI.icon("bookmark"), research.label("Research library" if not session.is_empty() else "Open research exchange…"), 101)
 	popup.add_separator(UI.t("Recent repositories"))
 	var recent := config.recent()
 	for i in recent.size():
@@ -908,6 +926,8 @@ func _repo_menu_action(id: int) -> void:
 		_choose_folder()
 	elif id == 100:
 		close_repository()
+	elif id == 101:
+		research.show_library()
 	elif id > 0 and id <= config.recent().size():
 		open_repository(config.recent()[id - 1])
 

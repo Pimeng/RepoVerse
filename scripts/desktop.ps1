@@ -263,6 +263,20 @@ try {
                     '--no-restore', '--workspace-fixture', $TestRepo) 'RepoVerse workspace editing passed'
                 Invoke-SceneSmoke 'code-world' @('--script', 'res://tests/code_world_smoke.gd', '--',
                     '--no-restore', '--code-fixture', $TestRepo) 'RepoVerse Code World pipeline passed'
+                Set-Content -LiteralPath (Join-Path $source 'engine.rs') -Value 'pub fn celsius(f: f64) -> f64 { (f - 32.0) * 5.0 / 9.0 }' -Encoding utf8
+                Invoke-Checked git ($fixtureGit + @('add', '--', 'src/engine.rs'))
+                Invoke-Checked git ($fixtureCommit + 'Add lifecycle fixture')
+                $runtime = Join-Path $TestRepo 'runtime'
+                New-Item -ItemType Directory -Path $runtime | Out-Null
+                Invoke-Checked git ($fixtureGit + @('mv', '--', 'src/engine.rs', 'runtime/engine.rs'))
+                Invoke-Checked git ($fixtureCommit + 'Move engine into runtime')
+                Add-Content -LiteralPath (Join-Path $runtime 'engine.rs') -Value 'pub fn fahrenheit(c: f64) -> f64 { c * 9.0 / 5.0 + 32.0 }'
+                Invoke-Checked git ($fixtureGit + @('add', '--', 'runtime/engine.rs'))
+                Invoke-Checked git ($fixtureCommit + 'Add Fahrenheit conversion')
+                Invoke-SceneSmoke 'historical-analysis' @('--script', 'res://tests/historical_analysis.gd', '--',
+                    '--no-restore', '--history-fixture', $TestRepo) 'RepoVerse historical analysis passed'
+                Invoke-SceneSmoke 'research' @('--script', 'res://tests/research_smoke.gd', '--',
+                    '--no-restore', '--research-fixture', $TestRepo) 'RepoVerse research smoke passed'
             } finally {
                 $resolved = (Resolve-Path -LiteralPath $TestRepo).Path
                 $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)

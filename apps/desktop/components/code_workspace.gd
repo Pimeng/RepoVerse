@@ -7,6 +7,9 @@ const Evolution = preload("res://components/code_evolution.gd")
 const Search = preload("res://components/code_search.gd")
 const Store = preload("res://components/spatial/workspace_store.gd")
 const Files = preload("res://components/files.gd")
+const RESEARCH_LIBRARY_ITEM := 2147483647
+const AnalysisText = preload("res://components/analysis_ui.gd")
+signal analysis_requested(frame: Dictionary)
 var app
 var city := City.new()
 var player := Evolution.new()
@@ -22,7 +25,6 @@ var pending_path := PackedByteArray()
 var restore_city := {}
 var store := Store.new("user://code-research")
 var records: Array = []
-var store_ok := true
 var preview := AcceptDialog.new()
 var editor := CodeEdit.new()
 var file_label: Label
@@ -44,6 +46,9 @@ func _ready() -> void:
 	switch_version.icon = UI.icon("branch")
 	switch_version.theme_type_variation = &"QuietButton"
 	bar.add_child(switch_version)
+	bar.add_child(UI.icon_button("layers", AnalysisText.t("Repository analytics"), func() -> void:
+		if can_use_displayed():
+			analysis_requested.emit(data)))
 	menu.icon = UI.icon("bookmark")
 	menu.tooltip_text = UI.t("Research")
 	menu.about_to_popup.connect(_research_menu)
@@ -120,12 +125,10 @@ func _ready() -> void:
 
 func bind_repository(session: Dictionary) -> void:
 	records.clear()
-	store_ok = true
 	if app.nonpersistent:
 		return
 	var identity := "%s\n%s" % [Marshalls.raw_to_base64(session.git_directory_key), session.format]
 	var saved := store.load(identity)
-	store_ok = saved.error == OK
 	for item: Variant in saved.data.get("records", []) if saved.data.get("records") is Array else []:
 		if item is Dictionary and item.get("type") == "historical_entry" and item.get("commit") is String and item.get("path") is PackedByteArray and item.get("display") is String:
 			records.append(item)
@@ -334,7 +337,7 @@ func _record(commit: String, path: PackedByteArray) -> void:
 	var entry := _find_entry(commit, path)
 	if entry.is_empty():
 		return
-	if not store_ok:
+	if not app.research.save_file_entry(commit, path, entry.display):
 		problem("research", UI.t("Research records could not be read."))
 		return
 	for record: Dictionary in records:
@@ -343,32 +346,37 @@ func _record(commit: String, path: PackedByteArray) -> void:
 	var record := {"type": "historical_entry", "kind": entry.kind, "commit": commit, "object": entry.id,
 		"path": path, "display": entry.display}
 	records.append(record)
-	if not app.nonpersistent:
-		var error := store.save({"records": records})
-		if error != OK:
-			records.pop_back()
-			problem("research", error_string(error))
-			return
 	status.text = UI.t("Saved to research") + " · " + entry.display
 	status.tooltip_text = status.text
 
 func _research_menu() -> void:
 	var popup := menu.get_popup()
 	popup.clear()
+	popup.add_item(app.research.label("Research library"), RESEARCH_LIBRARY_ITEM)
+	if not records.is_empty():
+		popup.add_separator()
 	for index in records.size():
 		popup.add_item("%s · %s" % [records[index].commit.left(9), records[index].display], index)
-	if records.is_empty():
-		popup.add_item(UI.t("No saved files"))
-		popup.set_item_disabled(0, true)
 
 func _recall(index: int) -> void:
+	if index == RESEARCH_LIBRARY_ITEM:
+		app.research.show_library()
+		return
 	if not can_use_displayed():
 		return
 	var record: Dictionary = records[index]
+	locate_file(record.commit, record.path)
+
+func locate_file(commit: String, path: PackedByteArray) -> void:
+	if not active or commit.is_empty() or path.is_empty():
+		return
+	if commit == revision_id and city.locate_path(path):
+		return
 	player.pause()
 	# Locate the saved raw path even when a flat directory spans several pages.
-	recall_path = record.path
-	track("code_search", app.bridge.code_locate(record.commit, record.path))
+	cancel("code_world")
+	recall_path = path
+	track("code_search", app.bridge.code_locate(commit, path))
 
 var recall_path := PackedByteArray()
 

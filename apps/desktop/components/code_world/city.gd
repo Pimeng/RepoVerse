@@ -3,6 +3,7 @@ extends VBoxContainer
 const Scene = preload("res://components/code_world/scene.gd")
 const Palette = preload("res://components/code_world/palette.gd")
 const UI = preload("res://scripts/ui.gd")
+const AnalysisText = preload("res://components/analysis_ui.gd")
 
 signal directory_requested(path: PackedByteArray)
 signal page_requested(offset: int)
@@ -10,6 +11,7 @@ signal search_requested(query: String)
 signal preview_requested(commit: String, path: PackedByteArray)
 signal diff_requested(from: String, to: String, old_path: PackedByteArray, new_path: PackedByteArray)
 signal research_requested(commit: String, path: PackedByteArray)
+signal lifecycle_requested(commit: String, path: PackedByteArray)
 signal selection_changed(item: Dictionary)
 
 var scene: Scene
@@ -33,6 +35,7 @@ var open_button: Button
 var diff_button: Button
 var pin_button: Button
 var inspect_button: Button
+var lifecycle_button: Button
 var mode_choice: OptionButton
 var menu: MenuButton
 var filters: HFlowContainer
@@ -119,7 +122,8 @@ func _ready() -> void:
 	open_button = _button(words("Open", "打开"), words("Open directory or preview file", "进入目录或预览文件"), _open)
 	diff_button = _button("Diff", UI.t("Open file diff"), _diff)
 	pin_button = UI.icon_button("bookmark", words("Add to research records", "添加至研究记录"), _pin)
-	for button: Button in [inspect_button, open_button, diff_button, pin_button]:
+	lifecycle_button = UI.icon_button("history", AnalysisText.t("File lifecycle"), _lifecycle)
+	for button: Button in [inspect_button, open_button, diff_button, lifecycle_button, pin_button]:
 		actions.add_child(button)
 	add_child(UI.panel(UI.margin(actions, 12, 4, 12, 4)))
 	info = AcceptDialog.new()
@@ -274,6 +278,12 @@ func _render(animate := false) -> void:
 		scene.display(data, options, selected, false)
 	_update_ui()
 
+func set_analysis(overlay: Dictionary) -> void:
+	if scene.analysis == overlay:
+		return
+	if not scene.recolor(data, overlay) and not data.is_empty():
+		_render()
+
 func set_view_mode(value: String) -> void:
 	mode = "side" if value == "side" else "overlay"
 	mode_choice.select(1 if mode == "side" else 0)
@@ -306,6 +316,7 @@ func clear() -> void:
 	info.hide()
 	legend.hide()
 	filters.hide()
+	scene.analysis = {}
 	scene.clear()
 	_update_ui()
 
@@ -413,6 +424,11 @@ func _pin() -> void:
 	if not item.is_empty():
 		research_requested.emit(data.from if item.old else data.commit, item.path)
 
+func _lifecycle() -> void:
+	var item := _active()
+	if not item.is_empty() and not lifecycle_button.disabled:
+		lifecycle_requested.emit(data.get("from" if item.old else "commit", ""), item.path)
+
 func _inspect() -> void:
 	var item := _active()
 	if item.is_empty():
@@ -447,6 +463,7 @@ func _update_ui() -> void:
 	var active := _active()
 	inspect_button.disabled = active.is_empty()
 	pin_button.disabled = active.is_empty()
+	lifecycle_button.disabled = active.is_empty() or Palette.is_dir(active.get("kind", "")) or active.get("kind", "") == "submodule"
 	open_button.disabled = active.is_empty() or active.get("kind", "") == "submodule"
 	diff_button.disabled = active.is_empty() or Palette.is_dir(active.get("kind", "")) or (data.get("comparison", false) and active.get("status", "") == "unchanged")
 	_caption({})

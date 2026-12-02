@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Workspace = preload("res://components/spatial/workspace_model.gd")
+const Store = preload("res://components/spatial/workspace_store.gd")
 const FIRST := "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 const SECOND := "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 const SHA256 := "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
@@ -118,7 +119,7 @@ func _persistence() -> void:
 	var path := ProjectSettings.globalize_path(directory.path_join(identity.sha256_text() + ".json"))
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file != null:
-		file.store_string(JSON.stringify({"schema_version": 2, "repository": identity}))
+		file.store_string(JSON.stringify({"schema_version": Store.SPATIAL_VERSION + 1, "repository": identity}))
 		file.close()
 	loaded.select([FIRST])
 	_check(loaded.load_repository(identity, true) == ERR_FILE_UNRECOGNIZED and loaded.selection.has(FIRST),

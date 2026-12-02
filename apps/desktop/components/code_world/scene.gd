@@ -30,6 +30,8 @@ var boxing := false
 var additive_box := false
 var marquee := Rect2()
 var animation: Tween
+var analysis := {}
+var color_dim := false
 var font := UI.font()
 var label_background := UI.box(Color(UI.BG, 0.92), Color(UI.LINE_STRONG, 0.7), 4, 0)
 
@@ -112,10 +114,14 @@ func display(data: Dictionary, options: Dictionary, selected: Dictionary, animat
 		animation.kill()
 	animation = null
 	selection = selected
+	color_dim = options.focus == "dim"
 	_hover({})
 	labels.clear()
 	var records: Array[Dictionary] = []
 	var compare: bool = data.get("comparison", false)
+	var overlay := _scoped_analysis(data)
+	var no_analysis := {}
+	var colors: Dictionary = overlay.get("colors", {})
 	var sides: Array = ["old", "new"] if pair else ["combined"]
 	for entry: Dictionary in data.get("entries", []):
 		var status: String = entry.get("status", "unchanged")
@@ -148,19 +154,20 @@ func display(data: Dictionary, options: Dictionary, selected: Dictionary, animat
 			if pair:
 				origin.x += -SIDE_OFFSET if old else SIDE_OFFSET
 			var box := AABB(origin - Vector3(dimensions.x, 0, dimensions.z) * 0.5, dimensions)
-			var tint := Palette.color_for(kind, label)
-			var change: Color = Palette.STATUS.get(status, tint)
+			var base_tint := Palette.color_for(kind, label)
+			var change: Color = Palette.STATUS.get(status, base_tint)
 			if compare:
-				tint = change if status != "unchanged" else tint.darkened(0.42)
-			if selection.has(key):
-				tint = tint.lerp(Color.WHITE, 0.62)
-			elif options.focus == "dim":
-				tint = tint.darkened(0.72)
+				base_tint = change if status != "unchanged" else base_tint.darkened(0.42)
+			var analysis_key := key if actual_path == entry.path else Palette.key(actual_path)
+			if not old and overlay.get("filter", false) and not overlay.get("pending", false) and not colors.has(analysis_key):
+				continue
+			var tint := Blocks.tint(base_tint, analysis_key, no_analysis if old else overlay, selection.has(key), color_dim)
 			var old_path: PackedByteArray = entry.get("old_path", entry.path)
 			var old_key := Palette.key(old_path) if not old_path.is_empty() else key
 			var record := {"key": side + key, "old_key": side + old_key, "identity": key, "entry": entry,
 				"box": box, "tint": tint, "change_tint": change, "status": status, "old": old,
-				"kind": kind, "label": label, "path": actual_path, "side": side, "gone": gone}
+				"kind": kind, "label": label, "path": actual_path, "side": side, "gone": gone,
+				"analysis_key": analysis_key, "base_tint": base_tint}
 			records.append(record)
 			if Palette.is_dir(kind) or records.size() <= 32:
 				labels.append(record)
@@ -171,6 +178,23 @@ func display(data: Dictionary, options: Dictionary, selected: Dictionary, animat
 		animation.tween_callback(transition_finished.emit)
 	else:
 		queue_redraw()
+
+func _scoped_analysis(data: Dictionary) -> Dictionary:
+	if analysis.get("enabled", false) and analysis.get("commit") == data.get("commit") and \
+			analysis.get("directory") == data.get("directory") and analysis.get("offset") == data.get("offset"):
+		return analysis
+	return {}
+
+func recolor(data: Dictionary, overlay: Dictionary) -> bool:
+	var previous := _scoped_analysis(data)
+	analysis = overlay
+	var next := _scoped_analysis(data)
+	if previous.get("filter", false) or next.get("filter", false):
+		return false
+	# The normal transition will repaint using the newly installed overlay.
+	if not animation or not animation.is_running():
+		blocks.recolor(next, selection, color_dim)
+	return true
 
 func _step_animation(weight: float) -> void:
 	blocks.interpolate(weight)
