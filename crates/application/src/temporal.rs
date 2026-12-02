@@ -152,7 +152,7 @@ mod tests {
         assert_eq!(timeline.committer.rows, [2, 0, 1, 3]);
         assert_eq!(timeline.committer.conflicts, [0]);
         assert_eq!(timeline.author.rows, [3, 1, 2, 0]);
-        assert_eq!(timeline.author.conflicts, []);
+        assert!(timeline.author.conflicts.is_empty());
         assert_eq!(timeline.calendar_cursor(DateBasis::Committer, 4), 0);
         assert_eq!(timeline.calendar_cursor(DateBasis::Committer, 5), 2);
         assert_eq!(timeline.calendar_cursor(DateBasis::Author, 20), 2);

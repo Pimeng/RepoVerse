@@ -6,6 +6,7 @@ mod comparison;
 mod index;
 mod inspection;
 mod related;
+pub mod research;
 mod search;
 mod slice;
 mod snapshot;

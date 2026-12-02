@@ -13,3 +13,4 @@ godot = { version = "=0.4.5", default-features = false, features = ["api-4-5"] }
 repoverse-core.workspace = true
 repoverse-git.workspace = true
 repoverse-application.workspace = true
+serde_json.workspace = true

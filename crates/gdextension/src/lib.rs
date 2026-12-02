@@ -4,6 +4,7 @@ mod code_world;
 mod convert;
 mod historical;
 mod patch;
+mod research;
 mod spatial;
 mod workspace_geometry;
 
