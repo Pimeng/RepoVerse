@@ -77,36 +77,52 @@ func _run() -> void:
 	print("REPOVERSE_PID ", OS.get_process_id())
 	await _paint()
 	print("REPOVERSE_MEMORY empty")
+	var results: Array[Dictionary] = []
+	for cycle in clampi(_arg("--cycles", "1").to_int(), 1, 3):
+		if not await _run_cycle(cycle):
+			return
+		results.append(data)
+	data = results[0]
+	if results.size() > 1:
+		data.repeat_cycles = results.slice(1)
+	print("REPOVERSE_BENCH ", JSON.stringify(data))
+	quit()
+
+func _memory(label: String) -> void:
+	print("REPOVERSE_MEMORY ", label + str(data.get("cycle_suffix", "")))
+
+func _run_cycle(cycle: int) -> bool:
 	var started := Time.get_ticks_usec()
 	app.open_repository(_arg("--repository"))
 	if not await _wait(func() -> bool: return not app.selected.is_empty(), "repository open"):
-		return
+		return false
 	var tip := app.selected
 	data = {"commit": tip, "captured_commits": app.session.get("covered", 0), "loaded_rows": app.session.count,
 		"open_ms": _elapsed(started), "vsync": DisplayServer.window_get_vsync_mode(),
 		"window_px": [root.size.x, root.size.y], "engine": Engine.get_version_info().string,
 		"adapter": RenderingServer.get_video_adapter_name(), "renderer": RenderingServer.get_current_rendering_method()}
+	if cycle > 0:
+		data.cycle_suffix = "_cycle_" + str(cycle + 1)
 	app._show_view(app.CODE_VIEW)
 	if not await _wait(func() -> bool: return app.code_world.data.get("commit", "") == tip, "Code World open"):
-		return
+		return false
 	await _paint()
-	print("REPOVERSE_MEMORY city")
+	_memory("city")
 	var success := false
 	if _arg("--exercise") == "cancel":
 		success = await _cancel_scene(tip)
 	else:
 		success = await _overlays(tip)
 	if not success:
-		return
+		return false
 	app.close_repository()
 	if not _check(app.session.is_empty() and app.historical_tools.analytics.data.is_empty(), "analysis state remained after close"):
-		return
+		return false
 	await create_timer(2).timeout
-	print("REPOVERSE_MEMORY closed_2s")
+	_memory("closed_2s")
 	await create_timer(6).timeout
-	print("REPOVERSE_MEMORY closed_8s")
-	print("REPOVERSE_BENCH ", JSON.stringify(data))
-	quit()
+	_memory("closed_8s")
+	return true
 
 func _cancel_scene(tip: String) -> bool:
 	var analytics := app.historical_tools.analytics
@@ -117,7 +133,7 @@ func _cancel_scene(tip: String) -> bool:
 	_start_frames()
 	if not await _wait(func() -> bool: return _progress() >= 20, "live history scan"):
 		return false
-	print("REPOVERSE_MEMORY scanning")
+	_memory("scanning")
 	for iteration in 36:
 		camera.look_by(Vector2(0.7, 0.2))
 		await process_frame
@@ -178,7 +194,7 @@ func _overlays(tip: String) -> bool:
 	if not _check(data.root_colors > 0, "first heatmap did not color any actual lots"):
 		return false
 	data.root_render = city.city.stats()
-	print("REPOVERSE_MEMORY root_heatmap")
+	_memory("root_heatmap")
 	var folder := _arg("--district").to_utf8_buffer()
 	if not folder.is_empty():
 		city.city.directory_requested.emit(folder)
@@ -186,7 +202,7 @@ func _overlays(tip: String) -> bool:
 			"directory heatmap page"):
 			return false
 		await _paint()
-		print("REPOVERSE_MEMORY directory_heatmap")
+		_memory("directory_heatmap")
 	data.visible_lots = city.data.entries.size()
 	data.directory_children = city.data.total
 	data.directory_render = city.city.stats()
@@ -211,5 +227,5 @@ func _overlays(tip: String) -> bool:
 	data.metric_switch_synchronous_ms = synchronous_ms
 	data.switch_new_queries = calls[0]
 	data.switch_transform_uploads = city.city.scene.blocks.upload_count - before_uploads
-	return _check(analytics.data.commit == tip and calls[0] == 0 and camera == city.city.scene.camera.capture_state(),
-		"metric switching reissued analysis or moved the camera")
+	return _check(analytics.data.commit == tip and calls[0] == 0 and data.switch_transform_uploads == 0 and
+		camera == city.city.scene.camera.capture_state(), "metric switching reissued analysis, re-uploaded transforms or moved the camera")

@@ -1,0 +1,170 @@
+{
+  "phase": "before_color_only_updates",
+  "cases": {
+    "city-10000": {
+      "adapter": "NVIDIA GeForce RTX 5060 Ti",
+      "captured_commits": 4,
+      "commit": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+      "coverage": {
+        "boundary": "root",
+        "cache_bytes": 1732608,
+        "cache_hits": 0,
+        "complete": true,
+        "copies": true,
+        "end": 1704412800,
+        "format": "sha1",
+        "git_batches": 1,
+        "merges": true,
+        "newest": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+        "oldest": "078f4032f495197b71d1fae3673e077ce5c70bb6",
+        "rename_policy": "destination_path",
+        "renames": true,
+        "renames_limited": false,
+        "reused": false,
+        "scanned": 4,
+        "scanned_changes": 10006,
+        "snapshot_time": 1704412800,
+        "start": null,
+        "time_field": "committer",
+        "traversal": "first_parent",
+        "tree": "75de22c69b2be3866ba13d7e1b062189d437aa33"
+      },
+      "directory_children": 3332,
+      "engine": "4.6.3-stable (official)",
+      "first_heatmap_ms": 344.913,
+      "frames": {
+        "count": 20,
+        "long_over_33_33_ms": 20,
+        "max": 38.399,
+        "p50": 36.563,
+        "p95": 37.685,
+        "p99": 38.399,
+        "raw_ms": [
+          36.842,
+          36.854,
+          36.814,
+          36.838,
+          38.399,
+          37.685,
+          35.471,
+          36.563,
+          37.538,
+          37.434,
+          37.633,
+          36.678,
+          35.16,
+          36.561,
+          36.327,
+          36.313,
+          36.015,
+          36.06,
+          35.606,
+          36.167
+        ]
+      },
+      "loaded_rows": 4,
+      "metric_switch_synchronous_ms": [
+        34.185,
+        34.755,
+        34.759,
+        34.774,
+        34.725,
+        36.207,
+        35.373,
+        33.423,
+        34.518,
+        35.293,
+        35.343,
+        35.392,
+        34.704,
+        33.124,
+        34.534,
+        34.296,
+        34.27,
+        33.768,
+        34.058,
+        33.5,
+        34.15
+      ],
+      "metric_switch_to_paint_ms": [
+        36.199,
+        36.802,
+        36.89,
+        36.827,
+        36.788,
+        38.71,
+        37.368,
+        35.415,
+        36.645,
+        37.511,
+        37.539,
+        37.501,
+        36.765,
+        35.094,
+        36.504,
+        36.35,
+        36.534,
+        35.771,
+        36.125,
+        35.629,
+        36.21
+      ],
+      "open_ms": 449.243,
+      "renderer": "gl_compatibility",
+      "root_colors": 7,
+      "switch_new_queries": 0,
+      "visible_lots": 1024,
+      "vsync": 1,
+      "window_px": [
+        1440,
+        900
+      ],
+      "head": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+      "memory": {
+        "empty": {
+          "working_mib": 218.76,
+          "peak_mib": 218.76,
+          "private_mib": 216.76,
+          "gpu_dedicated_mib": 52.0,
+          "gpu_shared_mib": 21.17
+        },
+        "city": {
+          "working_mib": 232.82,
+          "peak_mib": 232.82,
+          "private_mib": 257.66,
+          "gpu_dedicated_mib": 72.02,
+          "gpu_shared_mib": 27.16
+        },
+        "root_heatmap": {
+          "working_mib": 245.71,
+          "peak_mib": 248.57,
+          "private_mib": 271.04,
+          "gpu_dedicated_mib": 67.76,
+          "gpu_shared_mib": 27.16
+        },
+        "directory_heatmap": {
+          "working_mib": 267.73,
+          "peak_mib": 267.73,
+          "private_mib": 293.46,
+          "gpu_dedicated_mib": 65.38,
+          "gpu_shared_mib": 27.16
+        },
+        "closed_2s": {
+          "working_mib": 247.6,
+          "peak_mib": 270.75,
+          "private_mib": 268.77,
+          "gpu_dedicated_mib": 65.38,
+          "gpu_shared_mib": 27.16
+        },
+        "closed_8s": {
+          "working_mib": 246.76,
+          "peak_mib": 270.75,
+          "private_mib": 256.42,
+          "gpu_dedicated_mib": 65.38,
+          "gpu_shared_mib": 27.16
+        }
+      },
+      "host": "Windows-11-10.0.26200-SP0"
+    }
+  }
+}

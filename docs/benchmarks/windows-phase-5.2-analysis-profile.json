@@ -1,0 +1,1275 @@
+{
+  "system": "Windows",
+  "os_version": "10.0.26200",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+  "git_version": "git version 2.55.0.windows.5",
+  "rust_version": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "source_commit_at_invocation": "772848ff4bdbf603e124fb30f505794b488f2684",
+  "profile_executable_sha256": "03ab81d83e54ff627141562b9a563bac62e1f51470d8493cfe4b914c81158ca4",
+  "cases": {
+    "history-100": {
+      "backend": [
+        {
+          "anchor": "6027bdb27261d097f04eeb71a551bbf131c01ee5",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 2,
+            "diff_tree": 1,
+            "rev_list": 1,
+            "total_after_open": 4
+          },
+          "compared_commits": 100,
+          "comparisons_per_second": 762.7485797621446,
+          "file_changes": 101,
+          "path_commits": 100,
+          "raw_diff_bytes": 16525,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 64.731,
+            "metadata": 32.609,
+            "total": 131.105,
+            "walk": 33.693
+          },
+          "process_memory": {
+            "samples": 45,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.89,
+              "peak_mib": 1.89,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 5.25,
+              "peak_mib": 5.29,
+              "private_mib": 1.07
+            },
+            "after_join": {
+              "working_mib": 5.25,
+              "peak_mib": 5.29,
+              "private_mib": 0.96
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 101,
+              "comparisons": 100,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 73728,
+              "sqlite_hits": 0
+            },
+            "entries": 2,
+            "ms": 214.768,
+            "total_entries": 2
+          },
+          "anchor": "6027bdb27261d097f04eeb71a551bbf131c01ee5",
+          "cache_clear_ms": 1.626,
+          "captured_commits": 100,
+          "close_after_cancel_ms": 0.233,
+          "close_cold_ms": 0.668,
+          "in_memory_projection": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "Root",
+              "changes": 101,
+              "comparisons": 100,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 73728,
+              "sqlite_hits": 0
+            },
+            "entries": 1,
+            "ms": 1.581,
+            "total_entries": 1
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 101,
+              "comparisons": 100,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 77824,
+              "sqlite_hits": 0
+            },
+            "events": 100,
+            "ms": 262.866,
+            "selected_size_bytes": 45
+          },
+          "live_cancel": {
+            "ack_ms": 4.592,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 117.238
+          },
+          "loaded_rows": 100,
+          "open_cold_ms": 474.904,
+          "open_warm_ms": 429.29,
+          "sqlite_before_analysis_bytes": 53248,
+          "sqlite_warm": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 101,
+              "comparisons": 100,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 73728,
+              "sqlite_hits": 1
+            },
+            "entries": 2,
+            "ms": 137.262,
+            "total_entries": 2
+          },
+          "process_memory": {
+            "samples": 82,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.93,
+              "peak_mib": 1.93,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 7.67,
+              "peak_mib": 7.72,
+              "private_mib": 2.37
+            },
+            "after_join": {
+              "working_mib": 7.24,
+              "peak_mib": 7.72,
+              "private_mib": 1.44
+            }
+          }
+        }
+      ]
+    },
+    "history-10000": {
+      "backend": [
+        {
+          "anchor": "8cf505ee0c865ed7f19d4f7b7534e2a6220ab86f",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 4,
+            "diff_tree": 3,
+            "rev_list": 1,
+            "total_after_open": 8
+          },
+          "compared_commits": 10000,
+          "comparisons_per_second": 18712.637879394053,
+          "file_changes": 10001,
+          "path_commits": 10000,
+          "raw_diff_bytes": 1640125,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 292.417,
+            "metadata": 143.273,
+            "total": 534.398,
+            "walk": 93.498
+          },
+          "process_memory": {
+            "samples": 53,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.92,
+              "peak_mib": 1.92,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 9.12,
+              "peak_mib": 11.98,
+              "private_mib": 6.02
+            },
+            "after_join": {
+              "working_mib": 6.41,
+              "peak_mib": 11.98,
+              "private_mib": 2.34
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 10001,
+              "comparisons": 10000,
+              "complete": true,
+              "git_diff_batches": 10,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 1761280,
+              "sqlite_hits": 0
+            },
+            "entries": 2,
+            "ms": 1358.789,
+            "total_entries": 2
+          },
+          "anchor": "8cf505ee0c865ed7f19d4f7b7534e2a6220ab86f",
+          "cache_clear_ms": 1.605,
+          "captured_commits": 10000,
+          "close_after_cancel_ms": 0.829,
+          "close_cold_ms": 1.768,
+          "in_memory_projection": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "Root",
+              "changes": 10001,
+              "comparisons": 10000,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 1761280,
+              "sqlite_hits": 0
+            },
+            "entries": 1,
+            "ms": 1.616,
+            "total_entries": 1
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "EventLimit",
+              "changes": 2049,
+              "comparisons": 2049,
+              "complete": false,
+              "git_diff_batches": 3,
+              "oldest": "8d4dfebd3666a2d8da5e24535705622aaba4d779",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 692224,
+              "sqlite_hits": 0
+            },
+            "events": 2048,
+            "ms": 734.308,
+            "selected_size_bytes": 47
+          },
+          "live_cancel": {
+            "ack_ms": 4.621,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 185.065
+          },
+          "loaded_rows": 256,
+          "open_cold_ms": 567.103,
+          "open_warm_ms": 506.172,
+          "sqlite_before_analysis_bytes": 106496,
+          "sqlite_warm": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 10001,
+              "comparisons": 10000,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 1761280,
+              "sqlite_hits": 10
+            },
+            "entries": 2,
+            "ms": 572.501,
+            "total_entries": 2
+          },
+          "process_memory": {
+            "samples": 130,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.91,
+              "peak_mib": 1.91,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 12.44,
+              "peak_mib": 13.49,
+              "private_mib": 8.37
+            },
+            "after_join": {
+              "working_mib": 7.61,
+              "peak_mib": 13.49,
+              "private_mib": 3.0
+            }
+          }
+        }
+      ]
+    },
+    "history-100000": {
+      "backend": [
+        {
+          "anchor": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 26,
+            "diff_tree": 25,
+            "rev_list": 1,
+            "total_after_open": 52
+          },
+          "compared_commits": 100000,
+          "comparisons_per_second": 21349.517520118614,
+          "file_changes": 100001,
+          "path_commits": 100000,
+          "raw_diff_bytes": 16400125,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 2644.799,
+            "metadata": 1349.748,
+            "total": 4683.947,
+            "walk": 638.2
+          },
+          "process_memory": {
+            "samples": 135,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.92,
+              "peak_mib": 1.92,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 16.95,
+              "peak_mib": 19.11,
+              "private_mib": 14.68
+            },
+            "after_join": {
+              "working_mib": 6.23,
+              "peak_mib": 19.11,
+              "private_mib": 2.21
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 100001,
+              "comparisons": 100000,
+              "complete": true,
+              "git_diff_batches": 98,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 16572416,
+              "sqlite_hits": 0
+            },
+            "entries": 2,
+            "ms": 10472.313,
+            "total_entries": 2
+          },
+          "anchor": "bb789abf150969f4c5531b3142a27d9528c8b9fb",
+          "cache_clear_ms": 3.034,
+          "captured_commits": 100000,
+          "close_after_cancel_ms": 3.676,
+          "close_cold_ms": 4.183,
+          "in_memory_projection": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "Root",
+              "changes": 100001,
+              "comparisons": 100000,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 16572416,
+              "sqlite_hits": 0
+            },
+            "entries": 1,
+            "ms": 1.532,
+            "total_entries": 1
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "EventLimit",
+              "changes": 2049,
+              "comparisons": 2049,
+              "complete": false,
+              "git_diff_batches": 3,
+              "oldest": "3cf592ce8440688a2c99f47ec0badd7cb71a6735",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 692224,
+              "sqlite_hits": 0
+            },
+            "events": 2048,
+            "ms": 1233.269,
+            "selected_size_bytes": 48
+          },
+          "live_cancel": {
+            "ack_ms": 4.7,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 744.24
+          },
+          "loaded_rows": 256,
+          "open_cold_ms": 1049.891,
+          "open_warm_ms": 944.034,
+          "sqlite_before_analysis_bytes": 106496,
+          "sqlite_warm": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 100001,
+              "comparisons": 100000,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "f4706b3f468f1ad4dc29a1872961d6430481fe4b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 16572416,
+              "sqlite_hits": 98
+            },
+            "entries": 2,
+            "ms": 4780.032,
+            "total_entries": 2
+          },
+          "process_memory": {
+            "samples": 443,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.91,
+              "peak_mib": 1.91,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 26.49,
+              "peak_mib": 27.23,
+              "private_mib": 22.62
+            },
+            "after_join": {
+              "working_mib": 8.09,
+              "peak_mib": 27.23,
+              "private_mib": 4.15
+            }
+          }
+        }
+      ]
+    },
+    "history-1000000": {
+      "backend": [
+        {
+          "anchor": "834473d5113a591f264e67531668c676c5a885ba",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 246,
+            "diff_tree": 245,
+            "rev_list": 1,
+            "total_after_open": 492
+          },
+          "compared_commits": 1000000,
+          "comparisons_per_second": 13310.073589307194,
+          "file_changes": 1000001,
+          "path_commits": 1000000,
+          "raw_diff_bytes": 164000125,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 42257.923,
+            "metadata": 21998.697,
+            "total": 75131.065,
+            "walk": 10457.902
+          },
+          "process_memory": {
+            "samples": 1487,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.92,
+              "peak_mib": 1.92,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 91.04,
+              "peak_mib": 91.06,
+              "private_mib": 89.67
+            },
+            "after_join": {
+              "working_mib": 7.61,
+              "peak_mib": 91.06,
+              "private_mib": 4.05
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "CommitLimit",
+              "changes": 100000,
+              "comparisons": 100000,
+              "complete": false,
+              "git_diff_batches": 98,
+              "oldest": "a166e4bd5f1d0de4a111210a781144307ae77543",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 16572416,
+              "sqlite_hits": 0
+            },
+            "entries": 2,
+            "ms": 12275.852,
+            "total_entries": 2
+          },
+          "anchor": "834473d5113a591f264e67531668c676c5a885ba",
+          "cache_clear_ms": 3.049,
+          "captured_commits": 1000000,
+          "close_after_cancel_ms": 33.867,
+          "close_cold_ms": 35.412,
+          "in_memory_projection": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "CommitLimit",
+              "changes": 100000,
+              "comparisons": 100000,
+              "complete": false,
+              "git_diff_batches": 0,
+              "oldest": "a166e4bd5f1d0de4a111210a781144307ae77543",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 16572416,
+              "sqlite_hits": 0
+            },
+            "entries": 1,
+            "ms": 1.529,
+            "total_entries": 1
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "EventLimit",
+              "changes": 2049,
+              "comparisons": 2049,
+              "complete": false,
+              "git_diff_batches": 3,
+              "oldest": "84b2b6ebed7af832ad932b2e86e02af47be30a7b",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 692224,
+              "sqlite_hits": 0
+            },
+            "events": 2048,
+            "ms": 1527.337,
+            "selected_size_bytes": 49
+          },
+          "live_cancel": {
+            "ack_ms": 4.596,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 847.393
+          },
+          "loaded_rows": 256,
+          "open_cold_ms": 6151.03,
+          "open_warm_ms": 6191.654,
+          "sqlite_before_analysis_bytes": 106496,
+          "sqlite_warm": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "CommitLimit",
+              "changes": 100000,
+              "comparisons": 100000,
+              "complete": false,
+              "git_diff_batches": 0,
+              "oldest": "a166e4bd5f1d0de4a111210a781144307ae77543",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 16572416,
+              "sqlite_hits": 98
+            },
+            "entries": 2,
+            "ms": 5365.383,
+            "total_entries": 2
+          },
+          "process_memory": {
+            "samples": 818,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.89,
+              "peak_mib": 1.89,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 96.06,
+              "peak_mib": 96.69,
+              "private_mib": 94.26
+            },
+            "after_join": {
+              "working_mib": 8.04,
+              "peak_mib": 96.69,
+              "private_mib": 2.45
+            }
+          }
+        }
+      ]
+    },
+    "city-10000": {
+      "backend": [
+        {
+          "anchor": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 2,
+            "diff_tree": 1,
+            "rev_list": 1,
+            "total_after_open": 4
+          },
+          "compared_commits": 4,
+          "comparisons_per_second": 21.35525806494668,
+          "file_changes": 10006,
+          "path_commits": 4,
+          "raw_diff_bytes": 1704074,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 125.848,
+            "metadata": 32.401,
+            "total": 187.308,
+            "walk": 28.21
+          },
+          "process_memory": {
+            "samples": 45,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.92,
+              "peak_mib": 1.92,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 7.05,
+              "peak_mib": 11.68,
+              "private_mib": 2.95
+            },
+            "after_join": {
+              "working_mib": 5.38,
+              "peak_mib": 11.68,
+              "private_mib": 1.17
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 10006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "078f4032f495197b71d1fae3673e077ce5c70bb6",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 1732608,
+              "sqlite_hits": 0
+            },
+            "entries": 7,
+            "ms": 302.0,
+            "total_entries": 7
+          },
+          "anchor": "b35975b9dbbb27a8f9bd865571f7def7bb60a116",
+          "cache_clear_ms": 1.571,
+          "captured_commits": 4,
+          "close_after_cancel_ms": 0.237,
+          "close_cold_ms": 5.931,
+          "in_memory_projection": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "Root",
+              "changes": 10006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "078f4032f495197b71d1fae3673e077ce5c70bb6",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 1732608,
+              "sqlite_hits": 0
+            },
+            "entries": 1024,
+            "ms": 1.481,
+            "total_entries": 3332
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 10006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "078f4032f495197b71d1fae3673e077ce5c70bb6",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 1736704,
+              "sqlite_hits": 0
+            },
+            "events": 3,
+            "ms": 361.771,
+            "selected_size_bytes": 115
+          },
+          "live_cancel": {
+            "ack_ms": 3.168,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 142.73
+          },
+          "loaded_rows": 4,
+          "open_cold_ms": 444.09,
+          "open_warm_ms": 414.243,
+          "sqlite_before_analysis_bytes": 20480,
+          "sqlite_warm": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 10006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "078f4032f495197b71d1fae3673e077ce5c70bb6",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 1732608,
+              "sqlite_hits": 1
+            },
+            "entries": 7,
+            "ms": 189.994,
+            "total_entries": 7
+          },
+          "process_memory": {
+            "samples": 87,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.92,
+              "peak_mib": 1.92,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 16.64,
+              "peak_mib": 22.6,
+              "private_mib": 12.62
+            },
+            "after_join": {
+              "working_mib": 8.21,
+              "peak_mib": 22.6,
+              "private_mib": 2.75
+            }
+          }
+        }
+      ]
+    },
+    "city-100000": {
+      "backend": [
+        {
+          "anchor": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 2,
+            "diff_tree": 1,
+            "rev_list": 1,
+            "total_after_open": 4
+          },
+          "compared_commits": 4,
+          "comparisons_per_second": 5.709215930539395,
+          "file_changes": 100006,
+          "path_commits": 4,
+          "raw_diff_bytes": 17034074,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 633.151,
+            "metadata": 29.351,
+            "total": 700.622,
+            "walk": 29.512
+          },
+          "process_memory": {
+            "samples": 55,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.94,
+              "peak_mib": 1.94,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 65.24,
+              "peak_mib": 75.34,
+              "private_mib": 67.41
+            },
+            "after_join": {
+              "working_mib": 5.34,
+              "peak_mib": 75.34,
+              "private_mib": 1.08
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 100006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "d2abc93060822128df57fdb010fc907e78f5d018",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 20480,
+              "sqlite_hits": 0
+            },
+            "entries": 7,
+            "ms": 1215.801,
+            "total_entries": 7
+          },
+          "anchor": "58d7eb703bf3b206486e4376eda8bf87297152e7",
+          "cache_clear_ms": 1.581,
+          "captured_commits": 4,
+          "close_after_cancel_ms": 0.961,
+          "close_cold_ms": 52.166,
+          "in_memory_projection": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "Root",
+              "changes": 100006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "d2abc93060822128df57fdb010fc907e78f5d018",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 20480,
+              "sqlite_hits": 0
+            },
+            "entries": 1024,
+            "ms": 1.559,
+            "total_entries": 33332
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 100006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "d2abc93060822128df57fdb010fc907e78f5d018",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 24576,
+              "sqlite_hits": 0
+            },
+            "events": 3,
+            "ms": 886.262,
+            "selected_size_bytes": 115
+          },
+          "live_cancel": {
+            "ack_ms": 15.493,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 437.521
+          },
+          "loaded_rows": 4,
+          "open_cold_ms": 428.881,
+          "open_warm_ms": 401.629,
+          "sqlite_before_analysis_bytes": 20480,
+          "sqlite_warm": {
+            "authors": 1,
+            "committers": 1,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 100006,
+              "comparisons": 4,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "d2abc93060822128df57fdb010fc907e78f5d018",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 20480,
+              "sqlite_hits": 0
+            },
+            "entries": 7,
+            "ms": 1214.721,
+            "total_entries": 7
+          },
+          "process_memory": {
+            "samples": 142,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.93,
+              "peak_mib": 1.93,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 131.65,
+              "peak_mib": 135.54,
+              "private_mib": 137.34
+            },
+            "after_join": {
+              "working_mib": 8.8,
+              "peak_mib": 135.54,
+              "private_mib": 4.32
+            }
+          }
+        }
+      ]
+    },
+    "git-history": {
+      "backend": [
+        {
+          "anchor": "566b6997dd4710b625c0882cf10a7443bf52d183",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 8,
+            "diff_tree": 7,
+            "rev_list": 1,
+            "total_after_open": 16
+          },
+          "compared_commits": 24583,
+          "comparisons_per_second": 1074.594251932706,
+          "file_changes": 96443,
+          "path_commits": 24583,
+          "raw_diff_bytes": 15072554,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 22139.222,
+            "metadata": 447.867,
+            "total": 22876.542,
+            "walk": 264.063
+          },
+          "process_memory": {
+            "samples": 495,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.94,
+              "peak_mib": 1.94,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 21.71,
+              "peak_mib": 24.31,
+              "private_mib": 18.27
+            },
+            "after_join": {
+              "working_mib": 6.91,
+              "peak_mib": 24.31,
+              "private_mib": 2.93
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 722,
+            "committers": 23,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 96443,
+              "comparisons": 24583,
+              "complete": true,
+              "git_diff_batches": 25,
+              "oldest": "e83c5163316f89bfbde7d9ab23ca2e25604af290",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 15482880,
+              "sqlite_hits": 0
+            },
+            "entries": 563,
+            "ms": 26278.921,
+            "total_entries": 563
+          },
+          "anchor": "566b6997dd4710b625c0882cf10a7443bf52d183",
+          "cache_clear_ms": 2.816,
+          "captured_commits": 83187,
+          "close_after_cancel_ms": 3.956,
+          "close_cold_ms": 7.787,
+          "in_memory_projection": {
+            "authors": 722,
+            "committers": 23,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "Root",
+              "changes": 96443,
+              "comparisons": 24583,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "e83c5163316f89bfbde7d9ab23ca2e25604af290",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 15482880,
+              "sqlite_hits": 0
+            },
+            "entries": 130,
+            "ms": 1.052,
+            "total_entries": 130
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 96443,
+              "comparisons": 24583,
+              "complete": true,
+              "git_diff_batches": 25,
+              "oldest": "e83c5163316f89bfbde7d9ab23ca2e25604af290",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 15503360,
+              "sqlite_hits": 0
+            },
+            "events": 419,
+            "ms": 25707.722,
+            "selected_size_bytes": 62349
+          },
+          "live_cancel": {
+            "ack_ms": 6.205,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 406.179
+          },
+          "loaded_rows": 256,
+          "open_cold_ms": 1165.296,
+          "open_warm_ms": 1114.259,
+          "sqlite_before_analysis_bytes": 352256,
+          "sqlite_warm": {
+            "authors": 722,
+            "committers": 23,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 96443,
+              "comparisons": 24583,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "e83c5163316f89bfbde7d9ab23ca2e25604af290",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 15482880,
+              "sqlite_hits": 25
+            },
+            "entries": 563,
+            "ms": 1626.204,
+            "total_entries": 563
+          },
+          "process_memory": {
+            "samples": 1182,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.92,
+              "peak_mib": 1.92,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 31.43,
+              "peak_mib": 34.23,
+              "private_mib": 27.64
+            },
+            "after_join": {
+              "working_mib": 9.6,
+              "peak_mib": 34.23,
+              "private_mib": 3.79
+            }
+          }
+        }
+      ]
+    },
+    "repoverse": {
+      "backend": [
+        {
+          "anchor": "d3d74364715a7c7d191d6c5b1c2ea7f87cc8ed8d",
+          "batch_commits": 4096,
+          "commands": {
+            "cat_file": 2,
+            "diff_tree": 1,
+            "rev_list": 1,
+            "total_after_open": 4
+          },
+          "compared_commits": 31,
+          "comparisons_per_second": 123.14033270928991,
+          "file_changes": 503,
+          "path_commits": 31,
+          "raw_diff_bytes": 90213,
+          "reached_root": true,
+          "rename_detection_limited": false,
+          "timings_ms": {
+            "diffs": 193.483,
+            "metadata": 29.175,
+            "total": 251.745,
+            "walk": 28.993
+          },
+          "process_memory": {
+            "samples": 47,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.92,
+              "peak_mib": 1.92,
+              "private_mib": 0.41
+            },
+            "peak": {
+              "working_mib": 5.41,
+              "peak_mib": 5.53,
+              "private_mib": 1.29
+            },
+            "after_join": {
+              "working_mib": 5.39,
+              "peak_mib": 5.53,
+              "private_mib": 1.22
+            }
+          }
+        }
+      ],
+      "worker": [
+        {
+          "analytics_cold": {
+            "authors": 2,
+            "committers": 2,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 503,
+              "comparisons": 31,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "b5a1c9feada6118210405e9839590cdbaabb9945",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 135168,
+              "sqlite_hits": 0
+            },
+            "entries": 13,
+            "ms": 363.395,
+            "total_entries": 13
+          },
+          "anchor": "d3d74364715a7c7d191d6c5b1c2ea7f87cc8ed8d",
+          "cache_clear_ms": 1.625,
+          "captured_commits": 35,
+          "close_after_cancel_ms": 0.23,
+          "close_cold_ms": 0.812,
+          "in_memory_projection": {
+            "authors": 2,
+            "committers": 2,
+            "coverage": {
+              "aggregation_reused": true,
+              "boundary": "Root",
+              "changes": 503,
+              "comparisons": 31,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "b5a1c9feada6118210405e9839590cdbaabb9945",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 135168,
+              "sqlite_hits": 0
+            },
+            "entries": 32,
+            "ms": 1.533,
+            "total_entries": 32
+          },
+          "lifecycle_cold": {
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 503,
+              "comparisons": 31,
+              "complete": true,
+              "git_diff_batches": 1,
+              "oldest": "b5a1c9feada6118210405e9839590cdbaabb9945",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 139264,
+              "sqlite_hits": 0
+            },
+            "events": 3,
+            "ms": 398.534,
+            "selected_size_bytes": 9023
+          },
+          "live_cancel": {
+            "ack_ms": 1.622,
+            "finished_before_cancel": false,
+            "latest_progress": 20,
+            "time_to_request_ms": 115.911
+          },
+          "loaded_rows": 35,
+          "open_cold_ms": 473.897,
+          "open_warm_ms": 428.284,
+          "sqlite_before_analysis_bytes": 40960,
+          "sqlite_warm": {
+            "authors": 2,
+            "committers": 2,
+            "coverage": {
+              "aggregation_reused": false,
+              "boundary": "Root",
+              "changes": 503,
+              "comparisons": 31,
+              "complete": true,
+              "git_diff_batches": 0,
+              "oldest": "b5a1c9feada6118210405e9839590cdbaabb9945",
+              "rename_detection_limited": false,
+              "sqlite_file_bytes": 135168,
+              "sqlite_hits": 1
+            },
+            "entries": 13,
+            "ms": 147.975,
+            "total_entries": 13
+          },
+          "process_memory": {
+            "samples": 88,
+            "interval_ms": 50,
+            "first_observed": {
+              "working_mib": 1.94,
+              "peak_mib": 1.94,
+              "private_mib": 0.4
+            },
+            "peak": {
+              "working_mib": 7.97,
+              "peak_mib": 8.2,
+              "private_mib": 2.49
+            },
+            "after_join": {
+              "working_mib": 7.38,
+              "peak_mib": 8.2,
+              "private_mib": 1.95
+            }
+          }
+        }
+      ]
+    }
+  }
+}

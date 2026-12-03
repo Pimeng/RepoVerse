@@ -3,6 +3,7 @@
 import argparse
 import ctypes
 from ctypes import wintypes
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -85,10 +86,12 @@ def main():
     if not 1 <= options.samples <= 100:
         parser.error("choose 1 to 100 samples")
     modes = ("backend", "worker") if options.mode == "both" else (options.mode,)
+    executable = options.exe.resolve(strict=True)
     result = {
         "system": platform.system(), "os_version": platform.version(), "cpu": platform.processor(),
         "git_version": command("git", "--version"), "rust_version": command("rustc", "--version"),
         "source_commit_at_invocation": command("git", "rev-parse", "HEAD"),
+        "profile_executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
         "cases": {},
     }
     for label, path, revision, file, directory in options.case:
@@ -102,7 +105,7 @@ def main():
             case[mode] = []
             for _ in range(options.samples):
                 print(f"{label} {mode} sample {len(case[mode]) + 1}", flush=True)
-                case[mode].append(measure(options.exe.resolve(), mode, path, commit, file, directory))
+                case[mode].append(measure(executable, mode, path, commit, file, directory))
                 options.output.parent.mkdir(parents=True, exist_ok=True)
                 options.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
