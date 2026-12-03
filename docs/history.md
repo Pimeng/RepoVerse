@@ -19,7 +19,7 @@
 
 ## Phase 5.2 · v0.6.0-alpha
 
-本轮从已发布的 `v0.5.1-alpha` 继续开发。变更分为批量 Git 查询、文件追踪与仓库聚合、桌面交互、研究记录和发布验证。夹具来源、测量环境和覆盖边界见阶段资料。[阶段报告](phase-5.2-report.md) · [性能](phase-5.2-performance.md) · [图形验收](phase-5.2-ux-audit.md)
+本轮从已发布的 `v0.5.1-alpha` 继续开发。变更分为批量 Git 查询、文件追踪与仓库聚合、桌面交互、研究记录和发布验证。便携包构建于源码提交 `5fea26eb2ed980e2aab716a18f08d7ebfb8f803f`，标签继续纳入基准、验收及发布文档。夹具来源、测量环境和覆盖边界见阶段资料。[阶段报告](phase-5.2-report.md) · [性能](phase-5.2-performance.md) · [图形验收](phase-5.2-ux-audit.md) · [便携包](releases/v0.6.0-alpha.md)
 
 ## Git 历史边界
 

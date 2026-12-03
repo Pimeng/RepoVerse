@@ -10,7 +10,7 @@ RepoVerse 是一个面向本地 Git 仓库的只读历史探索工具。桌面�
 | 桌面浏览与播放 | 已实现共享提交选择的 2D 拓扑、3D Explorer、固定快照搜索、历史切片和双向播放。 |
 | 研究工作区 | 三维工作台、可恢复的书签、关联笔记和已保存分析共用本地工作区。研究记录可预览后导出和导入。 |
 | Code World | 目录和文件对应固定提交的 Git 树。支持历史搜索、原始路径对比、文件生命周期和可切换的变更及贡献者指标。 |
-| Windows x64 桌面 | 便携包、SHA-256 校验文件和操作录屏通过 GitHub 预发布提供。[开发与验证](docs/phase-5.2-report.md) |
+| Windows x64 桌面 | 便携包、SHA-256 校验文件和操作录屏通过 GitHub 预发布提供。[版本说明](docs/releases/v0.6.0-alpha.md) · [开发与验证](docs/phase-5.2-report.md) |
 | Linux 与 macOS 桌面 | 有原生库映射和导出预设，桌面图形、安装与分发仍待实机验证。 |
 | 实验评估 | gitoxide 后端有独立的兼容性与性能测量。产品继续使用系统 Git。见 [gitoxide 评估](docs/gitoxide-evaluation.md)。 |
 
@@ -18,7 +18,7 @@ Phase 0 至 Phase 5.2 的交付范围与可追溯资料见[迭代沿革](docs/hi
 
 ## 桌面端
 
-Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[GitHub 预发布](https://github.com/Pimeng/RepoVerse/releases)
+Windows x64 用户下载 ZIP 及同名 `.sha256`，核对校验值后解压并运行 `RepoVerse.exe`。保留同目录的 `repoverse_gdextension.dll`。系统需要在 `PATH` 中提供 Git 2.48 或更新版本。便携包包含 Godot 运行时，当前 alpha 未签名。[GitHub 预发布](https://github.com/Pimeng/RepoVerse/releases/tag/v0.6.0-alpha)
 
 从源码构建需要 Rust 1.88.0、PowerShell 7 和 Godot 4.6.3 stable。Windows 需要 MSVC 链接工具，导出时还需安装同版本 Godot 导出模板。将 `REPOVERSE_GODOT` 指向可执行文件，或把 `godot` 加入 `PATH`。
 

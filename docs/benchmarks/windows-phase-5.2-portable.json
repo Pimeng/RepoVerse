@@ -1,0 +1,11 @@
+{
+  "Architecture": "Windows x64",
+  "Source": "5fea26eb2ed980e2aab716a18f08d7ebfb8f803f",
+  "SHA256": "86c6219e9db31ed6feb497b327f2c7f920084e94d433f8bd91861ed88818db64",
+  "PackedBytes": 40260502,
+  "UnpackedBytes": 111268638,
+  "ProductVersion": "0.6.0.0",
+  "Topology": "RepoVerse smoke: 4 real commits, first graph draw 0.06 ms",
+  "Spatial": "RepoVerse spatial smoke: 4 real commits, 5 submitted nodes, 0 aggregates",
+  "CodeWorld": "RepoVerse code smoke: 7 directory entries at aad3da9ae901ba72c60f8551928470a06837fc07"
+}
