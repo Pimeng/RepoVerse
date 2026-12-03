@@ -3,6 +3,7 @@ extends SceneTree
 
 const Main = preload("res://scripts/main.gd")
 const Project = preload("res://scenes/main.tscn")
+const Research = preload("res://components/research_library.gd")
 const State = preload("res://components/research_state.gd")
 const Store = preload("res://components/spatial/workspace_store.gd")
 const MISSING := "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -40,6 +41,13 @@ func _run() -> void:
 		return
 	app = Project.instantiate()
 	root.add_child(app)
+	var research := app.research
+	research.file_picker.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	research.open_import()
+	if not _check(research.file_picker.title == Research.label("Open research exchange…"),
+			"welcome import picker lost its title after changing mode"):
+		return
+	research.file_picker.hide()
 	app.spatial.persist_workspace = true
 	app.spatial.workspace._store = Store.new(folder.path_join("source"), Store.SPATIAL_VERSION)
 	app.open_repository(repository)
@@ -56,7 +64,6 @@ func _run() -> void:
 		return
 	workspace.select([tip])
 	workspace.set_offsets({tip: Vector3(12, 0, -15)})
-	var research := app.research
 	var bookmark := {"id": "bookmark-1", "title": "View of the README", "category": "Architecture", "state": State.capture(app)}
 	if not _check(research._put(bookmark, research.BOOKMARKS), "bookmark validation failed: " + research.status.text):
 		return
@@ -107,6 +114,9 @@ func _run() -> void:
 			"import preview did not verify object availability"):
 		return
 	if not _check(research.preview_text.text.contains(MISSING), "preview omitted the missing commit"):
+		return
+	if not _check(not research.preview_text.text.contains(Research.label("Checking referenced commits…")),
+			"resolved import preview still claims to be checking commits"):
 		return
 	research.preview.hide()
 	research._confirmed()

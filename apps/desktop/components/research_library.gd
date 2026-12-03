@@ -610,8 +610,8 @@ func _id() -> String:
 func open_import() -> void:
 	_stop_probe()
 	pending_import = {}
-	file_picker.title = label("Open research exchange…")
 	file_picker.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_picker.title = label("Open research exchange…")
 	file_picker.popup_centered_ratio(0.66)
 
 
@@ -639,9 +639,9 @@ func _open_export() -> void:
 
 func _confirmed() -> void:
 	if not preview_target.visible:
-		file_picker.title = label("Select export destination…")
 		file_picker.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 		file_picker.current_file = "study.repoview"
+		file_picker.title = label("Select export destination…")
 		file_picker.popup_centered_ratio(0.66)
 	elif not pending_import.is_empty() and not checking:
 		_merge_import()
@@ -692,9 +692,10 @@ func _show_import() -> void:
 		preview_text.text += "\n" + label("A folder may hold up to six workbenches.")
 		return
 	var total: int = pending_import.commits.size()
+	var report := preview_text.text
 	preview_text.text += "\n" + label("Checking referenced commits…")
 	_probe(pending_import.commits, func(missing: PackedStringArray) -> void:
-		preview_text.text += "\n" + _missing_text(missing, total)
+		preview_text.text = report + "\n" + _missing_text(missing, total)
 		if not missing.is_empty():
 			preview_text.text += "\n" + label("Unavailable records remain in the library.")
 		preview.get_ok_button().disabled = false)
@@ -803,7 +804,7 @@ func availability_problem(problem: String) -> bool:
 		return false
 	_stop_probe()
 	if preview.visible and not pending_import.is_empty():
-		preview_text.text += "\n" + problem
+		preview_text.text = preview_text.text.trim_suffix("\n" + label("Checking referenced commits…")) + "\n" + problem
 	else:
 		_status(problem)
 	return true
