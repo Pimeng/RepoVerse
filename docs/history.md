@@ -10,7 +10,7 @@
 | Phase 4 | `v0.5.0-alpha` | Code World | 历史树、代码城市、演化路径和版本叠层。[阶段报告](phase-4-report.md)、[性能](phase-4-performance.md)及[实机验收](phase-4-ux-audit.md)。 |
 | Phase 5.1 | `v0.5.1-alpha` | Desktop Visual System | [视觉审查](phase-5.1-ui-audit.md)及[预发布](https://github.com/Pimeng/RepoVerse/releases/tag/v0.5.1-alpha)。 |
 | Phase 5.2 | `v0.6.0-alpha` | Exploration & Knowledge | [阶段报告](phase-5.2-report.md)、[性能](phase-5.2-performance.md)及[实机验收](phase-5.2-ux-audit.md)。 |
-| Phase 5.3 | `v0.6.1` | Full-Bleed Floating UI & Dynamic Theme | [发布说明](releases/v0.6.1.md)及[更新记录](../CHANGELOG.md)。 |
+| Phase 5.3 | `v0.6.1-alpha` | Full-Bleed Floating UI & Dynamic Theme | [发布说明](releases/v0.6.1-alpha.md)及[更新记录](../CHANGELOG.md)。 |
 
 ## Phase 5.1 · v0.5.1-alpha
 
@@ -22,9 +22,9 @@
 
 本轮从已发布的 `v0.5.1-alpha` 继续开发。变更分为批量 Git 查询、文件追踪与仓库聚合、桌面交互、研究记录和发布验证。便携包构建于源码提交 `5fea26eb2ed980e2aab716a18f08d7ebfb8f803f`，标签继续纳入基准、验收及发布文档。夹具来源、测量环境和覆盖边界见阶段资料。[阶段报告](phase-5.2-report.md) · [性能](phase-5.2-performance.md) · [图形验收](phase-5.2-ux-audit.md) · [便携包](releases/v0.6.0-alpha.md)
 
-## Phase 5.3 · v0.6.1
+## Phase 5.3 · v0.6.1-alpha
 
-本轮在 `v0.6.0-alpha` 基础上彻底重构桌面端交互框架与主题系统：移除传统三栏分栏外壳，改为全屏画布 + 顶部三段悬浮玻璃岛、右侧可收起悬浮详情抽屉与底部悬浮控制台；新增基于种子色（默认炽焰橙 `#FB923C`）实时衍生的动态主题引擎，并在工作区设置中提供预设与自定义颜色选择器。Windows 便携包通过源码 Rust 门禁、Godot Smoke、图形回归及独立目录 `Verify` 验证。[发布说明](releases/v0.6.1.md)
+本轮在 `v0.6.0-alpha` 基础上彻底重构桌面端交互框架与主题系统：移除传统三栏分栏外壳，改为全屏画布 + 顶部三段悬浮玻璃岛、右侧可收起悬浮详情抽屉与底部悬浮控制台；新增基于种子色（默认炽焰橙 `#FB923C`）实时衍生的动态主题引擎，并在工作区设置中提供预设与自定义颜色选择器。Windows 便携包通过源码 Rust 门禁、Godot Smoke、图形回归及独立目录 `Verify` 验证。[发布说明](releases/v0.6.1-alpha.md)
 
 ## Git 历史边界
 
