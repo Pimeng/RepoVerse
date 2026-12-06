@@ -2,7 +2,9 @@ extends Control
 
 const UI = preload("res://scripts/ui.gd")
 const ITEMS_PER_SCREEN := 6
-const COLORS := {"A": UI.GREEN, "M": UI.TEXT, "D": UI.RED, "R": UI.ACCENT, "T": UI.BLUE}
+
+static func _status_color(status: String) -> Color:
+	return {"A": UI.GREEN, "M": UI.TEXT, "D": UI.RED, "R": UI.ACCENT, "T": UI.BLUE}.get(status, UI.BLUE)
 
 signal picked(item: TreeItem, activate: bool)
 signal up_requested
@@ -59,7 +61,7 @@ func _draw() -> void:
 		if item == selected:
 			draw_style_box(UI.box(Color("#29354a"), UI.BLUE, UI.RADIUS, 0), area)
 		var record: Variant = item.get_metadata(0)
-		var color: Color = COLORS.get(record.get("status", ""), UI.BLUE)
+		var color: Color = _status_color(record.get("status", ""))
 		draw_string(font, area.position + Vector2(6.0, 15.0), item.get_text(0), HORIZONTAL_ALIGNMENT_LEFT, area.size.x - 12.0, 12, color)
 	if items.size() > ITEMS_PER_SCREEN:
 		var label := "%d–%d / %d" % [first + 1, first + visible_count, items.size()]

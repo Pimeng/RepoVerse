@@ -12,19 +12,21 @@ uniform int hovered_row = -1;
 uniform float selection_phase = 1.0;
 uniform ivec4 marked_a = ivec4(-1);
 uniform ivec4 marked_b = ivec4(-1);
+uniform vec3 accent_color = vec3(0.98, 0.57, 0.24);
+uniform vec3 alt_color = vec3(0.98, 0.75, 0.14);
 
 varying flat vec3 tint;
 varying flat vec4 state;
 varying flat int shape;
 
 vec3 color_for(int key) {
-	if (key == 0) { return vec3(0.42, 0.68, 0.86); }
-	if (key == 1) { return vec3(0.87, 0.57, 0.44); }
-	if (key == 2) { return vec3(0.45, 0.79, 0.67); }
-	if (key == 3) { return vec3(0.67, 0.58, 0.83); }
-	if (key == 4) { return vec3(0.81, 0.72, 0.46); }
-	if (key == 5) { return vec3(0.43, 0.76, 0.80); }
-	return vec3(0.80, 0.53, 0.66);
+	if (key == 0) { return accent_color; }
+	if (key == 1) { return vec3(0.38, 0.65, 0.98); }
+	if (key == 2) { return vec3(0.20, 0.83, 0.60); }
+	if (key == 3) { return vec3(0.75, 0.52, 0.99); }
+	if (key == 4) { return alt_color; }
+	if (key == 5) { return vec3(0.96, 0.45, 0.71); }
+	return vec3(0.13, 0.83, 0.93);
 }
 
 void vertex() {
@@ -47,10 +49,10 @@ void vertex() {
 	shape = aggregate ? 4 : ((markers & 1) != 0 ? 1 : ((markers & 4) != 0 ? 3 : ((markers & 2) != 0 ? 2 : 0)));
 	int color_key = int(round(COLOR[color_mode] * 255.0));
 	tint = color_for(color_key % 7);
-	if (shape == 4) { tint = mix(tint, vec3(0.42, 0.57, 0.73), 0.42); }
-	if (shape == 1 || selected) { tint = vec3(1.0, 0.66, 0.53); }
-	else if (shape == 3) { tint = vec3(0.93, 0.78, 0.51); }
-	else if (shape == 2 || marked || flags.y > 0.5) { tint = vec3(0.44, 0.85, 0.73); }
+	if (shape == 4) { tint = mix(tint, accent_color, 0.35); }
+	if (shape == 1 || selected) { tint = accent_color; }
+	else if (shape == 3) { tint = alt_color; }
+	else if (shape == 2 || marked || flags.y > 0.5) { tint = vec3(0.20, 0.85, 0.64); }
 	int group_color = int(workspace.b);
 	if (!aggregate && group_color != 0 && shape == 0 && !selected) {
 		tint = vec3(float(group_color >> 16), float((group_color >> 8) & 255), float(group_color & 255)) / 255.0;
@@ -88,12 +90,14 @@ void fragment() {
 	// through a coarse, low-opacity pattern on future preview objects only.
 	if (state.y > 0.5 && state.y < 1.5 && mod(floor(FRAGCOORD.x) + floor(FRAGCOORD.y), 2.0) < 0.5) { discard; }
 	float ring = state.w;
-	float core = 1.0 - smoothstep(0.12, 0.96, distance_to_center);
-	if (ring > 0.0 && distance_to_center > 0.66) {
-		core = distance_to_center > 0.79 ? ring * 0.77 : 0.10;
+	float core = 1.0 - smoothstep(0.08, 0.92, distance_to_center);
+	float spec = 1.0 - smoothstep(0.0, 0.36, length(uv + vec2(0.18, 0.18)));
+	if (ring > 0.0 && distance_to_center > 0.64) {
+		core = distance_to_center > 0.77 ? ring * 0.86 : 0.14;
 	}
-	float brightness = (shape == 4 ? 0.52 : 0.65) + 0.35 * core;
+	float brightness = (shape == 4 ? 0.56 : 0.68) + 0.32 * core;
 	float weight = brightness * state.z;
 	if (state.y > 0.0) { weight *= state.y > 1.5 ? 0.35 : 0.47; }
-	ALBEDO = mix(canvas_tone, tint, weight * (1.0 - smoothstep(0.83, 0.98, distance_to_center)));
+	vec3 shaded = mix(tint, vec3(1.0), spec * 0.22 * (1.0 - step(0.64, distance_to_center)));
+	ALBEDO = mix(canvas_tone, shaded, weight * (1.0 - smoothstep(0.84, 0.98, distance_to_center)));
 }

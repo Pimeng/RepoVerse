@@ -25,12 +25,12 @@ const WorkspaceInput = preload("res://components/spatial/workspace_input.gd")
 const Batches = preload("res://components/spatial/mesh_batches.gd")
 const NodeShader = preload("res://components/spatial/nodes.gdshader")
 const EdgeShader = preload("res://components/spatial/edges.gdshader")
+const GridFloorShader = preload("res://components/spatial/grid_floor.gdshader")
 const TEXTURE_WIDTH := 1024
 const MAX_DETAIL_ROWS := 13000
 const MAX_CACHED_CHUNKS := 132
 const MAX_CROSSING_BATCHES := 10
 const MAX_REF_MARKERS := 256
-const BACKGROUND := UI.BG
 const NO_POINT := Vector2(-1, -1)
 
 var describe_row: Callable
@@ -54,6 +54,9 @@ var _edge_near := -1.0
 var _quad: QuadMesh
 var _stage: Node3D
 var _wired: Node3D
+var _grid_floor: MeshInstance3D
+var _floor_material: ShaderMaterial
+var _env: Environment
 var _detail := {}
 var _detail_visible := {}
 var _crossing := {}
@@ -79,7 +82,7 @@ var _built_ms := 0.0
 var _next_update := 0
 var _labels := {}
 var _label_font: Font
-var _label_box := UI.box(Color(UI.SURFACE, 0.96), UI.LINE_STRONG, UI.RADIUS, 0)
+var _label_box: StyleBoxFlat
 var _density := 6
 var _node_size := 1.0
 var _hover := -1
@@ -125,10 +128,20 @@ func _ready() -> void:
 	_wired = Node3D.new()
 	_stage.add_child(_wired)
 	var environment := WorldEnvironment.new()
-	environment.environment = Environment.new()
-	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.background_color = BACKGROUND
+	_env = Environment.new()
+	_env.background_mode = Environment.BG_COLOR
+	_env.background_color = UI.BG
+	environment.environment = _env
 	_stage.add_child(environment)
+	_grid_floor = MeshInstance3D.new()
+	var floor_mesh := PlaneMesh.new()
+	floor_mesh.size = Vector2(1.0, 1.0)
+	_floor_material = ShaderMaterial.new()
+	_floor_material.shader = GridFloorShader
+	floor_mesh.material = _floor_material
+	_grid_floor.mesh = floor_mesh
+	_grid_floor.visible = false
+	_stage.add_child(_grid_floor)
 	camera = Camera.new()
 	_stage.add_child(camera)
 	camera.moved.connect(_camera_moved)
@@ -143,7 +156,7 @@ func _ready() -> void:
 	_edge_material.shader = EdgeShader
 	edits.initialize(self)
 	_label_font = UI.font()
-	_set_parameter("canvas_tone", BACKGROUND)
+	refresh_theme()
 	_upload_masks()
 	_upload_ranks()
 	visibility_changed.connect(_sync_visibility)
@@ -155,6 +168,9 @@ func _ready() -> void:
 			release_flight())
 	_sync_visibility()
 	_resize_projection()
+
+func refresh_theme() -> void:
+	Labels.apply_theme(self)
 
 func set_layout(data: Dictionary, preserve_camera := false) -> void:
 	var start := Time.get_ticks_usec()
@@ -190,6 +206,13 @@ func set_layout(data: Dictionary, preserve_camera := false) -> void:
 	_upload_masks()
 	_upload_ranks()
 	camera.set_bounds(_bounds)
+	if is_instance_valid(_grid_floor):
+		_grid_floor.visible = not positions.is_empty()
+		if _grid_floor.visible:
+			var center := _bounds.get_center()
+			var extent := maxf(48.0, maxf(_bounds.size.x, _bounds.size.z) * 2.2)
+			_grid_floor.position = Vector3(center.x, _bounds.position.y - maxf(1.8, _bounds.size.y * 0.16), center.z)
+			_grid_floor.scale = Vector3(extent, 1.0, extent)
 	if not preserve_camera:
 		camera.fit(true)
 	_layout_started = start if not positions.is_empty() else 0

@@ -6,6 +6,8 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled;
 
 uniform float edge_width = 1.1;
 uniform float clip_near = 0.04;
+uniform vec3 accent_color = vec3(0.98, 0.57, 0.24);
+uniform vec3 edge_tint = vec3(0.68, 0.52, 0.40);
 varying flat vec3 tint;
 varying flat float show_edge;
 varying float route_position;
@@ -60,8 +62,8 @@ void vertex() {
 	bool detached = ((edits & 16) != 0);
 	bool hidden = (edits & 1) != 0 || workspace_pass != detached;
 	show_edge = behind || hidden || (future && future_mode == 0) || (hide_filtered && filtered) ? 0.0 : 1.0;
-	vec3 base = boundary > 0.5 ? vec3(0.67, 0.48, 0.42) : (highlighted ? vec3(0.45, 0.77, 0.71) : vec3(0.38, 0.56, 0.71));
-	float weight = (highlighted ? 0.80 : 0.57) * activity_for(latest);
+	vec3 base = boundary > 0.5 ? vec3(0.95, 0.45, 0.55) : (highlighted ? accent_color : edge_tint);
+	float weight = (highlighted ? 0.90 : 0.64) * activity_for(latest);
 	if (effects && playback_on && latest == float(cursor - 1)) { weight *= mix(0.35, 1.0, phase); }
 	if (filtered) { weight *= 0.25; }
 	else if (highlight_active && !highlighted) { weight *= mix(1.0, 0.25, highlight_amount); }

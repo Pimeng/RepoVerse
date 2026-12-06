@@ -132,15 +132,21 @@ const WORDS := {
 	"Refresh visible counts": "刷新视口统计",
 	"Active contributors": "活跃贡献者", "Most changed paths": "变更最频繁的路径",
 	"%d candidates have an unavailable first parent.": "%d 个候选提交的首父不可用。",
-	"Path counts cover a bounded set of changed paths.": "路径统计覆盖的变更路径数量有上限。"
+	"Path counts cover a bounded set of changed paths.": "路径统计覆盖的变更路径数量有上限。",
+	"Date": "日期", "Snapshot details": "快照详情", "Quick overview": "快捷概览",
+	"Navigation tips": "操作提示",
+	"Theme & accent": "主题与强调色", "Accent color": "主题色", "Custom color": "自定义颜色",
+	"Reset theme": "恢复默认", "Theme presets": "预设主题", "Derived palette": "衍生色板",
+	"Ember Orange": "炽焰橙", "Electric Cyan": "电光蓝", "Emerald Pulse": "翡翠绿",
+	"Nebula Violet": "星云紫", "Solar Gold": "琥珀金", "Crimson Rose": "绯红玫", "Titanium Silver": "钛银灰"
 }
 
 const CODE_WORDS := {
-	"Text lines": "文本行数", "Return to Code World": "返回代码世界", "Code World": "代码世界", "Enter Code World": "进入代码世界", "Versions…": "版本…", "Research": "研究记录",
+	"Text lines": "文本行数", "Return to Code World": "返回代码世界", "Code World": "代码世界", "Enter Code World": "进入代码世界", "Versions…": "切换版本", "Research": "研究记录",
 	"Snapshot versions": "历史版本", "Historical snapshot": "历史快照", "Current directory": "当前目录",
 	"Comparison base": "比较基准", "Comparison base (optional)": "比较基准（可选）", "Target commit": "目标提交",
 	"Swap direction": "交换方向", "Return": "返回", "Saved to research": "已保存研究记录", "No saved files": "暂无文件记录",
-	"Choose an ancestry path to start playback.": "选择祖先路径以开始播放。", "Evolution path": "演化路径", "Path…": "路径…",
+	"Choose an ancestry path to start playback.": "选择祖先路径以开始播放。", "Evolution path": "演化路径", "Path…": "演化路径",
 	"Reverse direction": "反向播放", "Stride": "采样间隔", "Snapshots": "快照", "Limited range": "已达到范围上限",
 	"Commit limit": "提交上限", "File preview": "文件预览", "Changed files in subtree": "子树内变化文件",
 	"Leave blank for first-parent history. For an explicit route, enter consecutive parent and child revisions, oldest first.": "留空时沿首父路径回溯。指定路径时，每行输入一个版本，从最早的祖先开始，相邻版本必须是父子关系。",
@@ -186,13 +192,14 @@ static func row(separation := 8) -> HBoxContainer:
 	result.add_theme_constant_override("separation", separation)
 	return result
 
-static func label(text: String, size := 14, color := TEXT) -> Label:
+static func label(text: String, size := 14, color := Color(-1, -1, -1, -1)) -> Label:
 	var result := Label.new()
 	result.text = text
 	result.add_theme_font_size_override("font_size", size)
 	if size >= 17:
 		result.add_theme_font_override("font", font(false, true))
-	result.add_theme_color_override("font_color", color)
+	if color.r >= 0.0:
+		result.add_theme_color_override("font_color", color)
 	return result
 
 static func clip(label_node: Label) -> Label:
@@ -223,9 +230,20 @@ static func icon_button(key: String, tooltip: String, action: Callable) -> Butto
 	result.accessibility_name = tooltip
 	return result
 
-static func chip(text: String, color := MUTED) -> Label:
-	var result := label(text, TYPE_META, color)
-	result.add_theme_stylebox_override("normal", box(SURFACE.lerp(color, 0.11), Color.TRANSPARENT, 4, 7, 2))
+static func chip(text: String, color := Color(-1, -1, -1, -1)) -> Label:
+	var resolved := MUTED if color.r < 0.0 else color
+	var result := label(text, 11, resolved)
+	result.add_theme_font_override("font", font(false, true))
+	result.add_theme_stylebox_override("normal", box(Color(resolved, 0.12), Color(resolved, 0.28), 5, 8, 2))
+	result.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	result.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return result
+
+static func badge(text: String, color := Color(-1, -1, -1, -1), mono_font := false) -> Label:
+	var resolved := ACCENT if color.r < 0.0 else color
+	var result := label(text, 11, resolved)
+	result.add_theme_font_override("font", font(mono_font, not mono_font))
+	result.add_theme_stylebox_override("normal", box(Color(resolved, 0.13), Color(resolved, 0.30), 5, 7, 2))
 	result.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	result.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	return result
@@ -249,10 +267,20 @@ static func margin(control: Control, left := 16, top := 12, right := 16, bottom 
 	result.add_child(control)
 	return result
 
-static func panel(control: Control, color := SURFACE) -> PanelContainer:
+static func panel(control: Control, color := Color(-1, -1, -1, -1)) -> PanelContainer:
 	var result := PanelContainer.new()
-	result.add_theme_stylebox_override("panel", box(color, Color.TRANSPARENT, 0, 0, 0))
+	if color.r >= 0.0:
+		result.add_theme_stylebox_override("panel", box(color, Color.TRANSPARENT, 0, 0, 0))
 	result.add_child(control)
+	return result
+
+static func island(control: Control, radius := CARD_RADIUS, pad_x := 8, pad_y := 6, _alpha := 0.90) -> PanelContainer:
+	var result := PanelContainer.new()
+	result.theme_type_variation = &"GlassPill" if radius <= 12 else &"GlassIsland"
+	if radius > 12 and (pad_x > 0 or pad_y > 0):
+		result.add_child(margin(control, pad_x, pad_y, pad_x, pad_y))
+	else:
+		result.add_child(control)
 	return result
 
 static func spring() -> Control:

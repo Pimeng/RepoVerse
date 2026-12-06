@@ -30,8 +30,8 @@ var inventory: Inventory
 var inventory_dialog: ConfirmationDialog
 
 func _ready() -> void:
-	add_theme_constant_override("h_separation", 5)
-	add_theme_constant_override("v_separation", 3)
+	add_theme_constant_override("h_separation", 3)
+	add_theme_constant_override("v_separation", 4)
 	tool_choice = OptionButton.new()
 	for name: String in TOOL_NAMES:
 		tool_choice.add_item(UI.t(name))
@@ -45,8 +45,10 @@ func _ready() -> void:
 	constraint.item_selected.connect(func(index: int) -> void: explorer.world.edit_input.constraint = index)
 	add_child(constraint)
 	constraint.hide()
-	status = UI.clip(UI.label("", 12, UI.MUTED))
+	status = UI.clip(UI.label("", 11, UI.MUTED))
+	status.custom_minimum_size.x = 58
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	add_child(status)
 	undo = UI.icon_button("undo", UI.t("Undo workspace edit (Ctrl+Z)"), func() -> void: model.undo())
 	redo = UI.icon_button("redo", UI.t("Redo workspace edit (Ctrl+Shift+Z)"), func() -> void: model.redo())

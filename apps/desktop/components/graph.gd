@@ -1,10 +1,10 @@
 extends Control
 
 const UI = preload("res://scripts/ui.gd")
-const ROW := 39.0
-const LANE := 25.0
-const INSET := Vector2(29.0, 27.0)
-const MAP_SIZE := Vector2(108, 133)
+const ROW := 40.0
+const LANE := 24.0
+const INSET := Vector2(30.0, 118.0)
+const MAP_SIZE := Vector2(96, 134)
 
 signal commit_picked(id: String)
 signal camera_changed(offset: Vector2, zoom: float)
@@ -31,9 +31,24 @@ var window := {}
 var window_key := Vector3i(-1, -1, -1)
 var font: Font
 var mono: Font
-var ref_badge := UI.box(UI.RAISED, UI.LINE, 4, 0)
-var map_frame := UI.box(UI.SURFACE, UI.LINE, 5, 0)
+var right_inset := 0.0
+var badge_styles := {}
+var map_frame: StyleBoxFlat
 var paint_pending := false
+
+func set_right_inset(value: float) -> void:
+	var clamped := maxf(0.0, value)
+	if is_equal_approx(right_inset, clamped):
+		return
+	right_inset = clamped
+	label_hits.clear()
+	queue_redraw()
+
+func refresh_theme() -> void:
+	badge_styles.clear()
+	map_frame = UI.glass_box(0.90, 11, 0, 0)
+	_prepare_map()
+	queue_redraw()
 
 func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
@@ -42,10 +57,26 @@ func _ready() -> void:
 	clip_contents = true
 	font = UI.font()
 	mono = UI.font(true)
+	map_frame = UI.glass_box(0.90, 11, 0, 0)
 	resized.connect(func() -> void: label_hits.clear(); queue_redraw())
 	mouse_exited.connect(func() -> void:
 		hovered = -1
 		queue_redraw())
+
+func _badge_tint(ref: String) -> Color:
+	if ref == "HEAD":
+		return UI.ACCENT
+	if ref.contains("/"):
+		return UI.BLUE
+	if ref.begins_with("v") and ref.length() > 1 and ref[1].is_valid_int():
+		return UI.WARNING
+	return UI.GREEN
+
+func _badge_style(tint: Color) -> StyleBoxFlat:
+	var key := tint.to_rgba32()
+	if not badge_styles.has(key):
+		badge_styles[key] = UI.box(Color(tint, 0.14), Color(tint, 0.34), 4, 0)
+	return badge_styles[key]
 
 func set_snapshot(data: Dictionary, keep_camera: bool) -> void:
 	label_hits.clear()
@@ -112,7 +143,7 @@ func reset_camera() -> void:
 func _changed() -> void:
 	label_hits.clear()
 	offset.x = clampf(offset.x, -INSET.x / zoom * 0.4, maxf(0.0, lanes * LANE - size.x * 0.2))
-	offset.y = clampf(offset.y, -INSET.y / zoom * 0.5, maxf(0.0, count * ROW - size.y / zoom * 0.18))
+	offset.y = clampf(offset.y, -INSET.y / zoom * 0.25, maxf(0.0, count * ROW + 80.0 - size.y / zoom * 0.18))
 	camera_changed.emit(offset, zoom)
 	queue_redraw()
 
@@ -120,17 +151,17 @@ func _point(lane: float, row: float) -> Vector2:
 	return INSET + (Vector2(lane * LANE, row * ROW) - offset) * zoom
 
 func _map_rect() -> Rect2:
-	return Rect2(size - MAP_SIZE - Vector2(14, 14), MAP_SIZE)
+	return Rect2(Vector2(maxf(14.0, size.x - right_inset - MAP_SIZE.x - 16.0), size.y - MAP_SIZE.y - 16.0), MAP_SIZE)
 
 func _map_visible() -> bool:
-	return count >= 18 and size.x >= 350 and size.y >= 200
+	return count >= 18 and (size.x - right_inset) >= 350 and size.y >= 240
 
 func _draw() -> void:
 	label_hits.clear()
 	if font == null:
 		return
 	var start := Time.get_ticks_usec()
-	draw_rect(Rect2(Vector2.ZERO, size), UI.BG)
+	# Transparent over the AmbientCanvas obsidian studio backdrop.
 	if count == 0:
 		return
 	if zoom < 0.085:
@@ -174,17 +205,21 @@ func _draw_detail() -> void:
 		last_lane_x = maxf(last_lane_x, _point(nodes[i], 0).x)
 	var plot_width := clampf(last_lane_x + 24.0, narrow_edge, size.x * 0.45)
 	if detail:
+		var usable_w := maxf(240.0, size.x - right_inset - 12.0)
 		for row in range(first, last):
 			var y := _point(0, row).y
+			var row_h := ROW * zoom
 			if row == selected or row == hovered:
-				draw_rect(Rect2(1.0, y - ROW * zoom * 0.46, size.x - 2.0, ROW * zoom * 0.92),
-					UI.SURFACE.lerp(UI.ACCENT, 0.11) if row == selected else UI.SURFACE)
+				var fill := Color(UI.ACCENT, 0.10) if row == selected else Color(UI.RAISED, 0.58)
+				draw_rect(Rect2(12.0, y - row_h * 0.45, usable_w - 12.0, row_h * 0.90), fill)
 				if row == selected:
-					draw_rect(Rect2(0, y - ROW * zoom * 0.34, 3, ROW * zoom * 0.68), UI.ACCENT)
+					draw_rect(Rect2(12.0, y - row_h * 0.36, 3.0, row_h * 0.72), UI.ACCENT)
 			else:
-				draw_line(Vector2(0.0, y + ROW * zoom * 0.5), Vector2(size.x, y + ROW * zoom * 0.5),
-					Color(UI.LINE, 0.36))
-		draw_line(Vector2(plot_width, 0), Vector2(plot_width, size.y), UI.LINE)
+				if row % 2 == 1:
+					draw_rect(Rect2(12.0, y - row_h * 0.5, usable_w - 12.0, row_h), Color(UI.ACCENT, 0.014))
+				draw_line(Vector2(plot_width, y + row_h * 0.5), Vector2(usable_w, y + row_h * 0.5),
+					Color(UI.LINE, 0.45))
+		draw_line(Vector2(plot_width, INSET.y - 16.0), Vector2(plot_width, size.y), Color(UI.LINE, 0.75))
 	var polylines := {}
 	for i in range(0, edges.size(), 5):
 		var boundary := edges[i + 4] == 1
@@ -230,16 +265,22 @@ func _draw_detail() -> void:
 		var color: Color = UI.LANES[lane % UI.LANES.size()]
 		if excluded or (not marked.is_empty() and not _marked(row)):
 			color.a = 0.25
-		var radius := clampf(zoom * 4.7, 1.4, 7.0)
-		draw_circle(point, radius + 1.6, UI.BG, true, -1.0, true)
+		var radius := clampf(zoom * 4.6, 1.5, 6.8)
+		if row == selected:
+			draw_circle(point, radius + 7.5, Color(UI.ACCENT, 0.16), true, -1.0, true)
+		draw_circle(point, radius + 1.8, UI.BG, true, -1.0, true)
 		draw_circle(point, radius, color, true, -1.0, true)
+		if radius >= 3.2:
+			draw_circle(point, radius * 0.35, Color(UI.BG, 0.45), true, -1.0, true)
 		if row == selected or row == hovered:
-			draw_arc(point, radius + 4.2, 0.0, TAU, 28, UI.TEXT if row == selected else color, 1.3, true)
+			draw_arc(point, radius + 3.8, 0.0, TAU, 28, UI.ACCENT if row == selected else color, 1.6, true)
 	if zoom > 0.34:
 		_draw_labels(labels, plot_width, detail)
 
 func _draw_labels(labels: Array, left: float, detail: bool) -> void:
-	var text_x := left + 14.0
+	var text_x := left + 16.0
+	var usable_w := size.x - right_inset
+	var right_edge := usable_w - (MAP_SIZE.x + 30.0 if _map_visible() else 20.0)
 	for item: Dictionary in labels:
 		var excluded := _excluded(item.row)
 		if excluded and hide_filtered:
@@ -252,14 +293,15 @@ func _draw_labels(labels: Array, left: float, detail: bool) -> void:
 		var tag_x := text_x
 		var regions: Array[Rect2] = []
 		for ref in refs:
-			var short := ref.left(23)
-			var width := minf(font.get_string_size(short, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 13.0, 155.0)
+			var short := ref.left(22)
+			var width := minf(font.get_string_size(short, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 14.0, 152.0)
 			var badge := Rect2(tag_x, y - 10.0, width, 20.0)
 			regions.append(badge)
-			draw_style_box(ref_badge, badge)
-			draw_string(font, Vector2(tag_x + 6.0, y + 4.0), short, HORIZONTAL_ALIGNMENT_LEFT, width - 8.0, 11, Color(UI.ACCENT, tint))
-			tag_x += width + 5.0
-			if tag_x > size.x - 105:
+			var badge_color := _badge_tint(ref)
+			draw_style_box(_badge_style(badge_color), badge)
+			draw_string(font, Vector2(tag_x + 7.0, y + 4.0), short, HORIZONTAL_ALIGNMENT_LEFT, width - 10.0, 11, Color(badge_color, tint))
+			tag_x += width + 6.0
+			if tag_x > right_edge - 120.0:
 				break
 		if not detail:
 			if not regions.is_empty():
@@ -268,19 +310,32 @@ func _draw_labels(labels: Array, left: float, detail: bool) -> void:
 		var title: String = item.get("title", "")
 		if title.is_empty():
 			title = UI.t("Commit")
-		var show_date := zoom >= 0.95 and size.x > 665.0
-		var date_width := 100.0 if show_date else 20.0
-		var room := size.x - tag_x - date_width - 12.0
-		if room > 30.0:
-			regions.append(Rect2(tag_x, y - 11.0, room, 19.0))
-			draw_string(font, Vector2(tag_x, y + 4.5), title, HORIZONTAL_ALIGNMENT_LEFT, room, 14, Color(UI.TEXT, tint))
-		if zoom >= 1.16 and ROW * zoom > 42.0 and room > 75.0:
-			regions.append(Rect2(tag_x, y + 8.0, room, 14.0))
-			draw_string(font, Vector2(tag_x, y + 19.0), item.get("author", ""), HORIZONTAL_ALIGNMENT_LEFT, room, 11, Color(UI.MUTED, tint))
+		var show_date := zoom >= 0.95 and usable_w > 600.0
+		var show_hash := show_date and usable_w > 720.0
+		var show_inline_author := show_date and usable_w > 920.0
+		var meta_left := right_edge
 		if show_date:
-			regions.append(Rect2(size.x - 98.0, y - 9.0, 90.0, 16.0))
+			var date_w := 82.0
+			meta_left -= date_w
 			var when := UI.date(item.get("when", 0)).left(10)
-			draw_string(mono, Vector2(size.x - 98.0, y + 4.0), when, HORIZONTAL_ALIGNMENT_LEFT, 90.0, 11, Color(UI.QUIET, tint))
+			draw_string(mono, Vector2(meta_left, y + 4.0), when, HORIZONTAL_ALIGNMENT_RIGHT, date_w, 11, Color(UI.QUIET, tint))
+			if show_hash:
+				var hash_w := 66.0
+				meta_left -= hash_w + 14.0
+				var short_id := String(item.get("id", "")).left(8)
+				draw_string(mono, Vector2(meta_left, y + 4.0), short_id, HORIZONTAL_ALIGNMENT_RIGHT, hash_w, 11, Color(UI.ACCENT.lerp(UI.MUTED, 0.35), tint))
+			if show_inline_author:
+				var author_w := 118.0
+				meta_left -= author_w + 16.0
+				draw_string(font, Vector2(meta_left, y + 4.0), String(item.get("author", "")), HORIZONTAL_ALIGNMENT_RIGHT, author_w, 12, Color(UI.MUTED, tint))
+		var room := meta_left - tag_x - 16.0
+		var row_half := ROW * zoom * 0.45
+		regions.append(Rect2(tag_x, y - row_half, maxf(30.0, size.x - tag_x - 10.0), row_half * 2.0))
+		if room > 30.0:
+			var title_y := y + 4.5 if show_inline_author or not (zoom >= 1.16 and ROW * zoom > 42.0) else y + 1.5
+			draw_string(font, Vector2(tag_x, title_y), title, HORIZONTAL_ALIGNMENT_LEFT, room, 13, Color(UI.TEXT, tint))
+		if not show_inline_author and zoom >= 1.16 and ROW * zoom > 42.0 and room > 75.0:
+			draw_string(font, Vector2(tag_x, y + 16.5), String(item.get("author", "")), HORIZONTAL_ALIGNMENT_LEFT, room, 11, Color(UI.QUIET, tint))
 		if not regions.is_empty():
 			label_hits[int(item.row)] = regions
 
@@ -289,15 +344,15 @@ func _draw_map() -> void:
 		return
 	var rect := _map_rect()
 	draw_style_box(map_frame, rect)
-	var inner := rect.grow(-10.0)
+	var inner := rect.grow(-9.0)
 	if map_texture != null:
 		draw_texture_rect(map_texture, inner, false)
 	var top := clampf(offset.y / (count * ROW), 0, 1)
 	var bottom := clampf((offset.y + size.y / zoom) / (count * ROW), 0, 1)
 	var viewport := Rect2(inner.position + Vector2(0, inner.size.y * top),
-		Vector2(inner.size.x, maxf(3.0, inner.size.y * (bottom - top))))
-	draw_rect(viewport, Color(0.48, 0.67, 0.92, 0.18))
-	draw_rect(viewport, UI.BLUE, false, 1.0)
+		Vector2(inner.size.x, maxf(4.0, inner.size.y * (bottom - top))))
+	draw_rect(viewport, Color(UI.ACCENT, 0.16))
+	draw_rect(viewport, Color(UI.ACCENT, 0.85), false, 1.0)
 
 func _prepare_map() -> void:
 	map_texture = null

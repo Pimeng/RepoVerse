@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Control
 ## Coordinates one displayed immutable snapshot, ancestry playback, and comparison jobs.
 
 const UI = preload("res://scripts/ui.gd")
@@ -39,29 +39,31 @@ var directory := PackedByteArray()
 var offset := 0
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 0)
+	clip_contents = true
 	var bar := UI.row(4)
 	bar.add_child(UI.icon_button("back", UI.t("Return"), leave))
 	var switch_version := UI.button(UI.t("Versions…"), _versions)
-	switch_version.icon = UI.icon("branch")
+	switch_version.icon = UI.icon("branch", 14)
 	switch_version.theme_type_variation = &"QuietButton"
 	bar.add_child(switch_version)
 	bar.add_child(UI.icon_button("layers", AnalysisText.t("Repository analytics"), func() -> void:
 		if can_use_displayed():
 			analysis_requested.emit(data)))
-	menu.icon = UI.icon("bookmark")
+	menu.icon = UI.icon("bookmark", 14)
 	menu.tooltip_text = UI.t("Research")
 	menu.about_to_popup.connect(_research_menu)
 	menu.get_popup().id_pressed.connect(_recall)
 	bar.add_child(menu)
-	status = UI.clip(UI.label("", 12, UI.MUTED))
+	status = UI.clip(UI.label("", 11, UI.ACCENT))
 	status.add_theme_font_override("font", UI.font(true))
-	status.custom_minimum_size.x = 102
+	status.add_theme_stylebox_override("normal", UI.box(Color(UI.ACCENT, 0.10), Color(UI.ACCENT, 0.35), 6, 8, 3))
+	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	status.custom_minimum_size.x = 114
 	bar.add_child(status)
 	city.session_controls = bar
-	city.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	city.evolution_controls = player
+	city.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(city)
-	add_child(UI.panel(UI.margin(player, 12, 6, 12, 6)))
 	add_child(search)
 	versions.title = UI.t("Snapshot versions")
 	var body := UI.column()
@@ -122,6 +124,17 @@ func _ready() -> void:
 		if not preview.visible and not preview_entry.is_empty():
 			preview_entry = {}
 			cancel("preview"))
+
+func set_floating_insets(right_margin: float) -> void:
+	if is_instance_valid(city):
+		city.set_floating_insets(right_margin)
+
+func refresh_theme() -> void:
+	if is_instance_valid(status):
+		status.add_theme_stylebox_override("normal", UI.box(Color(UI.ACCENT, 0.10), Color(UI.ACCENT, 0.35), 6, 8, 3))
+		status.add_theme_color_override("font_color", UI.ACCENT)
+	if is_instance_valid(city) and is_instance_valid(city.scene):
+		city.scene.refresh_theme()
 
 func bind_repository(session: Dictionary) -> void:
 	records.clear()

@@ -57,8 +57,15 @@ var reload_camera := false
 var pending_change := -1
 var picker: FileDialog
 var left := preload("res://components/navigation.gd").new()
-var left_split: HSplitContainer
-var right_split: HSplitContainer
+var backdrop: Control
+var brand_icon: TextureRect
+var live_dot: ColorRect
+var welcome_art: Control
+var brand_wordmark: Label
+var inspector_toggle: Button
+var inspector_wanted := true
+var status_island: PanelContainer
+var document_frames: Array[MarginContainer] = []
 var repo_menu: MenuButton
 var refresh_button: Button
 var graph_bar: PanelContainer
@@ -100,6 +107,8 @@ func _ready() -> void:
 	var locale: String = config.read("language", "en") if not nonpersistent else "en"
 	TranslationServer.set_locale(locale if locale in ["en", "zh_CN"] else "en")
 	_set_scale(1.0 if nonpersistent else config.read("scale", 0.0))
+	var saved_seed: Variant = null if nonpersistent else UI.parse_hex(String(config.read("theme_seed", "")))
+	UI.apply_seed(saved_seed if saved_seed is Color else UI.DEFAULT_SEED)
 	theme = UI.make_theme()
 	UI.install_motion(self)
 	preload("res://scripts/desktop_shell.gd").build(self)
@@ -169,10 +178,68 @@ func _shortcut_hints() -> void:
 	journal.next_button.tooltip_text = "%s · %s" % [UI.t("Forward"), preferences.shortcut("Forward")]
 
 func _add_view(component: Control, inset := true) -> void:
-	var container: Control = UI.margin(component, 14, 12, 14, 12) if inset else component
+	var container: Control = component
+	if inset:
+		var card := UI.island(UI.margin(component, 16, 14, 16, 14), 14, 0, 0, 0.92)
+		var frame := UI.margin(card, 16, 64, 340, 56)
+		document_frames.append(frame)
+		container = frame
 	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sections.append(container)
 	view_stack.add_child(container)
+
+func _sync_floating_layout() -> void:
+	if not is_instance_valid(left):
+		return
+	var w := size.x
+	left.adjust_width(w)
+	if is_instance_valid(brand_wordmark):
+		brand_wordmark.visible = w >= 1140.0
+	if is_instance_valid(repo_menu):
+		repo_menu.custom_minimum_size.x = 124.0 if w < 1140.0 else 156.0
+	var drawer_w := 274.0 if w < 1080.0 else 314.0
+	if is_instance_valid(inspector):
+		inspector.custom_minimum_size.x = drawer_w
+		inspector.offset_left = -(drawer_w + 14.0)
+	var right_margin := int(drawer_w + 26.0) if is_instance_valid(inspector) and inspector.visible and not session.is_empty() else 16
+	for frame: MarginContainer in document_frames:
+		frame.add_theme_constant_override("margin_right", right_margin)
+	if is_instance_valid(graph):
+		graph.set_right_inset(float(right_margin - 12))
+	if is_instance_valid(spatial) and spatial.has_method("set_floating_insets"):
+		spatial.set_floating_insets(float(right_margin))
+	if is_instance_valid(code_world) and code_world.has_method("set_floating_insets"):
+		code_world.set_floating_insets(float(right_margin))
+
+func apply_theme(seed_color: Color, persist := true) -> void:
+	UI.apply_seed(seed_color)
+	theme = UI.make_theme()
+	if is_instance_valid(backdrop) and backdrop.has_method("refresh_theme"):
+		backdrop.refresh_theme()
+	if is_instance_valid(brand_icon):
+		brand_icon.self_modulate = UI.ACCENT
+	if is_instance_valid(live_dot):
+		live_dot.color = UI.ACCENT
+	if is_instance_valid(welcome_art):
+		welcome_art.queue_redraw()
+	if is_instance_valid(banner):
+		banner.add_theme_stylebox_override("normal", UI.glass_box(0.94, 10, 14, 7))
+		banner.add_theme_color_override("font_color", UI.ACCENT)
+	if is_instance_valid(left):
+		left.set_references(left._last_refs)
+	if is_instance_valid(graph):
+		graph.refresh_theme()
+	if is_instance_valid(inspector):
+		inspector.refresh_theme()
+	if is_instance_valid(spatial):
+		spatial.refresh_theme()
+	if is_instance_valid(code_world):
+		code_world.refresh_theme()
+	if is_instance_valid(preferences.dialog):
+		preferences.dialog.theme = theme
+	if persist and not nonpersistent:
+		config.put("theme_seed", UI.seed_hex())
+		config.save()
 
 func _connect_views() -> void:
 	graph.bridge = bridge
@@ -352,17 +419,17 @@ func _show_view(index: int) -> void:
 	spatial.activate(active and index == SPATIAL_VIEW)
 	if active and (session.count > 0 or index == 2):
 		_show_welcome(false)
-	graph_bar.visible = active
+	graph_bar.visible = active and index in [0, SPATIAL_VIEW]
 	for child in graph_tools.get_children():
 		if child != graph_info and child != graph_title_icon:
 			child.visible = index == 0
-	graph_info.text = UI.t("Commit graph") if index == 0 else UI.t(VIEWS[index])
-	graph_title_icon.texture = UI.icon(left.ICONS[index])
-	graph_info.tooltip_text = UI.t("Child → parent. Dashed edges indicate unavailable parents.") if index == 0 else graph_info.text
+	graph_info.visible = false
+	graph_title_icon.visible = false
 	locate_button.visible = index in [0, SPATIAL_VIEW]
 	focus_menu.visible = index in [0, SPATIAL_VIEW]
 	more_button.visible = index in [0, SPATIAL_VIEW] and session.get("more", false)
 	more_button.disabled = session.get("count", 0) >= 1000000
+	_sync_floating_layout()
 	if not active:
 		return
 	if previous != index:
@@ -393,7 +460,7 @@ func _cinema(active: bool) -> void:
 	elif not active and not cinema_layout.is_empty():
 		left.visible = cinema_layout.left
 		inspector.visible = cinema_layout.right
-		graph_bar.visible = not session.is_empty()
+		graph_bar.visible = not session.is_empty() and view in [0, SPATIAL_VIEW]
 		cinema_layout = {}
 
 func _spatial_painted(stats: Dictionary) -> void:
@@ -409,23 +476,27 @@ func _spatial_painted(stats: Dictionary) -> void:
 			get_tree().quit(0)
 
 func _show_welcome(show_panel: bool) -> void:
-	# Keep each user's split offsets and sidebar visibility while the opening surface
-	# occupies the full window. An opened, unborn repository still exposes its refs.
+	# Hide floating workspace chrome while the opening welcome studio fills the full canvas.
 	var full_home := show_panel and session.is_empty()
 	var slot := home_slot if full_home else empty_slot
 	if welcome.get_parent() != slot:
 		welcome.reparent(slot, false)
 	home_slot.visible = full_home
-	left_split.visible = not full_home
 	empty_slot.visible = show_panel and not full_home
 	welcome.visible = show_panel
 	view_stack.visible = not show_panel
-	graph_bar.visible = not show_panel
+	left.visible = not full_home
+	inspector.visible = not full_home and inspector_wanted
+	if is_instance_valid(inspector_toggle):
+		inspector_toggle.disabled = full_home
+		inspector_toggle.set_pressed_no_signal(inspector.visible)
+	graph_bar.visible = not show_panel and view in [0, SPATIAL_VIEW]
 	refresh_button.disabled = show_panel
 	search_button.disabled = show_panel
 	for i in left.buttons.size():
 		left.buttons[i].disabled = show_panel
 		left.buttons[i].set_pressed_no_signal(not show_panel and i == view)
+	_sync_floating_layout()
 
 func _welcome_state(title_text: String, description: String, detail: String, tone := UI.MUTED) -> void:
 	welcome_title.text = title_text
@@ -935,7 +1006,9 @@ func _settings_action(id: int) -> void:
 	match id:
 		20: preferences.show_dialog()
 		1: left.visible = not left.visible
-		2: inspector.visible = not inspector.visible
+		2:
+			inspector_wanted = not inspector.visible
+			inspector.visible = inspector_wanted
 		3, 4:
 			config.put("language", "en" if id == 3 else "zh_CN")
 			_save_config()
@@ -969,10 +1042,11 @@ func _restore_window() -> void:
 	var saved_position: Variant = config.read("position", window.position)
 	if saved_position is Vector2i and screen.has_point(saved_position + Vector2i(80, 36)):
 		window.position = saved_position
-	left.visible = config.read("left_visible", true)
-	inspector.visible = config.read("inspector_visible", true)
-	left_split.split_offset = clampi(config.read("left_offset", 0), -30, 480)
-	right_split.split_offset = clampi(config.read("right_offset", 0), -500, 100)
+	left.visible = config.read("left_visible", true) and not session.is_empty()
+	inspector_wanted = config.read("inspector_visible", true)
+	inspector.visible = inspector_wanted and not session.is_empty()
+	if is_instance_valid(inspector_toggle):
+		inspector_toggle.set_pressed_no_signal(inspector.visible)
 	if config.read("maximized", false):
 		window.mode = Window.MODE_MAXIMIZED
 
@@ -985,9 +1059,7 @@ func _save_config() -> void:
 		config.put("position", window.position)
 	config.put("maximized", window.mode == Window.MODE_MAXIMIZED)
 	config.put("left_visible", left.visible)
-	config.put("inspector_visible", inspector.visible)
-	config.put("left_offset", left_split.split_offset)
-	config.put("right_offset", right_split.split_offset)
+	config.put("inspector_visible", inspector_wanted)
 	config.put("camera", Vector3(graph.offset.x, graph.offset.y, graph.zoom))
 	config.save()
 

@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Control
 
 const Scene = preload("res://components/code_world/scene.gd")
 const Palette = preload("res://components/code_world/palette.gd")
@@ -48,6 +48,10 @@ var legend: AcceptDialog
 var empty: Label
 var reduced_motion := false
 var session_controls: HBoxContainer
+var evolution_controls: Control
+var top_island: PanelContainer
+var filter_island: PanelContainer
+var bottom_dock: PanelContainer
 
 static func words(en: String, zh: String) -> String:
 	return zh if TranslationServer.get_locale().begins_with("zh") else en
@@ -58,11 +62,27 @@ static func contents_label(file_count: int, directory_count: int) -> String:
 	return "%s · %s" % [files, directories]
 
 func _ready() -> void:
-	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_theme_constant_override("separation", 0)
+	clip_contents = true
+	# Full-bleed 3D Code City canvas fills 100% of the window edge-to-edge.
+	scene = Scene.new()
+	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(scene)
+	scene.picked.connect(_picked)
+	scene.boxed.connect(_boxed)
+	scene.hovered.connect(func(item: Dictionary) -> void: _caption(item))
+	scene.up_requested.connect(_up)
+	scene.transition_finished.connect(func() -> void: _render())
+	empty = UI.label("", 15, UI.MUTED)
+	empty.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(empty)
+
+	# Floating top navigation glass island.
 	var header := HFlowContainer.new()
-	header.add_theme_constant_override("h_separation", 12)
-	header.add_theme_constant_override("v_separation", 3)
+	header.add_theme_constant_override("h_separation", 8)
+	header.add_theme_constant_override("v_separation", 4)
 	if session_controls:
 		header.add_child(session_controls)
 	var bar := UI.row(4)
@@ -70,13 +90,14 @@ func _ready() -> void:
 	header.add_child(bar)
 	up = UI.icon_button("up", words("Parent directory", "上一级目录"), _up)
 	bar.add_child(up)
-	district = UI.clip(UI.label("/", 14, UI.TEXT))
+	district = UI.clip(UI.label("/", 13, UI.TEXT))
+	district.add_theme_font_override("font", UI.font(true))
 	district.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	district.custom_minimum_size.x = 32
 	bar.add_child(district)
 	previous = UI.icon_button("back", UI.t("Previous"), func() -> void: _page(-1))
 	next = UI.icon_button("forward", UI.t("Next"), func() -> void: _page(1))
-	pages = UI.label("", 12, UI.MUTED)
+	pages = UI.label("", 11, UI.MUTED)
 	bar.add_child(previous)
 	bar.add_child(pages)
 	bar.add_child(next)
@@ -90,32 +111,23 @@ func _ready() -> void:
 	menu.about_to_popup.connect(_menu_items)
 	menu.get_popup().id_pressed.connect(_menu_action)
 	bar.add_child(menu)
-	add_child(UI.panel(UI.margin(header, 12, 4, 12, 4)))
+	top_island = UI.island(header, 12, 10, 5, 0.88)
+	top_island.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top_island.offset_left = 14
+	top_island.offset_top = 64
+	top_island.offset_right = -340
+	add_child(top_island)
 	_build_filters()
-	var frame := Control.new()
-	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	frame.clip_contents = true
-	add_child(frame)
-	scene = Scene.new()
-	frame.add_child(scene)
-	scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scene.picked.connect(_picked)
-	scene.boxed.connect(_boxed)
-	scene.hovered.connect(func(item: Dictionary) -> void: _caption(item))
-	scene.up_requested.connect(_up)
-	scene.transition_finished.connect(func() -> void: _render())
-	empty = UI.label("", 15, UI.MUTED)
-	empty.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.add_child(empty)
+
+	# Unified floating bottom command & evolution glass dock.
+	var dock_body := UI.column(6)
 	var selection := UI.column(1)
 	selection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var actions := UI.row(4)
-	caption = UI.clip(UI.label("", 14, UI.TEXT))
+	caption = UI.clip(UI.label("", 13, UI.TEXT))
+	caption.add_theme_font_override("font", UI.font(false, true))
 	selection.add_child(caption)
-	detail = UI.clip(UI.label("", 12, UI.MUTED))
+	detail = UI.clip(UI.label("", 11, UI.MUTED))
 	selection.add_child(detail)
 	actions.add_child(selection)
 	inspect_button = UI.icon_button("inspect", words("Object metadata", "查看对象元数据"), _inspect)
@@ -125,12 +137,32 @@ func _ready() -> void:
 	lifecycle_button = UI.icon_button("history", AnalysisText.t("File lifecycle"), _lifecycle)
 	for button: Button in [inspect_button, open_button, diff_button, lifecycle_button, pin_button]:
 		actions.add_child(button)
-	add_child(UI.panel(UI.margin(actions, 12, 4, 12, 4)))
+	dock_body.add_child(actions)
+	if evolution_controls:
+		dock_body.add_child(UI.line())
+		dock_body.add_child(evolution_controls)
+	bottom_dock = UI.island(dock_body, 14, 12, 8, 0.88)
+	bottom_dock.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bottom_dock.offset_left = 14
+	bottom_dock.offset_right = -340
+	bottom_dock.offset_bottom = -52
+	bottom_dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	add_child(bottom_dock)
+
 	info = AcceptDialog.new()
 	info.title = words("Git object", "Git 对象")
 	add_child(info)
 	_build_legend()
 	_update_ui()
+
+func set_floating_insets(right_margin: float) -> void:
+	var right_edge := -right_margin
+	if is_instance_valid(top_island):
+		top_island.offset_right = right_edge
+	if is_instance_valid(filter_island):
+		filter_island.offset_right = right_edge
+	if is_instance_valid(bottom_dock):
+		bottom_dock.offset_right = right_edge
 
 func _button(title: String, hint: String, action: Callable) -> Button:
 	var button := UI.button(title, action)
@@ -139,9 +171,14 @@ func _button(title: String, hint: String, action: Callable) -> Button:
 
 func _build_filters() -> void:
 	filters = HFlowContainer.new()
-	filters.add_theme_constant_override("h_separation", 5)
-	filters.hide()
-	add_child(filters)
+	filters.add_theme_constant_override("h_separation", 6)
+	filter_island = UI.island(filters, 12, 10, 6, 0.90)
+	filter_island.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	filter_island.offset_left = 14
+	filter_island.offset_top = 112
+	filter_island.offset_right = -340
+	filter_island.hide()
+	add_child(filter_island)
 	path_input = _field(words("Path contains", "路径包含"), 115)
 	extension = _field(words("Extension", "扩展名"), 68)
 	min_input = _field(words("Min bytes", "最小字节"), 70)
@@ -177,7 +214,7 @@ func _menu_items() -> void:
 	popup.add_item(words("Focus selection", "聚焦所选对象"), 0)
 	popup.add_item(UI.t("Fit view"), 1)
 	for item: Array in [[2, words("Box select", "框选工具"), scene.tool == "box"],
-		[3, UI.t("Free flight"), scene.camera.flight_mode], [4, words("Page filters", "本页筛选"), filters.visible],
+		[3, UI.t("Free flight"), scene.camera.flight_mode], [4, words("Page filters", "本页筛选"), filter_island.visible],
 		[5, words("Show changes only", "只显示变化"), options.changed_only]]:
 		popup.add_check_item(item[1], item[0])
 		popup.set_item_checked(popup.item_count - 1, item[2])
@@ -197,7 +234,7 @@ func _menu_action(id: int) -> void:
 		1: scene.fit()
 		2: scene.tool = "select" if scene.tool == "box" else "box"
 		3: scene.camera.set_flight(not scene.camera.flight_mode)
-		4: filters.visible = not filters.visible
+		4: filter_island.visible = not filter_island.visible
 		5: options.changed_only = not options.changed_only
 		6: options.focus = "all"
 		7: options.focus = "isolate"
@@ -315,7 +352,7 @@ func clear() -> void:
 		field.clear()
 	info.hide()
 	legend.hide()
-	filters.hide()
+	filter_island.hide()
 	scene.analysis = {}
 	scene.clear()
 	_update_ui()

@@ -17,6 +17,8 @@ var camera: Camera
 var blocks := Blocks.new()
 var viewport: SubViewport
 var grounds: Array[MeshInstance3D] = []
+var _env: Environment
+var _ground_materials: Array[ShaderMaterial] = []
 var tool := "select"
 var hover_item := {}
 var selection := {}
@@ -33,13 +35,17 @@ var animation: Tween
 var analysis := {}
 var color_dim := false
 var font := UI.font()
-var label_background := UI.box(Color(UI.BG, 0.92), Color(UI.LINE_STRONG, 0.7), 4, 0)
+var label_background: StyleBoxFlat
 
 func _ready() -> void:
 	stretch = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
 	custom_minimum_size = Vector2(50, 80)
+	label_background = UI.box(Color(UI.FLOAT, 0.92), Color(UI.LINE_STRONG, 0.85), 5, 0)
+	label_background.shadow_color = UI.SHADOW
+	label_background.shadow_size = 6
+	label_background.shadow_offset = Vector2(0, 2)
 	viewport = SubViewport.new()
 	viewport.own_world_3d = true
 	viewport.gui_disable_input = true
@@ -48,9 +54,10 @@ func _ready() -> void:
 	var stage := Node3D.new()
 	viewport.add_child(stage)
 	var environment := WorldEnvironment.new()
-	environment.environment = Environment.new()
-	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.background_color = UI.BG
+	_env = Environment.new()
+	_env.background_mode = Environment.BG_COLOR
+	_env.background_color = UI.BG
+	environment.environment = _env
 	stage.add_child(environment)
 	for i in 2:
 		var plane := MeshInstance3D.new()
@@ -63,6 +70,8 @@ func _ready() -> void:
 		plane.position.y = -0.07
 		stage.add_child(plane)
 		grounds.append(plane)
+		_ground_materials.append(material)
+	refresh_theme()
 	blocks.initialize(stage)
 	camera = Camera.new()
 	stage.add_child(camera)
@@ -74,6 +83,18 @@ func _ready() -> void:
 	visibility_changed.connect(_sync_visibility)
 	set_pair(false)
 	_sync_visibility()
+
+func refresh_theme() -> void:
+	if _env != null:
+		_env.background_color = UI.BG
+	var base := UI.BG.lerp(UI.SURFACE, 0.55)
+	var grid := UI.LINE_STRONG.lerp(UI.SURFACE, 0.30)
+	for mat: ShaderMaterial in _ground_materials:
+		mat.set_shader_parameter("base_color", Vector3(base.r, base.g, base.b))
+		mat.set_shader_parameter("grid_color", Vector3(grid.r, grid.g, grid.b))
+		mat.set_shader_parameter("border_color", Vector3(UI.ACCENT.r, UI.ACCENT.g, UI.ACCENT.b))
+	label_background = UI.glass_box(0.92, 6, 0, 0)
+	queue_redraw()
 
 func set_pair(enabled: bool) -> void:
 	pair = enabled
@@ -171,6 +192,12 @@ func display(data: Dictionary, options: Dictionary, selected: Dictionary, animat
 			records.append(record)
 			if Palette.is_dir(kind) or records.size() <= 32:
 				labels.append(record)
+	labels.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var dir_a := Palette.is_dir(a.kind)
+		var dir_b := Palette.is_dir(b.kind)
+		if dir_a != dir_b:
+			return dir_a
+		return a.box.size.y > b.box.size.y)
 	blocks.apply(records, animate)
 	if animate and not blocks.animation.is_empty():
 		animation = create_tween()
@@ -337,17 +364,22 @@ func _label(item: Dictionary, used: Array[Rect2]) -> void:
 	if not camera.is_position_in_frustum(point):
 		return
 	var at := camera.unproject_position(point)
-	var title := String(item.label).left(32)
-	var width := minf(168, font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 12)
-	var rect := Rect2(at - Vector2(width * 0.5, 17), Vector2(width, 19))
-	if not Rect2(Vector2.ZERO, size).encloses(rect):
+	var title := String(item.label).left(28)
+	var width := minf(172, font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 22)
+	var rect := Rect2(at - Vector2(width * 0.5, 30), Vector2(width, 20))
+	if not Rect2(Vector2(6, 6), size - Vector2(12, 12)).encloses(rect):
 		return
 	for previous in used:
-		if previous.grow(4).intersects(rect):
+		if previous.grow(10).intersects(rect):
 			return
 	used.append(rect)
+	var accent: Color = item.get("base_tint", UI.ACCENT)
+	var pin_bottom := Vector2(clampf(at.x, rect.position.x + 6.0, rect.end.x - 6.0), rect.end.y)
+	draw_line(at, pin_bottom, Color(accent, 0.55), 1.0, true)
+	draw_circle(at, 2.2, accent, true, -1.0, true)
 	draw_style_box(label_background, rect)
-	draw_string(font, rect.position + Vector2(6, 14), title, HORIZONTAL_ALIGNMENT_LEFT, width - 10, 12, UI.TEXT)
+	draw_circle(rect.position + Vector2(8.5, 10.0), 3.0, accent, true, -1.0, true)
+	draw_string(font, rect.position + Vector2(15, 14), title, HORIZONTAL_ALIGNMENT_LEFT, width - 20, 11, UI.TEXT)
 
 func stats() -> Dictionary:
 	var projected := 0

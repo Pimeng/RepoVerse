@@ -24,6 +24,7 @@ var offset := 0
 var selected := ""
 var idle: Timer
 var extra: GridContainer
+var extra_card: PanelContainer
 var fields := {}
 var merges: CheckButton
 var scope: Label
@@ -39,12 +40,12 @@ func _ready() -> void:
 	filters.add_child(search)
 	reference = OptionButton.new()
 	reference.fit_to_longest_item = false
-	reference.custom_minimum_size.x = 108
+	reference.custom_minimum_size.x = 136
 	filters.add_child(reference)
 	var filter_button := UI.icon_button("filter", UI.t("Filters"), func() -> void:
-		extra.visible = not extra.visible
-		if extra.visible:
-			UI.reveal(extra))
+		extra_card.visible = not extra_card.visible
+		if extra_card.visible:
+			UI.reveal(extra_card))
 	filter_button.toggle_mode = true
 	filters.add_child(filter_button)
 	filters.add_child(UI.icon_button("list", AnalysisText.t("Contributor activity"), func() -> void:
@@ -52,6 +53,8 @@ func _ready() -> void:
 	add_child(filters)
 	extra = GridContainer.new()
 	extra.columns = 2
+	extra.add_theme_constant_override("h_separation", 12)
+	extra.add_theme_constant_override("v_separation", 8)
 	for pair: Array in [["author", "Author"], ["committer", "Committer"], ["message", "Commit message"],
 			["start", "From UTC"], ["end", "Through UTC"]]:
 		extra.add_child(UI.label(UI.t(pair[1]), 12, UI.MUTED))
@@ -65,23 +68,30 @@ func _ready() -> void:
 	merges.toggled.connect(func(_active: bool) -> void: _edit())
 	extra.add_child(merges)
 	extra.add_child(UI.button(UI.t("Reset filters"), _reset_filters))
-	add_child(extra)
-	extra.hide()
-	scope = UI.clip(UI.label("", 12, UI.MUTED))
+	extra_card = PanelContainer.new()
+	extra_card.theme_type_variation = &"CardPanel"
+	extra_card.add_child(extra)
+	add_child(extra_card)
+	extra_card.hide()
+	scope = UI.clip(UI.label("", 12, UI.QUIET))
 	add_child(scope)
 	list = Tree.new()
 	list.hide_root = true
 	list.hide_folding = true
 	list.select_mode = Tree.SELECT_MULTI
-	list.columns = 3
+	list.columns = 4
 	list.column_titles_visible = true
 	for i in list.columns:
 		list.set_column_clip_content(i, true)
 		list.set_column_title_alignment(i, HORIZONTAL_ALIGNMENT_LEFT)
-		list.set_column_title(i, UI.t(["Subject", "Author", "Commit"][i]))
-	list.set_column_expand_ratio(0, 3)
+		list.set_column_title(i, UI.t(["Subject", "Author", "Date", "Commit"][i]))
+	list.set_column_expand_ratio(0, 5)
+	list.set_column_expand(1, false)
+	list.set_column_custom_minimum_width(1, 156)
 	list.set_column_expand(2, false)
-	list.set_column_custom_minimum_width(2, 92)
+	list.set_column_custom_minimum_width(2, 102)
+	list.set_column_expand(3, false)
+	list.set_column_custom_minimum_width(3, 86)
 	list.multi_selected.connect(func(item: TreeItem, _column: int, active: bool) -> void:
 		_tint_row(item, active)
 		add_selected.disabled = list.get_next_selected(null) == null
@@ -256,7 +266,12 @@ func set_selection(id: String) -> void:
 		_clear_selection()
 		add_selected.disabled = true
 		return
-	if not (item.is_selected(0) or item.is_selected(1) or item.is_selected(2)):
+	var selected_any := false
+	for column in list.columns:
+		if item.is_selected(column):
+			selected_any = true
+			break
+	if not selected_any:
 		_clear_selection()
 		item.select(0)
 		_tint_row(item, true)
@@ -283,17 +298,22 @@ func show_results(data: Dictionary) -> void:
 	_clear_results(UI.t("No matching commits") if entries.is_empty() else "")
 	var root := list.create_item()
 	var mono := UI.font(true)
+	var hash_tint := UI.BLUE.lerp(UI.MUTED, 0.45)
 	for item: Dictionary in entries:
 		var row := list.create_item(root)
 		rows[item.id] = row
 		row.set_metadata(0, item.id)
 		row.set_text(0, item.title)
 		row.set_text(1, item.author)
-		row.set_text(2, item.id.left(8))
+		row.set_text(2, UI.date(item.when).left(10))
+		row.set_text(3, item.id.left(8))
 		row.set_custom_color(1, UI.MUTED)
-		row.set_custom_color(2, UI.MUTED)
+		row.set_custom_color(2, UI.QUIET)
 		row.set_custom_font(2, mono)
 		row.set_custom_font_size(2, 12)
+		row.set_custom_color(3, hash_tint)
+		row.set_custom_font(3, mono)
+		row.set_custom_font_size(3, 12)
 		var tooltip := "%s\n%s\n%s · %s" % [item.title, item.id, item.author, UI.date(item.when)]
 		for i in list.columns:
 			row.set_tooltip_text(i, tooltip)

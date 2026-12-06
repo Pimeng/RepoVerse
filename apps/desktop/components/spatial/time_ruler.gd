@@ -122,9 +122,9 @@ func _draw() -> void:
 			draw_rect(Rect2(x, 3, maxf(3, width - 1), 4), Color("#e8bf72"))
 		if _within(search_ranks, start, end):
 			draw_rect(Rect2(x, 9, maxf(3, width - 1), 3), Color("#bb9cec"))
-	draw_line(Vector2(0, 31), Vector2(size.x, 31), UI.LINE, 1)
-	var ticks := maxi(1, int(size.x / 135))
-	var font := get_theme_default_font()
+	draw_line(Vector2(0, 31), Vector2(size.x, 31), UI.LINE_STRONG, 1)
+	var ticks := maxi(1, int(size.x / 185))
+	var font := UI.font(true)
 	var first := mini(times.size() - 1, _prefix(window.x))
 	var last := clampi(_prefix(window.y) - 1, first, times.size() - 1)
 	if not _calendar_axis():
@@ -143,9 +143,9 @@ func _draw() -> void:
 		elif times[rank] >= -62135596800 and times[rank] <= 253402300799:
 			caption += " · " + Time.get_date_string_from_unix_time(times[rank])
 		var x := size.x * i / ticks + 3 if _calendar_axis() else _x(_axis(rank))
-		var caption_width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-		x = clampf(x - (0.0 if _calendar_axis() else caption_width * 0.5), 3, maxf(3, size.x - caption_width - 3))
-		draw_string(font, Vector2(x, 45), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UI.MUTED)
+		var caption_width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		x = clampf(x - (0.0 if _calendar_axis() else caption_width * 0.5), 4, maxf(4, size.x - caption_width - 4))
+		draw_string(font, Vector2(x, 45), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UI.QUIET)
 	if loop_range.x >= 0 and loop_range.y > loop_range.x:
 		var a := _x(_axis(loop_range.x - 1))
 		var b := _x(_axis(loop_range.y - 1))
@@ -157,7 +157,9 @@ func _draw() -> void:
 	if _calendar_axis() and frame_clock != null:
 		cursor_axis = _seconds(times[0], frame_clock) / _seconds(times[0], times[-1])
 	var cx := clampf(_x(cursor_axis), 0, size.x - 1) if cursor_axis >= window.x and cursor_axis <= window.y else -2.0
-	draw_line(Vector2(cx, 0), Vector2(cx, 33), UI.ACCENT, 2)
+	if cx >= 0.0:
+		draw_line(Vector2(cx, 0), Vector2(cx, 33), UI.ACCENT, 2)
+		draw_colored_polygon(PackedVector2Array([Vector2(cx - 4.0, 0.0), Vector2(cx + 4.0, 0.0), Vector2(cx, 5.0)]), UI.ACCENT)
 	if has_focus():
 		draw_rect(Rect2(Vector2.ZERO, size), UI.BLUE, false)
 

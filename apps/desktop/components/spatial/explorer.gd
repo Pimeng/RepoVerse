@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Control
 
 const UI = preload("res://scripts/ui.gd")
 const World = preload("res://components/spatial/world.gd")
@@ -9,8 +9,8 @@ const Workspace = preload("res://components/spatial/workspace_model.gd")
 const Workbench = preload("res://components/spatial/workbench.gd")
 const Comparison = preload("res://components/spatial/comparison.gd")
 const Overlay = preload("res://components/spatial/workspace_overlay.gd")
-const COLORS := [Color("#6badD9"), Color("#de9170"), Color("#73c9ab"), Color("#ab94d4"),
-	Color("#cfb875"), Color("#6ec2cc"), Color("#cc87a8")]
+const COLORS := [Color("#38bdf8"), Color("#818cf8"), Color("#34d399"), Color("#c084fc"),
+	Color("#22d3ee"), Color("#f472b6"), Color("#fbbf24")]
 
 signal layout_requested(kind: int, real: bool, spacing: float)
 signal slice_requested(criteria: Dictionary)
@@ -64,6 +64,8 @@ var guide: Label
 var message: Label
 var settings: PopupMenu
 var camera_choice: OptionButton
+var dock_panel: PanelContainer
+var compare_panel: PanelContainer
 const DEFAULTS := {"color_mode": -1, "node_size": 1.0, "line_width": 1.15, "label_density": 7,
 	"animation": 0.8, "sensitivity": 1.0, "effects": true, "reduced_motion": false, "flight_speed": 1.0,
 	"zoom_speed": 1.0, "inertia": 0.65, "show_guide": true}
@@ -73,54 +75,11 @@ var spacing := 1.0
 var overlay_moving := false
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 0)
-	var toolbar := HFlowContainer.new()
-	toolbar.add_theme_constant_override("h_separation", 12)
-	toolbar.add_theme_constant_override("v_separation", 3)
-	var modes := UI.row(5)
-	toolbar.add_child(modes)
-	layout_choice = OptionButton.new()
-	for label in ["Temporal River", "Branch Tree", "Galaxy"]:
-		layout_choice.add_item(UI.t(label))
-	layout_choice.item_selected.connect(func(index: int) -> void: request_layout(index, real_spacing, spacing))
-	modes.add_child(layout_choice)
-	camera_choice = OptionButton.new()
-	camera_choice.add_item(UI.t("Orbit"))
-	camera_choice.add_item(UI.t("Free flight"))
-	camera_choice.item_selected.connect(func(index: int) -> void:
-		follow.button_pressed = false
-		world.set_camera_mode(index == 1)
-		_update_guide())
-	modes.add_child(camera_choice)
-	var tools := UI.row(3)
-	tools.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	toolbar.add_child(tools)
-	tools.add_child(UI.icon_button("focus", UI.t("Focus selected commit"), focus_selected))
-	tools.add_child(UI.icon_button("fit", UI.t("Fit view"), fit_workspace))
-	tools.add_child(UI.icon_button("reset", UI.t("Reset camera"), func() -> void: world.reset_camera()))
-	tools.add_child(UI.spring())
-	tools.add_child(UI.icon_button("inspect", UI.t("Inspect selected commit in space"), func() -> void: local.toggle(); _position_local()))
-	tools.add_child(UI.icon_button("filters", UI.t("History slice and activity"), func() -> void: slices.open_panel()))
-	var more := MenuButton.new()
-	more.icon = UI.icon("more")
-	more.tooltip_text = UI.t("Explorer settings")
-	settings = more.get_popup()
-	more.about_to_popup.connect(_fill_settings)
-	settings.id_pressed.connect(_action)
-	tools.add_child(more)
-	add_child(UI.panel(UI.margin(toolbar, 12, 4, 12, 2)))
-	workbench = Workbench.new()
-	workbench.explorer = self
-	workbench.model = workspace
-	add_child(UI.panel(UI.margin(workbench, 12, 2, 12, 5)))
-
-	var canvas := Control.new()
-	canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	canvas.clip_contents = true
-	add_child(canvas)
+	clip_contents = true
+	# Full-bleed 3D universe canvas fills 100% of the window edge-to-edge.
 	world = World.new()
 	world.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	canvas.add_child(world)
+	add_child(world)
 	world.describe_row = func(row: int) -> Dictionary: return bridge.graph_summary(row)
 	world.spatial_candidates = func(origin: Vector3, ray: Vector3, far: float, margin: float, cone: float) -> PackedInt32Array:
 		return bridge.spatial_candidates(origin, ray, far, margin, cone)
@@ -133,7 +92,7 @@ func _ready() -> void:
 		workspace.select([_workspace_id(row)], mode)
 		if focus:
 			focus_commit(row))
-	world.workspace_context.connect(workbench.popup)
+	world.workspace_context.connect(func(hit: Dictionary, point: Vector2) -> void: workbench.popup(hit, point))
 	world.workspace_inspect.connect(inspect_row)
 	world.workspace_grab.connect(_begin_workspace_drag)
 	world.workspace_preview.connect(func(delta: Vector3) -> void:
@@ -150,21 +109,26 @@ func _ready() -> void:
 	world.camera.moved.connect(_position_local)
 	world.layout_ready.connect(func(stats: Dictionary) -> void: spatial_ready.emit(stats))
 	world.resized.connect(_position_local)
-	var top := UI.column(3)
+
+	# Floating HUD guide pill positioned cleanly below top-left locate/focus pill.
+	var top := UI.column(4)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 12
-	top.offset_top = 9
-	top.offset_right = -12
-	guide = UI.clip(UI.label("", 12, UI.MUTED))
+	top.offset_left = 14
+	top.offset_top = 108
+	top.offset_right = -340
+	guide = UI.label("", 11, UI.MUTED)
+	guide.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	guide.add_theme_stylebox_override("normal", UI.glass_box(0.76, 8, 10, 4))
 	guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(guide)
 	message = UI.clip(UI.label("", 12, UI.ACCENT))
 	message.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(message)
-	canvas.add_child(top)
+	add_child(top)
+
 	local = Local.new()
-	canvas.add_child(local)
+	add_child(local)
 	local.controls_requested.connect(changes_requested.emit)
 	local.locate_requested.connect(locate_requested.emit)
 	local.compare_requested.connect(compare_requested.emit)
@@ -173,30 +137,87 @@ func _ready() -> void:
 		if workspace.pin_change(id, base, raw):
 			message.text = UI.t("File change pinned to the current workspace."))
 	local.changes_extracted.connect(_extract_changes)
+
 	comparison = Comparison.new()
-	var compare_panel := UI.panel(UI.margin(comparison, 12, 9, 12, 9))
-	canvas.add_child(compare_panel)
+	compare_panel = UI.island(UI.margin(comparison, 14, 12, 14, 12), 14, 0, 0, 0.94)
+	add_child(compare_panel)
 	compare_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	compare_panel.offset_left = 12
-	compare_panel.offset_top = 36
-	compare_panel.offset_right = -12
-	compare_panel.offset_bottom = -12
+	compare_panel.offset_left = 16
+	compare_panel.offset_top = 64
+	compare_panel.offset_right = -340
+	compare_panel.offset_bottom = -56
 	compare_panel.hide()
 	comparison.visibility_changed.connect(func() -> void: compare_panel.visible = comparison.visible)
 
-	var footer := UI.column(3)
+	# Sculptural floating bottom glass command & timeline dock.
+	var dock_body := UI.column(6)
+	var toolbar := HFlowContainer.new()
+	toolbar.add_theme_constant_override("h_separation", 4)
+	toolbar.add_theme_constant_override("v_separation", 4)
+	var modes := UI.row(3)
+	modes.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	toolbar.add_child(modes)
+	layout_choice = OptionButton.new()
+	for label in ["Temporal River", "Branch Tree", "Galaxy"]:
+		layout_choice.add_item(UI.t(label))
+	layout_choice.item_selected.connect(func(index: int) -> void: request_layout(index, real_spacing, spacing))
+	modes.add_child(layout_choice)
+	camera_choice = OptionButton.new()
+	camera_choice.add_item(UI.t("Orbit"))
+	camera_choice.add_item(UI.t("Free flight"))
+	camera_choice.item_selected.connect(func(index: int) -> void:
+		follow.button_pressed = false
+		world.set_camera_mode(index == 1)
+		_update_guide())
+	modes.add_child(camera_choice)
+	modes.add_child(UI.icon_button("focus", UI.t("Focus selected commit"), focus_selected))
+	modes.add_child(UI.icon_button("fit", UI.t("Fit view"), fit_workspace))
+	modes.add_child(UI.icon_button("reset", UI.t("Reset camera"), func() -> void: world.reset_camera()))
+	var sep := UI.margin(VSeparator.new(), 2, 5, 2, 5)
+	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toolbar.add_child(sep)
+	workbench = Workbench.new()
+	workbench.explorer = self
+	workbench.model = workspace
+	workbench.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	workbench.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	toolbar.add_child(workbench)
+	var end_tools := UI.row(2)
+	end_tools.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	end_tools.add_child(UI.icon_button("inspect", UI.t("Inspect selected commit in space"), func() -> void: local.toggle(); _position_local()))
+	end_tools.add_child(UI.icon_button("filters", UI.t("History slice and activity"), func() -> void: slices.open_panel()))
+	var more := MenuButton.new()
+	more.icon = UI.icon("more")
+	more.tooltip_text = UI.t("Explorer settings")
+	more.custom_minimum_size = Vector2(UI.BUTTON_HEIGHT, UI.BUTTON_HEIGHT)
+	settings = more.get_popup()
+	more.about_to_popup.connect(_fill_settings)
+	settings.id_pressed.connect(_action)
+	end_tools.add_child(more)
+	toolbar.add_child(end_tools)
+	dock_body.add_child(toolbar)
+	dock_body.add_child(UI.line())
+
 	follow = CheckButton.new()
 	follow.text = UI.t("Auto camera")
 	follow.toggled.connect(func(active: bool) -> void: world.set_activity(player.current_row(), active))
 	player = Player.new()
 	player.camera_toggle = follow
-	footer.add_child(player)
+	dock_body.add_child(player)
 	player.resolve_row = func(id: String) -> int: return bridge.locate(id).y
 	player.playing_changed.connect(func(active: bool) -> void: activity_changed.emit(active or overlay_moving))
 	player.changed.connect(func(cursor: int, ranks: PackedInt32Array, future: int, row: int) -> void:
 		world.set_time(cursor, ranks, future)
 		world.set_activity(row, follow.button_pressed))
-	add_child(UI.panel(UI.margin(footer, 10, 4, 10, 5)))
+
+	dock_panel = UI.island(dock_body, 14, 12, 8, 0.88)
+	dock_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	dock_panel.offset_left = 14
+	dock_panel.offset_right = -340
+	dock_panel.offset_bottom = -52
+	dock_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	add_child(dock_panel)
+
 	slices = Slices.new()
 	add_child(slices)
 	slices.viewport_counts = world.render_stats
@@ -207,6 +228,23 @@ func _ready() -> void:
 		slice_changed.emit(mask, hide, slice_overview))
 	_apply_appearance()
 	_update_guide()
+
+func set_floating_insets(right_margin: float) -> void:
+	var right_edge := -right_margin
+	if is_instance_valid(dock_panel):
+		dock_panel.offset_right = right_edge
+	if is_instance_valid(compare_panel):
+		compare_panel.offset_right = right_edge
+
+func refresh_theme() -> void:
+	if is_instance_valid(world):
+		world.refresh_theme()
+	if is_instance_valid(player) and is_instance_valid(player.slider):
+		player.slider.queue_redraw()
+	if is_instance_valid(guide):
+		guide.add_theme_stylebox_override("normal", UI.glass_box(0.76, 8, 10, 4))
+	if is_instance_valid(message):
+		message.add_theme_color_override("font_color", UI.ACCENT)
 
 func activate(active: bool) -> void:
 	enabled = active

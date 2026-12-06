@@ -2,7 +2,6 @@ extends PanelContainer
 
 const UI = preload("res://scripts/ui.gd")
 const ChangeMap = preload("res://components/spatial/change_map.gd")
-const CHANGE_COLORS := {"A": UI.GREEN, "M": UI.TEXT, "D": UI.RED, "R": UI.ACCENT, "T": UI.BLUE}
 const CHANGE_NAMES := {"A": "Added", "M": "Modified", "D": "Deleted", "R": "Renamed", "T": "Type changed"}
 
 signal controls_requested(from: String, to: String)
@@ -448,7 +447,7 @@ func _make_change(item: TreeItem, record: Dictionary) -> void:
 	if status == "R":
 		names = record.old + " → " + record.new
 	item.set_tooltip_text(0, "%s  ·  %s%s" % [names, UI.t(CHANGE_NAMES[status]), amount])
-	item.set_custom_color(0, CHANGE_COLORS[status])
+	item.set_custom_color(0, ChangeMap._status_color(status))
 	item.set_metadata(0, record)
 
 func _show_hint(message: String) -> void:

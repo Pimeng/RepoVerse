@@ -19,6 +19,11 @@ var search: LineEdit
 var motion_toggle: CheckButton
 var restore: Button
 var empty: Label
+var theme_picker: ColorPickerButton
+var theme_hex: LineEdit
+var theme_reset: Button
+var theme_swatches: Dictionary = {}
+var theme_preview: Array[ColorRect] = []
 var groups := {}
 var candidates: Array[Dictionary] = []
 var closing := false
@@ -126,6 +131,10 @@ func show_dialog() -> void:
 	rows.clear()
 	groups.clear()
 	candidates.clear()
+	theme_swatches.clear()
+	theme_preview.clear()
+	var theme_group := _group(list, "Theme & accent")
+	_build_theme_controls(theme_group)
 	var appearance := _group(list, "Appearance")
 	motion_toggle = CheckButton.new()
 	motion_toggle.text = UI.t("Reduced motion")
@@ -185,6 +194,94 @@ func show_dialog() -> void:
 	dialog.popup_centered(_dialog_size())
 	search.grab_focus()
 	UI.reveal(surface)
+
+func _swatch_icon(color: Color) -> DPITexture:
+	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#%s" stroke="#ffffff44" stroke-width="1"/></svg>' % color.to_html(false)
+	return DPITexture.create_from_string(svg)
+
+func _build_theme_controls(group: VBoxContainer) -> void:
+	var preset_box := UI.column(6)
+	preset_box.add_child(UI.label(UI.t("Theme presets"), 12, UI.MUTED))
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	var terms: Array = ["Theme & accent", "Theme presets", "Accent color", "Orange", "Cyan"]
+	for preset: Dictionary in UI.PRESETS:
+		var color: Color = preset.color
+		var btn := UI.button(UI.t(preset.name), func() -> void: _pick_theme(color))
+		btn.icon = _swatch_icon(color)
+		btn.toggle_mode = true
+		btn.custom_minimum_size.y = 28
+		flow.add_child(btn)
+		theme_swatches[preset.id] = {"button": btn, "color": color}
+		terms.append(preset.name)
+	preset_box.add_child(flow)
+	_setting(group, preset_box, terms)
+
+	var custom_row := UI.row(8)
+	var custom_label := UI.label(UI.t("Custom color"), 13)
+	custom_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	custom_row.add_child(custom_label)
+	theme_picker = ColorPickerButton.new()
+	theme_picker.edit_alpha = false
+	theme_picker.color = UI.SEED
+	theme_picker.custom_minimum_size = Vector2(36, 28)
+	theme_picker.tooltip_text = UI.t("Custom color")
+	theme_picker.color_changed.connect(func(c: Color) -> void: _pick_theme(c, false))
+	custom_row.add_child(theme_picker)
+	theme_hex = UI.field("#FB923C")
+	theme_hex.text = UI.seed_hex()
+	theme_hex.max_length = 7
+	theme_hex.custom_minimum_size = Vector2(96, 28)
+	theme_hex.add_theme_font_override("font", UI.font(true))
+	theme_hex.add_theme_font_size_override("font_size", 12)
+	theme_hex.text_changed.connect(func(raw: String) -> void:
+		var parsed: Variant = UI.parse_hex(raw)
+		if parsed is Color:
+			_pick_theme(parsed, true, false))
+	custom_row.add_child(theme_hex)
+	theme_reset = UI.button(UI.t("Reset theme"), func() -> void: _pick_theme(UI.DEFAULT_SEED))
+	theme_reset.theme_type_variation = &"QuietButton"
+	custom_row.add_child(theme_reset)
+	_setting(group, custom_row, ["Custom color", "Accent color", "Hex", "Reset theme"])
+
+	var preview_row := UI.row(6)
+	var preview_label := UI.label(UI.t("Derived palette"), 11, UI.QUIET)
+	preview_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_row.add_child(preview_label)
+	for i in 6:
+		var swatch := ColorRect.new()
+		swatch.custom_minimum_size = Vector2(22, 14)
+		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var frame := PanelContainer.new()
+		frame.add_theme_stylebox_override("panel", UI.box(Color.TRANSPARENT, UI.LINE_STRONG, 4, 1, 1))
+		frame.add_child(swatch)
+		preview_row.add_child(frame)
+		theme_preview.append(swatch)
+	_setting(group, preview_row, ["Derived palette", "Theme & accent"])
+	_sync_theme_controls()
+
+func _pick_theme(color: Color, sync_picker := true, sync_hex := true) -> void:
+	app.apply_theme(color, true)
+	_sync_theme_controls(sync_picker, sync_hex)
+
+func _sync_theme_controls(sync_picker := true, sync_hex := true) -> void:
+	var current_hex := UI.seed_hex()
+	if sync_picker and is_instance_valid(theme_picker):
+		theme_picker.color = UI.SEED
+	if sync_hex and is_instance_valid(theme_hex) and theme_hex.text.to_upper() != current_hex:
+		theme_hex.text = current_hex
+	if is_instance_valid(theme_reset):
+		theme_reset.disabled = current_hex == "#" + UI.DEFAULT_SEED.to_html(false).to_upper()
+	for id: String in theme_swatches:
+		var entry: Dictionary = theme_swatches[id]
+		var btn: Button = entry.button
+		var preset_hex := "#" + Color(entry.color).to_html(false).to_upper()
+		btn.set_pressed_no_signal(preset_hex == current_hex)
+	var tones: Array[Color] = [UI.BG, UI.SURFACE, UI.RAISED, UI.LINE_STRONG, UI.ACCENT, UI.ACCENT_ALT]
+	for i in mini(theme_preview.size(), tones.size()):
+		if is_instance_valid(theme_preview[i]):
+			theme_preview[i].color = tones[i]
 
 func _group(list: VBoxContainer, title: String) -> VBoxContainer:
 	var section := UI.column(5)
@@ -255,6 +352,8 @@ func _close(next := Callable()) -> void:
 		rows.clear()
 		groups.clear()
 		candidates.clear()
+		theme_swatches.clear()
+		theme_preview.clear()
 		if next.is_valid():
 			next.call_deferred()
 		elif is_instance_valid(previous_focus) and previous_focus.is_visible_in_tree():

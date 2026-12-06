@@ -1,15 +1,15 @@
 extends RefCounted
 
-const DIRECTORY := Color("#50bea9")
-const SOURCE := Color("#71aad6")
-const DOCUMENT := Color("#dbbb76")
-const CONFIG := Color("#a694cc")
-const MEDIA := Color("#cf91ad")
-const LINK := Color("#e49262")
-const EXTERNAL := Color("#c393dc")
-const OTHER := Color("#90a4af")
-const STATUS := {"added": Color("#62d39d"), "deleted": Color("#ef858b"),
-	"modified": Color("#f3bd69"), "renamed": Color("#85aaf9"), "type_changed": Color("#ce92cf")}
+const DIRECTORY := Color("#22d3ee")
+const SOURCE := Color("#38bdf8")
+const DOCUMENT := Color("#fbbf24")
+const CONFIG := Color("#818cf8")
+const MEDIA := Color("#f472b6")
+const LINK := Color("#34d399")
+const EXTERNAL := Color("#c084fc")
+const OTHER := Color("#64748b")
+const STATUS := {"added": Color("#34d399"), "deleted": Color("#fb7185"),
+	"modified": Color("#fbbf24"), "renamed": Color("#38bdf8"), "type_changed": Color("#c084fc")}
 
 static func is_dir(kind: String) -> bool:
 	return kind == "tree" or kind == "directory"
